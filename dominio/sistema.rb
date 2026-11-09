@@ -1,5 +1,6 @@
 require_relative 'pelicula'
 require_relative 'errores'
+require_relative 'resultado_de_alta'
 
 class Sistema
   MAXIMO_PELICULAS_POR_LOTE = 100
@@ -23,7 +24,9 @@ class Sistema
   def registrar_lote_peliculas(lote)
     validar_lote(lote)
 
-    lote.map { |datos| registrar_pelicula(Pelicula.desde_datos(datos)) }
+    resultado = ResultadoDeAlta.new
+    lote.each_with_index { |datos, posicion| registrar_pelicula(datos, posicion, resultado) }
+    resultado
   end
 
   def buscar_usuario_por_chat_id(chat_id)
@@ -53,10 +56,11 @@ class Sistema
     lote.size > MAXIMO_PELICULAS_POR_LOTE
   end
 
-  def registrar_pelicula(pelicula)
+  def registrar_pelicula(datos, posicion, resultado)
+    pelicula = Pelicula.desde_datos(datos)
     @repositorio_peliculas.save(pelicula)
-    # por ahora devuelvo la peli directo
-    # TODO: validaciones, segregar lo que pasó y lo que no
-    pelicula
+    resultado.aceptar(pelicula)
+  rescue PeliculaInvalida => e
+    resultado.rechazar(posicion, datos.identificador, e.motivo)
   end
 end

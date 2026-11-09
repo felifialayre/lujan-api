@@ -48,12 +48,27 @@ describe Sistema do
     allow(repositorio_peliculas).to receive(:save) { |pelicula| pelicula }
     lote = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')]
 
-    registradas = sistema.registrar_lote_peliculas(lote)
+    resultado = sistema.registrar_lote_peliculas(lote)
 
-    expect(registradas.size).to eq 1
-    expect(registradas.first.titulo).to eq 'Matrix'
-    expect(registradas.first.identificador).to eq 'nf-0001'
-    expect(repositorio_peliculas).to have_received(:save).with(registradas.first)
+    expect(resultado).to be_exitoso
+    expect(resultado.registradas.size).to eq 1
+    expect(resultado.registradas.first.identificador).to eq 'nf-0001'
+    expect(repositorio_peliculas).to have_received(:save).with(resultado.registradas.first)
+  end
+
+  it 'deberia registrar las validas y rechazar las que tienen campos faltantes' do
+    allow(repositorio_peliculas).to receive(:save) { |pelicula| pelicula }
+    lote = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Accion'),
+            DatosDePelicula.new(nil, 'nf-0099', 1999, 'Accion')]
+
+    resultado = sistema.registrar_lote_peliculas(lote)
+
+    expect(resultado).to be_parcial
+    expect(resultado.registradas.size).to eq 1
+    expect(resultado.rechazadas.size).to eq 1
+    expect(resultado.rechazadas.first.posicion).to eq 1
+    expect(resultado.rechazadas.first.identificador).to eq 'nf-0099'
+    expect(resultado.rechazadas.first.motivo).to eq 'campos_faltantes'
   end
 
   it 'deberia buscar una pelicula por su identificador' do
