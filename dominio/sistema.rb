@@ -5,6 +5,7 @@ class Sistema
   MAXIMO_PELICULAS_POR_LOTE = 100
   MENSAJE_LOTE_DEMASIADO_GRANDE =
     "No se pueden dar de alta más de #{MAXIMO_PELICULAS_POR_LOTE} películas en un lote".freeze
+  MENSAJE_LOTE_VACIO = 'El lote no puede estar vacío'.freeze
 
   def initialize(repositorio_usuarios, repositorio_peliculas)
     @repositorio_usuarios = repositorio_usuarios
@@ -20,7 +21,7 @@ class Sistema
   end
 
   def registrar_lote_peliculas(lote)
-    validar_tamanio_del_lote(lote)
+    validar_lote(lote)
 
     lote.map { |datos| registrar_pelicula(Pelicula.desde_datos(datos)) }
   end
@@ -43,10 +44,13 @@ class Sistema
 
   private
 
-  def validar_tamanio_del_lote(lote)
-    return unless lote.size > MAXIMO_PELICULAS_POR_LOTE
+  def validar_lote(lote)
+    raise LoteVacio, MENSAJE_LOTE_VACIO if lote.empty?
+    raise LoteDemasiadoGrande, MENSAJE_LOTE_DEMASIADO_GRANDE if excede_el_maximo?(lote)
+  end
 
-    raise LoteDemasiadoGrande, MENSAJE_LOTE_DEMASIADO_GRANDE
+  def excede_el_maximo?(lote)
+    lote.size > MAXIMO_PELICULAS_POR_LOTE
   end
 
   def registrar_pelicula(pelicula)

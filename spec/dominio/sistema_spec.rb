@@ -79,4 +79,9 @@ describe Sistema do
       .to raise_error(LoteDemasiadoGrande,
                       'No se pueden dar de alta más de 100 películas en un lote')
   end
+
+  it 'deberia rechazar un lote vacio' do
+    expect { sistema.registrar_lote_peliculas([]) }
+      .to raise_error(LoteVacio, 'El lote no puede estar vacío')
+  end
 end
