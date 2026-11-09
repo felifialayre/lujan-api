@@ -1,0 +1,1 @@
+class EmailInvalido < StandardError; end

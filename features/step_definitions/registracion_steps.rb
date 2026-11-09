@@ -1,5 +1,3 @@
-FORMATO_MAIL = /\A[^\s@]+@[^\s@]+\.[^\s@]+\z/
-
 Dado('que el usuario no está registrado en el sistema') do
   RepositorioUsuarios.new.delete_all
   @chat_id = 123

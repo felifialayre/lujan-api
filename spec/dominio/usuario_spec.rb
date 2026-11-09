@@ -13,4 +13,9 @@ describe Usuario do
     expect { described_class.new(nil, 123) }.to raise_error(ArgumentError)
     expect { described_class.new('', 123) }.to raise_error(ArgumentError)
   end
+
+  it 'no permite crear un usuario con un mail de formato invalido' do
+    expect { described_class.new('juan@com', 123) }
+      .to raise_error(EmailInvalido, "El mail debe tener formato 'usuario@dominio.com'")
+  end
 end
