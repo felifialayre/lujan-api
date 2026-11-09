@@ -34,4 +34,9 @@ describe Sistema do
     expect { sistema.crear_usuario('juan@test.com', nil) }
       .to raise_error(ArgumentError, 'El chat_id es obligatorio')
   end
+
+  it 'deberia rechazar la creacion sin email' do
+    expect { sistema.crear_usuario(nil, 123) }
+      .to raise_error(ArgumentError, 'El email es obligatorio')
+  end
 end
