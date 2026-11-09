@@ -41,6 +41,11 @@ def sistema
   settings.sistema
 end
 
+def pelicula_a_json(pelicula)
+  { id: pelicula.id, identificador: pelicula.identificador, titulo: pelicula.titulo,
+    anio: pelicula.anio, genero: pelicula.genero }
+end
+
 def datos_de_peliculas(lote)
   lote.map do |datos|
     DatosDePelicula.new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero])
@@ -114,10 +119,15 @@ end
 
 get '/peliculas' do
   logger.debug("GET /peliculas: #{params}")
-  pelicula = sistema.buscar_pelicula_por_identificador(params[:identificador])
-  halt 404, json({ error: 'Pelicula no encontrada' }) if pelicula.nil?
 
-  status 200
-  json({ id: pelicula.id, identificador: pelicula.identificador, titulo: pelicula.titulo,
-         anio: pelicula.anio, genero: pelicula.genero })
+  if params[:identificador]
+    pelicula = sistema.buscar_pelicula_por_identificador(params[:identificador])
+    halt 404, json({ error: 'Pelicula no encontrada' }) if pelicula.nil?
+
+    status 200
+    json(pelicula_a_json(pelicula))
+  else
+    status 200
+    json(sistema.peliculas.map { |peli| pelicula_a_json(peli) })
+  end
 end
