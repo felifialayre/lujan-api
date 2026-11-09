@@ -28,7 +28,6 @@ Característica: Alta de películas
     Y el error indica que se superó el máximo de 100 películas
     Y la cantidad de películas dadas de alta es 0
 
-  @wip
   Escenario: AP5 - Un lote vacío se rechaza
     Dado un lote vacío
     Cuando envío el lote
