@@ -4,7 +4,6 @@ Característica: Alta de películas
   quiero informar el alta de películas
   para que estén disponibles para los clientes del bot
 
-  @wip
   Escenario: AP1 - Alta de una película válida
     Cuando envío la película "Matrix" con identificador "e8d97071-ccec-40dc-bfa4-480f1ff751a5", año "1999" y género "Ciencia ficción"
     Entonces el alta se da exitosamente
