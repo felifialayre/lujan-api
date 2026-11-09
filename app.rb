@@ -70,12 +70,21 @@ post '/reset' do
 end
 
 get '/usuarios' do
-  logger.debug("GET /usuarios: #{@params}")
-  usuarios = sistema.usuarios
-  respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
-  status 200
-  json(respuesta)
+  logger.debug("GET /usuarios: #{params}")
+
+  if params[:chat_id]
+    usuario = sistema.buscar_usuario_por_chat_id(params[:chat_id].to_i)
+    halt 404, json({ error: 'Usuario no encontrado' }) if usuario.nil?
+
+    status 200
+    json({ id: usuario.id, email: usuario.email, chat_id: usuario.chat_id })
+  else
+    usuarios = sistema.usuarios
+    respuesta = []
+    usuarios.map { |u| respuesta << { email: u.email, id: u.id, chat_id: u.chat_id } }
+    status 200
+    json(respuesta)
+  end
 end
 
 post '/usuarios' do
