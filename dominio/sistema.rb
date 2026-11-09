@@ -1,6 +1,9 @@
+require_relative 'pelicula'
+
 class Sistema
-  def initialize(repositorio_usuarios)
+  def initialize(repositorio_usuarios, repositorio_peliculas)
     @repositorio_usuarios = repositorio_usuarios
+    @repositorio_peliculas = repositorio_peliculas
   end
 
   def crear_usuario(email, chat_id)
@@ -11,11 +14,24 @@ class Sistema
     usuario
   end
 
+  def registrar_lote_peliculas(lote)
+    lote.map { |datos| registrar_pelicula(Pelicula.desde_datos(datos)) }
+  end
+
   def buscar_usuario_por_chat_id(chat_id)
     @repositorio_usuarios.buscar_con_chat_id(chat_id)
   end
 
   def usuarios
     @repositorio_usuarios.all
+  end
+
+  private
+
+  def registrar_pelicula(pelicula)
+    @repositorio_peliculas.save(pelicula)
+    # por ahora devuelvo la peli directo
+    # TODO: validaciones, segregar lo que pasó y lo que no
+    pelicula
   end
 end

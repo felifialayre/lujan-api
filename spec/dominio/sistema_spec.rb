@@ -2,10 +2,14 @@ require 'spec_helper'
 require_relative '../../dominio/sistema'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../dominio/pelicula'
+require_relative '../../dominio/datos_de_pelicula'
+require_relative '../../persistencia/repositorio_peliculas'
 
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
-  let(:sistema) { described_class.new(repositorio_usuarios) }
+  let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
+  let(:sistema) { described_class.new(repositorio_usuarios, repositorio_peliculas) }
 
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)
@@ -38,5 +42,17 @@ describe Sistema do
   it 'deberia rechazar la creacion sin email' do
     expect { sistema.crear_usuario(nil, 123) }
       .to raise_error(ArgumentError, 'El email es obligatorio')
+  end
+
+  it 'deberia registrar un lote de una pelicula' do
+    allow(repositorio_peliculas).to receive(:save) { |pelicula| pelicula }
+    lote = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')]
+
+    registradas = sistema.registrar_lote_peliculas(lote)
+
+    expect(registradas.size).to eq 1
+    expect(registradas.first.titulo).to eq 'Matrix'
+    expect(registradas.first.identificador).to eq 'nf-0001'
+    expect(repositorio_peliculas).to have_received(:save).with(registradas.first)
   end
 end
