@@ -56,3 +56,11 @@ Entonces('el usuario no queda registrado') do
   response = Faraday.get("/usuarios?chat_id=#{@chat_id}")
   expect(response.status).to eq 404
 end
+
+Entonces(/^el bot responde con el mensaje "¿Qué querés hacer hoy\?"$/) do
+  expect(@response.status).to eq 200
+
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['email']).to eq @email
+  expect(parsed_response['chat_id']).to eq @chat_id
+end
