@@ -112,9 +112,14 @@ end
 
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
-  sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
-  status 201
-  json({})
+  begin
+    sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
+    status 201
+    json({})
+  rescue LoteDemasiadoGrande => e
+    status 400
+    json({ error: e.message })
+  end
 end
 
 get '/peliculas' do
