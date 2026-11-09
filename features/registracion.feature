@@ -25,7 +25,6 @@ Característica: Registro de usuarios
       Y el usuario no queda registrado
 
   Regla: Si ya está registrado, el bot no vuelve a pedir el mail
-    @wip
     Escenario: R4 - Usuario ya registrado envía un mensaje
       Dado que el usuario ya está registrado en el sistema
       Cuando el usuario envía un mensaje
