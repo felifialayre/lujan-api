@@ -1,11 +1,27 @@
 PASO_ENVIAR_PELICULA = 'envío la película {string} con identificador {string}, ' \
                        'año {string} y género {string}'.freeze
-# tuve que ponerlo en una constante por rubocop....
+
+def enviar_lote(peliculas)
+  Faraday.post('/peliculas', { peliculas: peliculas }.to_json,
+               { 'Content-Type' => 'application/json' })
+end
+
+def pelicula_valida(numero)
+  { titulo: "Pelicula #{numero}", identificador: format('nf-%04d', numero),
+    anio: 1999, genero: 'Ciencia ficción' }
+end
+
+Dado('un lote de {int} películas válidas') do |cantidad|
+  @lote = (1..cantidad).map { |numero| pelicula_valida(numero) }
+end
 
 Cuando(PASO_ENVIAR_PELICULA) do |titulo, identificador, anio, genero|
   pelicula = { titulo: titulo, identificador: identificador, anio: anio, genero: genero }
-  request_body = { peliculas: [pelicula] }.to_json
-  @response = Faraday.post('/peliculas', request_body, { 'Content-Type' => 'application/json' })
+  @response = enviar_lote([pelicula])
+end
+
+Cuando('envío el lote') do
+  @response = enviar_lote(@lote)
 end
 
 Entonces('el alta se da exitosamente') do
@@ -18,4 +34,11 @@ Entonces('la película con identificador {string} está dada de alta') do |ident
 
   parsed_response = JSON.parse(response.body)
   expect(parsed_response['identificador']).to eq identificador
+end
+
+Entonces('la cantidad de películas dadas de alta es {int}') do |cantidad|
+  response = Faraday.get('/peliculas')
+  expect(response.status).to eq 200
+
+  expect(JSON.parse(response.body).size).to eq cantidad
 end
