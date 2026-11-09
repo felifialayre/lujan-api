@@ -8,6 +8,8 @@ class RepositorioPeliculas < AbstractRepository
 
   def buscar_con_identificador(identificador)
     record = dataset.where(identificador: identificador).first
+    return nil if record.nil?
+
     load_object(record)
   end
 

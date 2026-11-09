@@ -2,9 +2,10 @@ require 'integration_helper'
 require_relative '../../dominio/pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
 
-describe 'RepositorioPeliculas', :integration do
+describe RepositorioPeliculas, :integration do
+  let(:repositorio) { described_class.new }
+
   it 'guardar una pelicula asignandole un id y recuperarla con sus datos' do
-    repositorio = RepositorioPeliculas.new
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
 
     repositorio.save(pelicula)
@@ -19,12 +20,16 @@ describe 'RepositorioPeliculas', :integration do
   end
 
   it 'buscar una pelicula por su identificador' do
-    repositorio = RepositorioPeliculas.new
     repositorio.save(Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'))
 
-    encontrada = repositorio.buscar_con_identificador('nf-0001')
+    resultado = repositorio.buscar_con_identificador('nf-0001')
 
-    expect(encontrada.titulo).to eq 'Matrix'
-    expect(encontrada.identificador).to eq 'nf-0001'
+    expect(resultado.titulo).to eq 'Matrix'
+    expect(resultado.identificador).to eq 'nf-0001'
+  end
+
+  it 'buscar pelicular por su identificador, cuando no existe, devuelve nil' do
+    resultado = repositorio.buscar_con_identificador('nf-0001')
+    expect(resultado).to be_nil
   end
 end
