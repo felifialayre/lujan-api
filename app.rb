@@ -41,6 +41,12 @@ def sistema
   settings.sistema
 end
 
+def datos_de_peliculas(lote)
+  lote.map do |datos|
+    DatosDePelicula.new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero])
+  end
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -97,4 +103,11 @@ post '/usuarios' do
     status 400
     json({ error: e.message })
   end
+end
+
+post '/peliculas' do
+  logger.debug("POST /peliculas: #{@params}")
+  sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
+  status 201
+  json({})
 end
