@@ -111,3 +111,13 @@ post '/peliculas' do
   status 201
   json({})
 end
+
+get '/peliculas' do
+  logger.debug("GET /peliculas: #{params}")
+  pelicula = sistema.buscar_pelicula_por_identificador(params[:identificador])
+  halt 404, json({ error: 'Pelicula no encontrada' }) if pelicula.nil?
+
+  status 200
+  json({ id: pelicula.id, identificador: pelicula.identificador, titulo: pelicula.titulo,
+         anio: pelicula.anio, genero: pelicula.genero })
+end
