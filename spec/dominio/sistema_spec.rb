@@ -19,4 +19,14 @@ describe Sistema do
 
     expect(sistema.buscar_usuario_por_chat_id(999)).to be_nil
   end
+
+  it 'deberia crear un usuario con email y chat_id' do
+    allow(repositorio_usuarios).to receive(:save) { |usuario| usuario }
+
+    usuario = sistema.crear_usuario('juan@test.com', 123)
+
+    expect(usuario.email).to eq 'juan@test.com'
+    expect(usuario.chat_id).to eq 123
+    expect(repositorio_usuarios).to have_received(:save).with(usuario)
+  end
 end
