@@ -3,8 +3,10 @@ class Sistema
     @repositorio_usuarios = repositorio_usuarios
   end
 
-  def crear_usuario(email)
-    usuario = Usuario.new(email)
+  def crear_usuario(email, chat_id)
+    raise ArgumentError, 'El chat_id es obligatorio' if chat_id.nil?
+
+    usuario = Usuario.new(email, chat_id)
     @repositorio_usuarios.save(usuario)
     usuario
   end

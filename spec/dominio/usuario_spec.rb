@@ -1,0 +1,16 @@
+require 'spec_helper'
+require_relative '../../dominio/usuario'
+
+describe Usuario do
+  it 'expone el chat_id ademas del email' do
+    usuario = described_class.new('juan@test.com', 123)
+
+    expect(usuario.email).to eq 'juan@test.com'
+    expect(usuario.chat_id).to eq 123
+  end
+
+  it 'no permite crear un usuario sin email' do
+    expect { described_class.new(nil, 123) }.to raise_error(ArgumentError)
+    expect { described_class.new('', 123) }.to raise_error(ArgumentError)
+  end
+end

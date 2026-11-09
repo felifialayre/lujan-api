@@ -80,7 +80,12 @@ end
 
 post '/usuarios' do
   logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email])
-  status 201
-  { id: usuario.id, email: usuario.email }.to_json
+  begin
+    usuario = sistema.crear_usuario(@params[:email], @params[:chat_id])
+    status 201
+    { id: usuario.id, email: usuario.email, chat_id: usuario.chat_id }.to_json
+  rescue ArgumentError => e
+    status 400
+    json({ error: e.message })
+  end
 end

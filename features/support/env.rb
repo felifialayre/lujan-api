@@ -19,6 +19,10 @@ def app
 end
 
 
+Before do
+  RepositorioUsuarios.new.delete_all
+end
+
 After do |_scenario|
   Faraday.post('/reset')
 end
