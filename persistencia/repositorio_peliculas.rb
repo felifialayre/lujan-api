@@ -6,6 +6,11 @@ class RepositorioPeliculas < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Pelicula'
 
+  def buscar_con_identificador(identificador)
+    record = dataset.where(identificador: identificador).first
+    load_object(record)
+  end
+
   protected
 
   # para que cuando buscas filtre por tipo (ventana abierta para cuando hayan más tipos)
