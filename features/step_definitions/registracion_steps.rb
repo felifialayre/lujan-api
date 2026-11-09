@@ -38,6 +38,13 @@ Entonces(/^el bot responde con el mensaje "¡Registrado exitosamente.*"$/) do
   expect(parsed_response['chat_id']).to eq @chat_id
 end
 
+Entonces(/^el bot responde con el mensaje "El mail debe tener formato.*"$/) do
+  expect(@response.status).to eq 400
+
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['error']).to eq "El mail debe tener formato 'usuario@dominio.com'"
+end
+
 Entonces('el usuario queda registrado') do
   response = Faraday.get("/usuarios?chat_id=#{@chat_id}")
   expect(response.status).to eq 200
@@ -45,4 +52,9 @@ Entonces('el usuario queda registrado') do
   parsed_response = JSON.parse(response.body)
   expect(parsed_response['email']).to eq @email
   expect(parsed_response['chat_id']).to eq @chat_id
+end
+
+Entonces('el usuario no queda registrado') do
+  response = Faraday.get("/usuarios?chat_id=#{@chat_id}")
+  expect(response.status).to eq 404
 end

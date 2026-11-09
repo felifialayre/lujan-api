@@ -22,7 +22,7 @@ Característica: Registro de usuarios
       Dado que el usuario no está registrado en el sistema
       Y el bot le pidió que se registre
       Cuando ingreso el mail "juan@com"
-      Entonces el bot responde con el mensaje "El mail debe tener formato 'usuario@...'"
+      Entonces el bot responde con el mensaje "El mail debe tener formato 'usuario@dominio.com'"
       Y el usuario no queda registrado
 
   Regla: Si ya está registrado, el bot no vuelve a pedir el mail
