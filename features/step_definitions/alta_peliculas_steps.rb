@@ -20,6 +20,10 @@ Cuando(PASO_ENVIAR_PELICULA) do |titulo, identificador, anio, genero|
   @response = enviar_lote([pelicula])
 end
 
+Dado('un lote vacío') do
+  @lote = []
+end
+
 Cuando('envío el lote') do
   @response = enviar_lote(@lote)
 end
