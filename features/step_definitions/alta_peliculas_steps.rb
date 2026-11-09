@@ -42,3 +42,13 @@ Entonces('la cantidad de películas dadas de alta es {int}') do |cantidad|
 
   expect(JSON.parse(response.body).size).to eq cantidad
 end
+
+Entonces('el alta falla') do
+  expect(@response.status).to eq 400
+end
+
+Entonces('el error indica que se superó el máximo de {int} películas') do |maximo|
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['error'])
+    .to eq "No se pueden dar de alta más de #{maximo} películas en un lote"
+end
