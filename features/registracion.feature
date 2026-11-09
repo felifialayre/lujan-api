@@ -17,7 +17,6 @@ Característica: Registro de usuarios
       Entonces el bot responde con el mensaje "¡Registrado exitosamente! ☺️ ¿Qué querés hacer hoy?"
       Y el usuario queda registrado
 
-    @wip
     Escenario: R3 - Intento de registro con un mail de formato inválido
       Dado que el usuario no está registrado en el sistema
       Y el bot le pidió que se registre
