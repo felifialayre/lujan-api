@@ -12,11 +12,30 @@ Dado('que el usuario ya está registrado en el sistema') do
   post '/usuarios', { chat_id: @chat_id, email: @email }.to_json, 'CONTENT_TYPE' => 'application/json'
 end
 
+Dado('el bot le pidió que se registre') do
+  @esperando_registro = true
+end
+
 Cuando('el usuario envía un mensaje') do
   @response = Faraday.get("/usuarios?chat_id=#{@chat_id}")
 end
 
-Entonces('el bot responde con el mensaje ' \
-           '"Veo que aún no te registraste. Por favor antes de seguir, decime tu mail 👋 ✨"') do
+Cuando('ingreso el mail {string}') do |email|
+  @email = email
+  request_body = { chat_id: @chat_id, email: email }.to_json
+  @response = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces(/^el bot responde con el mensaje "Veo que aún no te registraste\..*"$/) do
   expect(@response.status).to eq 404
+end
+
+Entonces(/^el bot responde con el mensaje "¡Registrado exitosamente.*"$/) do
+  expect(@response.status).to eq 201
+end
+
+Entonces('el usuario queda registrado') do
+  response = Faraday.get("/usuarios?chat_id=#{@chat_id}")
+  expect(response.status).to eq 200
+  expect(JSON.parse(response.body)['email']).to eq @email
 end

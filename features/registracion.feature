@@ -14,7 +14,7 @@ Característica: Registro de usuarios
     Escenario: R2 - Registro exitoso con un mail válido
       Dado que el usuario no está registrado en el sistema
       Y el bot le pidió que se registre
-      Cuando ingreso el mail "juan@..."
+      Cuando ingreso el mail "juan@gmail.com"
       Entonces el bot responde con el mensaje "¡Registrado exitosamente! ☺️ ¿Qué querés hacer hoy?"
       Y el usuario queda registrado
 
