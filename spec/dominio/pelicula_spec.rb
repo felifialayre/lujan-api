@@ -1,5 +1,6 @@
 require 'spec_helper'
 require_relative '../../dominio/pelicula'
+require_relative '../../dominio/errores'
 
 describe Pelicula do
   let(:identificador) { 'e8d97071-ccec-40dc-bfa4-480f1ff751a5' }
@@ -11,5 +12,27 @@ describe Pelicula do
     expect(pelicula.identificador).to eq identificador
     expect(pelicula.anio).to eq 1999
     expect(pelicula.genero).to eq 'Ciencia ficción'
+  end
+
+  describe 'validaciones de campos' do
+    it 'no permite crear una pelicula sin titulo' do
+      expect { described_class.new(nil, 'nf-0001', 1999, 'Ciencia ficción') }
+        .to raise_error(CamposFaltantes)
+    end
+
+    it 'no permite crear una pelicula sin anio' do
+      expect { described_class.new('Matrix', 'nf-0001', nil, 'Ciencia ficción') }
+        .to raise_error(CamposFaltantes)
+    end
+
+    it 'considera faltante un campo que llega vacio' do
+      expect { described_class.new('   ', 'nf-0001', 1999, 'Ciencia ficción') }
+        .to raise_error(CamposFaltantes)
+    end
+
+    it 'informa campos_faltantes como motivo del rechazo' do
+      expect { described_class.new('Matrix', 'nf-0001', 1999, nil) }
+        .to raise_error(CamposFaltantes) { |error| expect(error.motivo).to eq 'campos_faltantes' }
+    end
   end
 end
