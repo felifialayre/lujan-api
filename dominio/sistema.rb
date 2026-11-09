@@ -30,6 +30,10 @@ class Sistema
     @repositorio_usuarios.all
   end
 
+  def peliculas
+    @repositorio_peliculas.all
+  end
+
   private
 
   def registrar_pelicula(pelicula)

@@ -63,4 +63,12 @@ describe Sistema do
 
     expect(sistema.buscar_pelicula_por_identificador('nf-0001')).to eq(pelicula)
   end
+
+  it 'deberia devolver todas las peliculas' do
+    peliculas = [Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
+                 Pelicula.new('Inception', 'nf-0002', 2010, 'Acción')]
+    allow(repositorio_peliculas).to receive(:all).and_return(peliculas)
+
+    expect(sistema.peliculas).to eq(peliculas)
+  end
 end
