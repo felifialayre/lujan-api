@@ -10,7 +10,6 @@ Característica: Registro de usuarios
       Cuando el usuario envía un mensaje
       Entonces el bot responde con el mensaje "Veo que aún no te registraste. Por favor antes de seguir, decime tu mail 👋 ✨"
 
-    @wip
     Escenario: R2 - Registro exitoso con un mail válido
       Dado que el usuario no está registrado en el sistema
       Y el bot le pidió que se registre
