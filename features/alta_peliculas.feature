@@ -9,7 +9,6 @@ Característica: Alta de películas
     Entonces el alta se da exitosamente
     Y la película con identificador "e8d97071-ccec-40dc-bfa4-480f1ff751a5" está dada de alta
 
-  @wip
   Escenario: AP2 - Alta de un lote de 3 películas válidas
     Dado un lote de 3 películas válidas
     Cuando envío el lote
