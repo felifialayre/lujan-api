@@ -4,6 +4,13 @@ class RepositorioUsuarios < AbstractRepository
   self.table_name = :usuarios
   self.model_class = 'Usuario'
 
+  def buscar_con_chat_id(chat_id)
+    found_record = dataset.first(chat_id: chat_id)
+    return nil if found_record.nil?
+
+    load_object(found_record)
+  end
+
   protected
 
   def load_object(a_hash)
@@ -12,7 +19,8 @@ class RepositorioUsuarios < AbstractRepository
 
   def changeset(usuario)
     {
-      email: usuario.email
+      email: usuario.email,
+      chat_id: usuario.chat_id
     }
   end
 end
