@@ -21,7 +21,6 @@ Característica: Alta de películas
     Entonces el alta se da exitosamente
     Y la cantidad de películas dadas de alta es 100
 
-  @wip
   Escenario: AP4 - Un lote de más de 100 películas se rechaza completo
     Dado un lote de 101 películas válidas
     Cuando envío el lote
