@@ -21,6 +21,7 @@ end
 
 Before do
   RepositorioUsuarios.new.delete_all
+  RepositorioPeliculas.new.delete_all
 end
 
 After do |_scenario|
