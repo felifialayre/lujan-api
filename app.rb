@@ -116,7 +116,7 @@ post '/peliculas' do
     sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
     status 201
     json({})
-  rescue LoteDemasiadoGrande => e
+  rescue LoteDemasiadoGrande, LoteVacio => e
     status 400
     json({ error: e.message })
   end
