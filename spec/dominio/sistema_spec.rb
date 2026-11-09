@@ -29,4 +29,9 @@ describe Sistema do
     expect(usuario.chat_id).to eq 123
     expect(repositorio_usuarios).to have_received(:save).with(usuario)
   end
+
+  it 'deberia rechazar la creacion sin chat_id' do
+    expect { sistema.crear_usuario('juan@test.com', nil) }
+      .to raise_error(ArgumentError, 'El chat_id es obligatorio')
+  end
 end
