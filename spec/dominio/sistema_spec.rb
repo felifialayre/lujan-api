@@ -71,4 +71,12 @@ describe Sistema do
 
     expect(sistema.peliculas).to eq(peliculas)
   end
+
+  it 'deberia rechazar un lote de mas de 100 peliculas sin guardar ninguna' do
+    lote = (1..101).map { |numero| DatosDePelicula.new('Matrix', "nf-#{numero}", 1999, 'Accion') }
+
+    expect { sistema.registrar_lote_peliculas(lote) }
+      .to raise_error(LoteDemasiadoGrande,
+                      'No se pueden dar de alta más de 100 películas en un lote')
+  end
 end
