@@ -22,6 +22,10 @@ class Sistema
     @repositorio_usuarios.buscar_con_chat_id(chat_id)
   end
 
+  def buscar_pelicula_por_identificador(identificador_pelicula)
+    @repositorio_peliculas.buscar_con_identificador(identificador_pelicula)
+  end
+
   def usuarios
     @repositorio_usuarios.all
   end

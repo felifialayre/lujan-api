@@ -55,4 +55,12 @@ describe Sistema do
     expect(registradas.first.identificador).to eq 'nf-0001'
     expect(repositorio_peliculas).to have_received(:save).with(registradas.first)
   end
+
+  it 'deberia buscar una pelicula por su identificador' do
+    pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(pelicula)
+
+    expect(sistema.buscar_pelicula_por_identificador('nf-0001')).to eq(pelicula)
+  end
 end
