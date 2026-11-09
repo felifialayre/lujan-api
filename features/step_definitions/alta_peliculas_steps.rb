@@ -24,6 +24,12 @@ Dado('un lote vacío') do
   @lote = []
 end
 
+Dado('un lote con una película {string} sin el campo {string}') do |identificador, campo|
+  pelicula = pelicula_valida(1).merge(identificador: identificador)
+  pelicula.delete(campo.to_sym)
+  @lote = [pelicula]
+end
+
 Cuando('envío el lote') do
   @response = enviar_lote(@lote)
 end
@@ -55,4 +61,10 @@ Entonces('el error indica que se superó el máximo de {int} películas') do |ma
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response['error'])
     .to eq "No se pueden dar de alta más de #{maximo} películas en un lote"
+end
+
+Entonces('el error indica que hay campos faltantes') do
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['rechazadas'])
+    .to include(a_hash_including('motivo' => 'campos_faltantes'))
 end
