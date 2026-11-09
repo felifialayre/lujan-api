@@ -46,6 +46,16 @@
                                 }
                             }
                         }
+                    },
+                    "400": {
+                        "description": "Solicitud inválida",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Error"
+                                }
+                            }
+                        }
                     }
                 },
                 "tags": [
@@ -63,17 +73,46 @@
                 }
             },
             "get": {
-                "summary": "Obtener todos los usuarios",
-                "description": "Obtener todos los usuarios",
-                "parameters": [],
-                "operationId": "Obtener todos los usuarios",
+                "summary": "Obtener usuario por chat_id o listar usuarios",
+                "description": "Si se envía chat_id, devuelve ese usuario; si no, devuelve todos los usuarios.",
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "Chat ID del usuario",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "operationId": "Obtener usuarios",
                 "responses": {
                     "200": {
-                        "description": "Todos traídos exitosamente",
+                        "description": "Usuario encontrado o listado de usuarios",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/Response200TodosUsuarios"
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Usuario"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response200TodosUsuarios"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404UsuarioNoEncontrado"
                                 }
                             }
                         }
@@ -93,38 +132,75 @@
                     "email": {
                         "type": "string",
                         "example": "juan.perez@mail.com"
+                    },
+                    "chat_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "example": 123
                     }
                 },
                 "required": [
-                    "email"
+                    "email",
+                    "chat_id"
                 ]
             },
             "Response201CrearUsuario": {
                 "type": "object",
                 "properties": {
                     "id": {
-                        "type": "string",
+                        "type": "integer",
                         "example": 1
                     },
                     "email": {
                         "type": "string",
                         "example": "juan.perez@mail.com"
+                    },
+                    "chat_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "example": 123
+                    }
+                }
+            },
+            "Usuario": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    },
+                    "chat_id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "example": 123
                     }
                 }
             },
             "Response200TodosUsuarios": {
                 "type": "array",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "id": {
-                            "type": "integer",
-                            "example": 1
-                        },
-                        "email": {
-                            "type": "string",
-                            "example": "juan.perez@mail.com"
-                        }
+                    "$ref": "#/components/schemas/Usuario"
+                }
+            },
+            "Response400Error": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "El chat_id es obligatorio"
+                    }
+                }
+            },
+            "Response404UsuarioNoEncontrado": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Usuario no encontrado"
                     }
                 }
             }
