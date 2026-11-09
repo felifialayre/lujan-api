@@ -15,7 +15,6 @@ Característica: Alta de películas
     Entonces el alta se da exitosamente
     Y la cantidad de películas dadas de alta es 3
 
-  @wip
   Escenario: AP3 - Alta de un lote de 100 películas válidas
     Dado un lote de 100 películas válidas
     Cuando envío el lote
