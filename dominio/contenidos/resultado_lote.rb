@@ -3,12 +3,15 @@ require_relative 'rechazo'
 require_relative '../errores'
 
 class ResultadoLote
+  MENSAJE_LOTE_VACIO = 'El lote no puede estar vacío'.freeze
+
   attr_reader :aceptadas, :rechazadas
 
   def initialize(datos, _repositorio_peliculas)
     @datos = datos
     @aceptadas = []
     @rechazadas = []
+    validar_lote!
     procesar
   end
 
@@ -25,6 +28,10 @@ class ResultadoLote
   end
 
   private
+
+  def validar_lote!
+    raise LoteVacio, MENSAJE_LOTE_VACIO if @datos.empty?
+  end
 
   def procesar
     @datos.each_with_index { |datos, posicion| procesar_pelicula(datos, posicion) }

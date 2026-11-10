@@ -66,4 +66,9 @@ describe ResultadoLote do
     expect(resultado.aceptadas).to be_empty
     expect(resultado).not_to be_parcial
   end
+
+  it 'deberia rechazar un lote vacio' do
+    expect { described_class.new([], repositorio_peliculas) }
+      .to raise_error(LoteVacio, 'El lote no puede estar vacío')
+  end
 end
