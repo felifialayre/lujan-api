@@ -25,7 +25,6 @@ Característica: Registro de visualizaciones de películas
       Cuando la plataforma informa que el usuario con mail "desconocido@hotmail.com" visualizó el contenido "pel-001"
       Entonces la operación falla por usuario no registrado
 
-    @wip
     Escenario: RV4 - Se informa una película inexistente de un usuario no registrado
       Dado que no existe un usuario registrado con el mail "desconocido@hotmail.com"
       Y no existe una película con identificador "pel-999"
