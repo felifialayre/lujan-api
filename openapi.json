@@ -31,6 +31,10 @@
         {
             "name": "peliculas",
             "description": "Operaciones sobre las películas"
+        },
+        {
+            "name": "visualizaciones",
+            "description": "Operaciones sobre las visualizaciones de películas"
         }
     ],
     "paths": {
@@ -233,6 +237,65 @@
                 "tags": [
                     "peliculas"
                 ]
+            }
+        },
+        "/visualizaciones": {
+            "post": {
+                "summary": "Registrar visualización de una película",
+                "description": "Registra que un usuario visualizó una película. El usuario debe estar registrado y la película debe existir; si alguno no existe, se devuelve 404.",
+                "operationId": "Registrar visualización",
+                "tags": [
+                    "visualizaciones"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestCrearVisualizacion"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Visualización registrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response201CrearVisualizacion"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Solicitud inválida",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o película inexistente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response404UsuarioNoRegistrado"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response404PeliculaInexistente"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     },
@@ -450,6 +513,59 @@
                     "error": {
                         "type": "string",
                         "example": "Pelicula no encontrada"
+                    }
+                }
+            },
+            "RequestCrearVisualizacion": {
+                "type": "object",
+                "required": [
+                    "email",
+                    "identificador"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador de la película visualizada",
+                        "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                    }
+                }
+            },
+            "Response201CrearVisualizacion": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "usuario_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pelicula_id": {
+                        "type": "integer",
+                        "example": 1
+                    }
+                }
+            },
+            "Response404UsuarioNoRegistrado": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "El usuario no está registrado"
+                    }
+                }
+            },
+            "Response404PeliculaInexistente": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Pelicula inexistente"
                     }
                 }
             }
