@@ -109,4 +109,14 @@ describe Sistema do
     expect { sistema.registrar_visualizacion('desconocido@test.com', 'pel-001') }
       .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
   end
+
+  it 'deberia rechazar una visualizacion de una pelicula inexistente' do
+    allow(repositorio_usuarios).to receive(:buscar_con_email)
+      .with('juan@test.com').and_return(Usuario.new('juan@test.com', 123, 1))
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('pel-999').and_return(nil)
+
+    expect { sistema.registrar_visualizacion('juan@test.com', 'pel-999') }
+      .to raise_error(PeliculaInexistente, 'Pelicula inexistente')
+  end
 end

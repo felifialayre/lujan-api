@@ -21,9 +21,12 @@ class Sistema
     resultado
   end
 
-  def registrar_visualizacion(email, _identificador)
+  def registrar_visualizacion(email, identificador)
     usuario = @repositorio_usuarios.buscar_con_email(email)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
+
+    pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)
+    raise PeliculaInexistente, 'Pelicula inexistente' if pelicula.nil?
   end
 
   def buscar_usuario_por_chat_id(chat_id)
