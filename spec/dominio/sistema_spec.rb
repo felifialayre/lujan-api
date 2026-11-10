@@ -5,11 +5,17 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../dominio/contenidos/pelicula'
 require_relative '../../dominio/contenidos/datos_de_pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
+require_relative '../../dominio/visualizaciones/visualizacion'
+require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
-  let(:sistema) { described_class.new(repositorio_usuarios, repositorio_peliculas) }
+  let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
+  let(:sistema) do
+    described_class.new(repositorio_usuarios, repositorio_peliculas,
+                        repositorio_visualizaciones)
+  end
 
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)
@@ -118,5 +124,25 @@ describe Sistema do
 
     expect { sistema.registrar_visualizacion('juan@test.com', 'pel-999') }
       .to raise_error(PeliculaInexistente, 'Pelicula inexistente')
+  end
+
+  it 'deberia registrar y persistir la visualizacion' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    allow(repositorio_usuarios).to receive(:buscar_con_email)
+      .with('juan@test.com').and_return(usuario)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('pel-001').and_return(pelicula)
+    allow(repositorio_visualizaciones).to receive(:save) do |visualizacion|
+      visualizacion.id = 10
+      visualizacion
+    end
+
+    visualizacion = sistema.registrar_visualizacion('juan@test.com', 'pel-001')
+
+    expect(visualizacion.usuario_id).to eq 1
+    expect(visualizacion.pelicula_id).to eq 2
+    expect(visualizacion.id).to eq 10
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
   end
 end

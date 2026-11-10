@@ -1,10 +1,12 @@
 require_relative 'contenidos/resultado_lote'
 require_relative 'errores'
+require_relative 'visualizaciones/visualizacion'
 
 class Sistema
-  def initialize(repositorio_usuarios, repositorio_peliculas)
+  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_visualizaciones)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_peliculas = repositorio_peliculas
+    @repositorio_visualizaciones = repositorio_visualizaciones
   end
 
   def crear_usuario(email, chat_id)
@@ -27,6 +29,10 @@ class Sistema
 
     pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)
     raise PeliculaInexistente, 'Pelicula inexistente' if pelicula.nil?
+
+    visualizacion = Visualizacion.new(usuario.id, pelicula.id)
+    @repositorio_visualizaciones.save(visualizacion)
+    visualizacion
   end
 
   def buscar_usuario_por_chat_id(chat_id)
