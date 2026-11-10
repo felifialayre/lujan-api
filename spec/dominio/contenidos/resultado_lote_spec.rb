@@ -40,4 +40,17 @@ describe ResultadoLote do
     expect(resultado.rechazadas.first.identificador).to eq 'nf-0099'
     expect(resultado.rechazadas.first.motivo).to eq 'campos_faltantes'
   end
+
+  it 'deberia aceptar las validas de un lote con una invalida' do
+    datos = [
+      DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Acción'),
+      DatosDePelicula.new(nil, 'nf-0099', 1999, 'Acción')
+    ]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).to be_parcial
+    expect(resultado.aceptadas.size).to eq 1
+    expect(resultado.aceptadas.first.identificador).to eq 'nf-0001'
+  end
 end

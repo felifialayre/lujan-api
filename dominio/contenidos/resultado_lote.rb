@@ -16,6 +16,10 @@ class ResultadoLote
     @rechazadas.empty?
   end
 
+  def parcial?
+    @aceptadas.any? && @rechazadas.any?
+  end
+
   private
 
   def procesar
