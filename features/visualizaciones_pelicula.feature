@@ -10,7 +10,7 @@ Característica: Registro de visualizaciones de películas
       Y existe la película con identificador "pel-001"
       Cuando la plataforma informa que el usuario con mail "juan@gmail.com" visualizó el contenido "pel-001"
       Entonces la operación es exitosa
-  @wip
+
   Regla: No se registra la visualización de una película inexistente
     Escenario: RV2 - Se informa que un usuario registrado visualizó una película inexistente
       Dado que el usuario con mail "juan@gmail.com" está registrado en el bot
