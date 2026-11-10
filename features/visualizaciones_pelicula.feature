@@ -19,7 +19,6 @@ Característica: Registro de visualizaciones de películas
       Entonces la operación falla por pelicula inexistente
 
   Regla: No se registra la visualización de un usuario no registrado en el bot
-    @wip
     Escenario: RV3 - Se informa que un usuario no registrado visualizó una película existente
       Dado que no existe un usuario registrado con el mail "desconocido@hotmail.com"
       Y existe la película con identificador "pel-001"
