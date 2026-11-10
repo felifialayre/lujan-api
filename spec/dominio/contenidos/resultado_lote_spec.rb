@@ -47,6 +47,19 @@ describe ResultadoLote do
     expect(resultado).to be_fallido
   end
 
+  it 'no deberia ser conflicto si hay peliculas aceptadas' do
+    existente = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(existente)
+    datos = [DatosDePelicula.new('Inception', 'nf-0001', 2010, 'Acción'),
+             DatosDePelicula.new('Matrix', 'nf-0002', 1999, 'Ciencia ficción')]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).not_to be_conflicto
+    expect(resultado).to be_parcial
+  end
+
   it 'deberia aceptar un lote de 3 peliculas validas' do
     datos = [
       DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
