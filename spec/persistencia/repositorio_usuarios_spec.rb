@@ -36,4 +36,8 @@ describe 'RepositorioUsuarios', :integration do
     expect(encontrado.email).to eq('juan@test.com')
     expect(encontrado.chat_id).to eq(123)
   end
+
+  it 'deberia devolver nil si no existe un usuario con ese email' do
+    expect(RepositorioUsuarios.new.buscar_con_email('nadie@test.com')).to be_nil
+  end
 end

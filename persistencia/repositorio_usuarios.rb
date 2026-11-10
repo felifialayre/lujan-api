@@ -13,6 +13,8 @@ class RepositorioUsuarios < AbstractRepository
 
   def buscar_con_email(email)
     found_record = dataset.first(email: email)
+    return nil if found_record.nil?
+
     load_object(found_record)
   end
 
