@@ -19,4 +19,17 @@ describe DatosDePelicula do
     expect(datos.titulo).to be_nil
     expect(datos.identificador).to eq 'nf-0001'
   end
+
+  it 'deberia construir un lote con un dato por cada hash' do
+    lote = described_class.desde_lote([{ titulo: 'Matrix', identificador: 'nf-0001',
+                                         anio: 1999, genero: 'Ciencia ficción' },
+                                       { titulo: 'Inception', identificador: 'nf-0002',
+                                         anio: 2010, genero: 'Acción' }])
+
+    expect(lote.size).to eq 2
+    expect(lote.first.titulo).to eq 'Matrix'
+    expect(lote.first.identificador).to eq 'nf-0001'
+    expect(lote.last.titulo).to eq 'Inception'
+    expect(lote.last.identificador).to eq 'nf-0002'
+  end
 end
