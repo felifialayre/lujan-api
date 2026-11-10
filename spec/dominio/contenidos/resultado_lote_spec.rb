@@ -28,4 +28,16 @@ describe ResultadoLote do
     expect(resultado.aceptadas.size).to eq 3
     expect(resultado).to be_exitoso
   end
+
+  it 'deberia rechazar una pelicula con campos faltantes' do
+    datos = [DatosDePelicula.new(nil, 'nf-0099', 1999, 'Acción')]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado.aceptadas).to be_empty
+    expect(resultado.rechazadas.size).to eq 1
+    expect(resultado.rechazadas.first.posicion).to eq 0
+    expect(resultado.rechazadas.first.identificador).to eq 'nf-0099'
+    expect(resultado.rechazadas.first.motivo).to eq 'campos_faltantes'
+  end
 end

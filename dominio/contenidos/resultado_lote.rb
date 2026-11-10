@@ -1,4 +1,6 @@
 require_relative 'pelicula'
+require_relative 'rechazo'
+require_relative '../errores'
 
 class ResultadoLote
   attr_reader :aceptadas, :rechazadas
@@ -17,6 +19,16 @@ class ResultadoLote
   private
 
   def procesar
-    @datos.each { |datos| @aceptadas << Pelicula.desde_datos(datos) }
+    @datos.each_with_index { |datos, posicion| procesar_pelicula(datos, posicion) }
+  end
+
+  def procesar_pelicula(datos, posicion)
+    @aceptadas << Pelicula.desde_datos(datos)
+  rescue PeliculaInvalida => e
+    rechazar(posicion, datos.identificador, e.motivo)
+  end
+
+  def rechazar(posicion, identificador, motivo)
+    @rechazadas << Rechazo.new(posicion, identificador, motivo)
   end
 end
