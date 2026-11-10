@@ -1,6 +1,3 @@
-PASO_ENVIAR_PELICULA = 'envío la película {string} con identificador {string}, ' \
-                       'año {string} y género {string}'.freeze
-
 def enviar_lote(peliculas)
   Faraday.post('/peliculas', { peliculas: peliculas }.to_json,
                { 'Content-Type' => 'application/json' })
@@ -15,7 +12,15 @@ Dado('un lote de {int} películas válidas') do |cantidad|
   @lote = (1..cantidad).map { |numero| pelicula_valida(numero) }
 end
 
-Cuando(PASO_ENVIAR_PELICULA) do |titulo, identificador, anio, genero|
+Dado('que existe la película {string} con identificador {string}') do |titulo, identificador|
+  pelicula = { titulo: titulo, identificador: identificador, anio: 1999, genero: 'Ciencia ficción' }
+  response = enviar_lote([pelicula])
+  expect(response.status).to eq 201
+end
+
+Cuando('envío la película {string} con identificador {string}, año {string} y género {string}') do
+  |titulo, identificador, anio, genero|
+
   pelicula = { titulo: titulo, identificador: identificador, anio: anio, genero: genero }
   @response = enviar_lote([pelicula])
 end
@@ -47,14 +52,16 @@ Entonces('la película con identificador {string} está dada de alta') do |ident
 end
 
 Entonces('la cantidad de películas dadas de alta es {int}') do |cantidad|
-  response = Faraday.get('/peliculas')
-  expect(response.status).to eq 200
-
-  expect(JSON.parse(response.body).size).to eq cantidad
+  expect(RepositorioPeliculas.new.all.size).to eq cantidad
 end
 
 Entonces('el alta falla') do
   expect(@response.status).to eq 400
+  expect(RepositorioPeliculas.new.all).to be_empty
+end
+
+Entonces('la respuesta tiene código {int}') do |codigo|
+  expect(@response.status).to eq codigo
 end
 
 Entonces('el error indica que se superó el máximo de {int} películas') do |maximo|
