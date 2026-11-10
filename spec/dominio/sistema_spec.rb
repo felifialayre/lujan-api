@@ -101,4 +101,12 @@ describe Sistema do
     expect { sistema.registrar_lote_peliculas([]) }
       .to raise_error(LoteVacio, 'El lote no puede estar vacío')
   end
+
+  it 'deberia rechazar una visualizacion de un usuario no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_email)
+      .with('desconocido@test.com').and_return(nil)
+
+    expect { sistema.registrar_visualizacion('desconocido@test.com', 'pel-001') }
+      .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
+  end
 end

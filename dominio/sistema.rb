@@ -1,4 +1,5 @@
 require_relative 'contenidos/resultado_lote'
+require_relative 'errores'
 
 class Sistema
   def initialize(repositorio_usuarios, repositorio_peliculas)
@@ -18,6 +19,11 @@ class Sistema
     resultado = ResultadoLote.new(datos, @repositorio_peliculas)
     resultado.aceptadas.each { |pelicula| @repositorio_peliculas.save(pelicula) }
     resultado
+  end
+
+  def registrar_visualizacion(email, _identificador)
+    usuario = @repositorio_usuarios.buscar_con_email(email)
+    raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
   end
 
   def buscar_usuario_por_chat_id(chat_id)

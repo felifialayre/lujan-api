@@ -25,3 +25,7 @@ class AnioInvalido < PeliculaInvalida
     'anio_invalido'
   end
 end
+
+# Errores de visualización
+
+class UsuarioNoRegistrado < StandardError; end
