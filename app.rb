@@ -127,7 +127,7 @@ post '/peliculas' do
     resultado = sistema.registrar_lote_peliculas(DatosDePelicula.desde_lote(@params[:peliculas]))
     status estado_del_alta(resultado)
     json(resultado_a_json(resultado))
-  rescue LoteDemasiadoGrande, LoteVacio => e
+  rescue LoteDemasiadoGrande, LoteVacio, LoteInvalido => e
     status 400
     json({ error: e.message })
   end
