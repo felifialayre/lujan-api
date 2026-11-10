@@ -53,4 +53,17 @@ describe ResultadoLote do
     expect(resultado.aceptadas.size).to eq 1
     expect(resultado.aceptadas.first.identificador).to eq 'nf-0001'
   end
+
+  it 'deberia ser fallido si todas las peliculas son invalidas' do
+    datos = [
+      DatosDePelicula.new(nil, 'nf-0098', 1999, 'Acción'),
+      DatosDePelicula.new('Matrix', 'nf-0099', 1999, nil)
+    ]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).to be_fallido
+    expect(resultado.aceptadas).to be_empty
+    expect(resultado).not_to be_parcial
+  end
 end

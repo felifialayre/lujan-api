@@ -20,6 +20,10 @@ class ResultadoLote
     @aceptadas.any? && @rechazadas.any?
   end
 
+  def fallido?
+    @aceptadas.empty?
+  end
+
   private
 
   def procesar
