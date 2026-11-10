@@ -1,6 +1,6 @@
-require_relative 'pelicula'
+require_relative 'contenidos/pelicula'
 require_relative 'errores'
-require_relative 'resultado_de_alta'
+require_relative 'contenidos/resultado_de_alta'
 
 class Sistema
   MAXIMO_PELICULAS_POR_LOTE = 100

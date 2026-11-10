@@ -1,9 +1,9 @@
 require 'spec_helper'
 require_relative '../../dominio/sistema'
-require_relative '../../dominio/usuario'
+require_relative '../../dominio/usuarios/usuario'
 require_relative '../../persistencia/repositorio_usuarios'
-require_relative '../../dominio/pelicula'
-require_relative '../../dominio/datos_de_pelicula'
+require_relative '../../dominio/contenidos/pelicula'
+require_relative '../../dominio/contenidos/datos_de_pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
 
 describe Sistema do

@@ -1,4 +1,4 @@
-require_relative 'errores'
+require_relative '../errores'
 
 class Usuario
   attr_reader :chat_id, :email, :updated_on, :created_on

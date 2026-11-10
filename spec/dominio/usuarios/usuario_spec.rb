@@ -1,5 +1,5 @@
 require 'spec_helper'
-require_relative '../../dominio/usuario'
+require_relative '../../../dominio/usuarios/usuario'
 
 describe Usuario do
   it 'expone el chat_id ademas del email' do

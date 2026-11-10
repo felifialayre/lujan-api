@@ -1,6 +1,6 @@
 require 'spec_helper'
-require_relative '../../dominio/pelicula'
-require_relative '../../dominio/errores'
+require_relative '../../../dominio/contenidos/pelicula'
+require_relative '../../../dominio/errores'
 
 describe Pelicula do
   let(:identificador) { 'e8d97071-ccec-40dc-bfa4-480f1ff751a5' }

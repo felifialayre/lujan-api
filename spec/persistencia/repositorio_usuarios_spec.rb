@@ -1,5 +1,5 @@
 require 'integration_helper'
-require_relative '../../dominio/usuario'
+require_relative '../../dominio/usuarios/usuario'
 require_relative '../../persistencia/repositorio_usuarios'
 
 describe 'RepositorioUsuarios', :integration do

@@ -1,4 +1,4 @@
-require_relative 'errores'
+require_relative '../errores'
 
 class Pelicula
   attr_reader :titulo, :identificador, :anio, :genero, :created_on, :updated_on
