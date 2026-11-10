@@ -69,6 +69,22 @@ describe ResultadoLote do
     expect(resultado).to be_fallido
   end
 
+  it 'deberia rechazar todas las apariciones de un identificador repetido' do
+    datos = [
+      DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
+      DatosDePelicula.new('Inception', 'nf-0001', 2010, 'Acción'),
+      DatosDePelicula.new('Interstellar', 'nf-0002', 2014, 'Ciencia ficción')
+    ]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).to be_parcial
+    expect(resultado.aceptadas.map(&:identificador)).to eq ['nf-0002']
+    expect(resultado.rechazadas.map(&:identificador)).to eq %w[nf-0001 nf-0001]
+    expect(resultado.rechazadas.map(&:motivo))
+      .to all(eq ResultadoLote::MOTIVO_IDENTIFICADOR_REPETIDO)
+  end
+
   it 'deberia aceptar un lote de 3 peliculas validas' do
     datos = [
       DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),

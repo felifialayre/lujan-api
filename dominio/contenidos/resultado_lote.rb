@@ -8,6 +8,7 @@ class ResultadoLote
   MENSAJE_LOTE_DEMASIADO_GRANDE =
     "No se pueden dar de alta más de #{MAXIMO_PELICULAS} películas en un lote".freeze
   MOTIVO_IDENTIFICADOR_EXISTENTE = 'identificador_existente'.freeze
+  MOTIVO_IDENTIFICADOR_REPETIDO = 'identificador_repetido'.freeze
 
   attr_reader :aceptadas, :rechazadas
 
@@ -17,6 +18,7 @@ class ResultadoLote
     @aceptadas = []
     @rechazadas = []
     validar_lote!
+    @identificadores_repetidos = identificadores_repetidos
     procesar
   end
 
@@ -49,6 +51,9 @@ class ResultadoLote
 
   def procesar_pelicula(datos, posicion)
     pelicula = Pelicula.desde_datos(datos)
+    if @identificadores_repetidos.include?(datos.identificador)
+      return rechazar(posicion, datos.identificador, MOTIVO_IDENTIFICADOR_REPETIDO)
+    end
     if existente?(datos.identificador)
       return rechazar(posicion, datos.identificador, MOTIVO_IDENTIFICADOR_EXISTENTE)
     end
@@ -56,6 +61,11 @@ class ResultadoLote
     @aceptadas << pelicula
   rescue PeliculaInvalida => e
     rechazar(posicion, datos.identificador, e.motivo)
+  end
+
+  def identificadores_repetidos
+    identificadores = @datos.map(&:identificador).reject { |id| id.to_s.strip.empty? }
+    identificadores.tally.select { |_identificador, cantidad| cantidad > 1 }.keys
   end
 
   def existente?(identificador)
