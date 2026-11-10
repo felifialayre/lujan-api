@@ -130,7 +130,7 @@
         "/peliculas": {
             "post": {
                 "summary": "Alta de una o más películas",
-                "description": "Registra un lote de hasta 100 películas. Las películas válidas se dan de alta y las inválidas se rechazan indicando su identificador y motivo. Un lote vacío o de más de 100 películas se rechaza completo.",
+                "description": "Registra un lote de hasta 100 películas. Se procesan todas las que se pueden: la respuesta informa la cantidad de películas procesadas y, por cada una que no se pudo procesar, su posición en el lote, su identificador y el motivo. Un lote vacío o de más de 100 películas se rechaza completo, porque el problema es del lote y no de un registro.",
                 "operationId": "Alta de películas",
                 "tags": [
                     "peliculas"
@@ -147,17 +147,7 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Todas las películas fueron dadas de alta",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ResponseAltaPeliculas"
-                                }
-                            }
-                        }
-                    },
-                    "207": {
-                        "description": "Alta parcial: algunas películas se dieron de alta y otras fueron rechazadas",
+                        "description": "El lote se procesó: se dieron de alta las películas válidas. Puede haber películas rechazadas en la misma respuesta (alta parcial)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -167,7 +157,7 @@
                         }
                     },
                     "400": {
-                        "description": "Solicitud inválida: lote vacío, más de 100 películas, o todas las películas rechazadas",
+                        "description": "Solicitud inválida: lote vacío, más de 100 películas, o ninguna película pudo procesarse",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -194,6 +184,55 @@
                         }
                     }
                 }
+            },
+            "get": {
+                "summary": "Obtener película por identificador o listar películas",
+                "description": "Si se envía identificador, devuelve esa película; si no, devuelve todas.",
+                "parameters": [
+                    {
+                        "name": "identificador",
+                        "in": "query",
+                        "required": false,
+                        "description": "Identificador de la película",
+                        "schema": {
+                            "type": "string",
+                            "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                        }
+                    }
+                ],
+                "operationId": "Obtener películas",
+                "responses": {
+                    "200": {
+                        "description": "Película encontrada o listado de películas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Pelicula"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Response200TodasPeliculas"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Película no encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404PeliculaNoEncontrada"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "peliculas"
+                ]
             }
         }
     },
@@ -325,6 +364,11 @@
             "ResponseAltaPeliculas": {
                 "type": "object",
                 "properties": {
+                    "procesadas": {
+                        "type": "integer",
+                        "description": "Cantidad de películas procesadas exitosamente",
+                        "example": 1
+                    },
                     "registradas": {
                         "type": "array",
                         "description": "Identificadores de las películas dadas de alta",
@@ -354,7 +398,8 @@
                     },
                     "identificador": {
                         "type": "string",
-                        "example": "nf-0099"
+                        "example": "nf-0099",
+                        "description": "Identificador de la película rechazada, o 'sin_identificador' si el request no lo trajo"
                     },
                     "motivo": {
                         "type": "string",
@@ -365,6 +410,46 @@
                             "identificador_existente"
                         ],
                         "example": "campos_faltantes"
+                    }
+                }
+            },
+            "Pelicula": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Matrix"
+                    },
+                    "anio": {
+                        "type": "integer",
+                        "example": 1999
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Ciencia ficción"
+                    }
+                }
+            },
+            "Response200TodasPeliculas": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/Pelicula"
+                }
+            },
+            "Response404PeliculaNoEncontrada": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Pelicula no encontrada"
                     }
                 }
             }
