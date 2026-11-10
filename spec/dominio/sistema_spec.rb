@@ -51,9 +51,9 @@ describe Sistema do
     resultado = sistema.registrar_lote_peliculas(lote)
 
     expect(resultado).to be_exitoso
-    expect(resultado.registradas.size).to eq 1
-    expect(resultado.registradas.first.identificador).to eq 'nf-0001'
-    expect(repositorio_peliculas).to have_received(:save).with(resultado.registradas.first)
+    expect(resultado.aceptadas.size).to eq 1
+    expect(resultado.aceptadas.first.identificador).to eq 'nf-0001'
+    expect(repositorio_peliculas).to have_received(:save).with(resultado.aceptadas.first)
   end
 
   it 'deberia registrar las validas y rechazar las que tienen campos faltantes' do
@@ -64,7 +64,7 @@ describe Sistema do
     resultado = sistema.registrar_lote_peliculas(lote)
 
     expect(resultado).to be_parcial
-    expect(resultado.registradas.size).to eq 1
+    expect(resultado.aceptadas.size).to eq 1
     expect(resultado.rechazadas.size).to eq 1
     expect(resultado.rechazadas.first.posicion).to eq 1
     expect(resultado.rechazadas.first.identificador).to eq 'nf-0099'

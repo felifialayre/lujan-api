@@ -48,9 +48,13 @@ def estado_del_alta(resultado)
   400
 end
 
+def rechazo_a_json(rechazo)
+  { posicion: rechazo.posicion, identificador: rechazo.identificador, motivo: rechazo.motivo }
+end
+
 def resultado_a_json(resultado)
-  { registradas: resultado.registradas.map(&:identificador),
-    rechazadas: resultado.rechazadas.map(&:to_h) }
+  { registradas: resultado.aceptadas.map(&:identificador),
+    rechazadas: resultado.rechazadas.map { |rechazo| rechazo_a_json(rechazo) } }
 end
 
 def pelicula_a_json(pelicula)
