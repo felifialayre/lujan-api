@@ -7,11 +7,13 @@ class ResultadoLote
   MENSAJE_LOTE_VACIO = 'El lote no puede estar vacío'.freeze
   MENSAJE_LOTE_DEMASIADO_GRANDE =
     "No se pueden dar de alta más de #{MAXIMO_PELICULAS} películas en un lote".freeze
+  MOTIVO_IDENTIFICADOR_EXISTENTE = 'identificador_existente'.freeze
 
   attr_reader :aceptadas, :rechazadas
 
-  def initialize(datos, _repositorio_peliculas)
+  def initialize(datos, repositorio_peliculas)
     @datos = datos
+    @repositorio_peliculas = repositorio_peliculas
     @aceptadas = []
     @rechazadas = []
     validar_lote!
@@ -42,9 +44,18 @@ class ResultadoLote
   end
 
   def procesar_pelicula(datos, posicion)
-    @aceptadas << Pelicula.desde_datos(datos)
+    pelicula = Pelicula.desde_datos(datos)
+    if existente?(datos.identificador)
+      return rechazar(posicion, datos.identificador, MOTIVO_IDENTIFICADOR_EXISTENTE)
+    end
+
+    @aceptadas << pelicula
   rescue PeliculaInvalida => e
     rechazar(posicion, datos.identificador, e.motivo)
+  end
+
+  def existente?(identificador)
+    !@repositorio_peliculas.buscar_con_identificador(identificador).nil?
   end
 
   def rechazar(posicion, identificador, motivo)

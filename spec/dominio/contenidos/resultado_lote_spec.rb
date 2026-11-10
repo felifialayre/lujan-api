@@ -6,6 +6,10 @@ require_relative '../../../persistencia/repositorio_peliculas'
 describe ResultadoLote do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
 
+  before do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+  end
+
   it 'deberia aceptar una pelicula valida' do
     datos = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')]
 
@@ -14,6 +18,21 @@ describe ResultadoLote do
     expect(resultado.aceptadas.size).to eq 1
     expect(resultado.aceptadas.first.identificador).to eq 'nf-0001'
     expect(resultado).to be_exitoso
+  end
+
+  it 'deberia rechazar una pelicula con identificador existente' do
+    existente = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(existente)
+    datos = [DatosDePelicula.new('Inception', 'nf-0001', 2010, 'Acción')]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado.aceptadas).to be_empty
+    expect(resultado.rechazadas.size).to eq 1
+    expect(resultado.rechazadas.first.identificador).to eq 'nf-0001'
+    expect(resultado.rechazadas.first.motivo)
+      .to eq ResultadoLote::MOTIVO_IDENTIFICADOR_EXISTENTE
   end
 
   it 'deberia aceptar un lote de 3 peliculas validas' do
