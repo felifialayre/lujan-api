@@ -75,6 +75,11 @@ def pelicula_a_json(pelicula)
     anio: pelicula.anio, genero: pelicula.genero }
 end
 
+def visualizacion_a_json(visualizacion)
+  { id: visualizacion.id, usuario_id: visualizacion.usuario_id,
+    pelicula_id: visualizacion.pelicula_id }
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -157,5 +162,17 @@ get '/peliculas' do
   else
     status 200
     json(sistema.peliculas.map { |peli| pelicula_a_json(peli) })
+  end
+end
+
+post '/visualizaciones' do
+  logger.debug("POST /visualizaciones: #{@params}")
+  begin
+    visualizacion = sistema.registrar_visualizacion(@params[:email], @params[:identificador])
+    status 201
+    json(visualizacion_a_json(visualizacion))
+  rescue UsuarioNoRegistrado, PeliculaInexistente => e
+    status 404
+    json({ error: e.message })
   end
 end

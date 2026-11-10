@@ -27,4 +27,9 @@ end
 
 Entonces('la operación es exitosa') do
   expect(@response.status).to eq 201
+
+  visualizacion = JSON.parse(@response.body)
+  expect(visualizacion['id']).not_to be_nil
+  expect(visualizacion['usuario_id']).not_to be_nil
+  expect(visualizacion['pelicula_id']).not_to be_nil
 end
