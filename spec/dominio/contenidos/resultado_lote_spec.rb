@@ -71,4 +71,14 @@ describe ResultadoLote do
     expect { described_class.new([], repositorio_peliculas) }
       .to raise_error(LoteVacio, 'El lote no puede estar vacío')
   end
+
+  it 'deberia rechazar un lote de mas de 100 peliculas' do
+    datos = (1..101).map do |numero|
+      DatosDePelicula.new('Matrix', "nf-#{numero}", 1999, 'Acción')
+    end
+
+    expect { described_class.new(datos, repositorio_peliculas) }
+      .to raise_error(LoteDemasiadoGrande,
+                      'No se pueden dar de alta más de 100 películas en un lote')
+  end
 end

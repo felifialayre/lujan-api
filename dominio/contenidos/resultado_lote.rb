@@ -3,7 +3,10 @@ require_relative 'rechazo'
 require_relative '../errores'
 
 class ResultadoLote
+  MAXIMO_PELICULAS = 100
   MENSAJE_LOTE_VACIO = 'El lote no puede estar vacío'.freeze
+  MENSAJE_LOTE_DEMASIADO_GRANDE =
+    "No se pueden dar de alta más de #{MAXIMO_PELICULAS} películas en un lote".freeze
 
   attr_reader :aceptadas, :rechazadas
 
@@ -31,6 +34,7 @@ class ResultadoLote
 
   def validar_lote!
     raise LoteVacio, MENSAJE_LOTE_VACIO if @datos.empty?
+    raise LoteDemasiadoGrande, MENSAJE_LOTE_DEMASIADO_GRANDE if @datos.size > MAXIMO_PELICULAS
   end
 
   def procesar
