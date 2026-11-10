@@ -140,8 +140,8 @@ describe Sistema do
 
     visualizacion = sistema.registrar_visualizacion('juan@test.com', 'pel-001')
 
-    expect(visualizacion.usuario_id).to eq 1
-    expect(visualizacion.pelicula_id).to eq 2
+    expect(visualizacion.usuario).to eq usuario
+    expect(visualizacion.pelicula).to eq pelicula
     expect(visualizacion.id).to eq 10
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
   end

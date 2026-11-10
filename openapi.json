@@ -548,6 +548,12 @@
                     "pelicula_id": {
                         "type": "integer",
                         "example": 1
+                    },
+                    "usuario": {
+                        "$ref": "#/components/schemas/Usuario"
+                    },
+                    "pelicula": {
+                        "$ref": "#/components/schemas/Pelicula"
                     }
                 }
             },

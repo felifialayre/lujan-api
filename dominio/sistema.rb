@@ -30,7 +30,7 @@ class Sistema
     pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)
     raise PeliculaInexistente, 'Pelicula inexistente' if pelicula.nil?
 
-    visualizacion = Visualizacion.new(usuario.id, pelicula.id)
+    visualizacion = Visualizacion.new(usuario, pelicula)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
   end

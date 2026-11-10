@@ -1,11 +1,15 @@
 require 'spec_helper'
 require_relative '../../../dominio/visualizaciones/visualizacion'
+require_relative '../../../dominio/usuarios/usuario'
+require_relative '../../../dominio/contenidos/pelicula'
 
 describe Visualizacion do
   it 'deberia exponer el usuario y la pelicula visualizada' do
-    visualizacion = described_class.new(1, 2)
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
 
-    expect(visualizacion.usuario_id).to eq 1
-    expect(visualizacion.pelicula_id).to eq 2
+    expect(visualizacion.usuario).to eq usuario
+    expect(visualizacion.pelicula).to eq pelicula
   end
 end

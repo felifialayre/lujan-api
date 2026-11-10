@@ -40,6 +40,10 @@ Entonces('la operación es exitosa') do
   expect(visualizacion['id']).not_to be_nil
   expect(visualizacion['usuario_id']).not_to be_nil
   expect(visualizacion['pelicula_id']).not_to be_nil
+  expect(visualizacion['usuario']).to include('id', 'email', 'chat_id')
+  expect(visualizacion['pelicula']).to include('id', 'identificador', 'titulo', 'anio', 'genero')
+  expect(visualizacion['usuario']['id']).to eq visualizacion['usuario_id']
+  expect(visualizacion['pelicula']['id']).to eq visualizacion['pelicula_id']
 end
 
 Entonces('la operación falla por pelicula inexistente') do

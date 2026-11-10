@@ -13,12 +13,12 @@ describe RepositorioVisualizaciones, :integration do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
     RepositorioPeliculas.new.save(pelicula)
 
-    visualizacion = Visualizacion.new(usuario.id, pelicula.id)
+    visualizacion = Visualizacion.new(usuario, pelicula)
     repositorio.save(visualizacion)
     recuperada = repositorio.find(visualizacion.id)
 
     expect(visualizacion.id).not_to be_nil
-    expect(recuperada.usuario_id).to eq usuario.id
-    expect(recuperada.pelicula_id).to eq pelicula.id
+    expect(recuperada.usuario.id).to eq usuario.id
+    expect(recuperada.pelicula.id).to eq pelicula.id
   end
 end

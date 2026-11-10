@@ -70,14 +70,20 @@ def resultado_a_json(resultado)
     rechazadas: resultado.rechazadas.map { |rechazo| rechazo_a_json(rechazo) } }
 end
 
+def usuario_a_json(usuario)
+  { id: usuario.id, email: usuario.email, chat_id: usuario.chat_id }
+end
+
 def pelicula_a_json(pelicula)
   { id: pelicula.id, identificador: pelicula.identificador, titulo: pelicula.titulo,
     anio: pelicula.anio, genero: pelicula.genero }
 end
 
 def visualizacion_a_json(visualizacion)
-  { id: visualizacion.id, usuario_id: visualizacion.usuario_id,
-    pelicula_id: visualizacion.pelicula_id }
+  { id: visualizacion.id, usuario_id: visualizacion.usuario.id,
+    pelicula_id: visualizacion.pelicula.id,
+    usuario: usuario_a_json(visualizacion.usuario),
+    pelicula: pelicula_a_json(visualizacion.pelicula) }
 end
 
 options '*' do

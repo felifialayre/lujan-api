@@ -1,19 +1,30 @@
 require_relative './abstract_repository'
+require_relative './repositorio_peliculas'
+require_relative './repositorio_usuarios'
 
 class RepositorioVisualizaciones < AbstractRepository
   self.table_name = :visualizaciones
   self.model_class = 'Visualizacion'
 
+  def initialize(repositorio_usuarios = RepositorioUsuarios.new,
+                 repositorio_peliculas = RepositorioPeliculas.new)
+    super()
+    @repositorio_usuarios = repositorio_usuarios
+    @repositorio_peliculas = repositorio_peliculas
+  end
+
   protected
 
   def load_object(a_hash)
-    Visualizacion.new(a_hash[:usuario_id], a_hash[:pelicula_id], a_hash[:id])
+    usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
+    pelicula = @repositorio_peliculas.find(a_hash[:pelicula_id])
+    Visualizacion.new(usuario, pelicula, a_hash[:id])
   end
 
   def changeset(visualizacion)
     {
-      usuario_id: visualizacion.usuario_id,
-      pelicula_id: visualizacion.pelicula_id
+      usuario_id: visualizacion.usuario.id,
+      pelicula_id: visualizacion.pelicula.id
     }
   end
 end
