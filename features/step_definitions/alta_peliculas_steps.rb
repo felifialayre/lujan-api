@@ -12,6 +12,12 @@ Dado('un lote de {int} películas válidas') do |cantidad|
   @lote = (1..cantidad).map { |numero| pelicula_valida(numero) }
 end
 
+Dado('el lote incluye la película {string} sin el campo {string}') do |identificador, campo|
+  pelicula = pelicula_valida(@lote.size + 1).merge(identificador: identificador)
+  pelicula.delete(campo.to_sym)
+  @lote << pelicula
+end
+
 Dado('que existe la película {string} con identificador {string}') do |titulo, identificador|
   pelicula = { titulo: titulo, identificador: identificador, anio: 1999, genero: 'Ciencia ficción' }
   response = enviar_lote([pelicula])
@@ -19,7 +25,7 @@ Dado('que existe la película {string} con identificador {string}') do |titulo, 
 end
 
 Cuando('envío la película {string} con identificador {string}, año {string} y género {string}') do
-  |titulo, identificador, anio, genero|
+|titulo, identificador, anio, genero|
 
   pelicula = { titulo: titulo, identificador: identificador, anio: anio, genero: genero }
   @response = enviar_lote([pelicula])
@@ -36,7 +42,7 @@ Dado('un lote con una película {string} sin el campo {string}') do |identificad
 end
 
 Dado('un lote con películas válidas de identificadores {string}, {string} y {string}') do
-  |identificador1, identificador2, identificador3|
+|identificador1, identificador2, identificador3|
   identificadores = [identificador1, identificador2, identificador3]
   @lote = identificadores.each_with_index.map do |identificador, indice|
     pelicula_valida(indice + 1).merge(identificador: identificador)
@@ -89,9 +95,17 @@ Entonces('el error indica que hay campos faltantes') do
 end
 
 Entonces('la respuesta indica que no se procesó la película {string} por identificador repetido') do
-  |identificador|
+|identificador|
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response['rechazadas'])
     .to include(a_hash_including('identificador' => identificador,
                                  'motivo' => 'identificador_repetido'))
+end
+
+Entonces('la respuesta indica que no se procesó la película {string} por campos faltantes') do
+|identificador|
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['rechazadas'])
+    .to include(a_hash_including('identificador' => identificador,
+                                 'motivo' => 'campos_faltantes'))
 end
