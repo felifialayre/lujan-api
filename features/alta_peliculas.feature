@@ -53,7 +53,6 @@ Característica: Alta de películas
     Entonces la respuesta tiene código 409
     Y la cantidad de películas dadas de alta es 1
 
-  @wip
   Escenario: AP8 - Las películas con identificador repetido dentro del lote no se procesan
     Dado un lote con películas válidas de identificadores "nf-0001", "nf-0001" y "nf-0002"
     Cuando envío el lote
