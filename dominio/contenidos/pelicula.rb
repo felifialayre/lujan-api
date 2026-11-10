@@ -2,6 +2,7 @@ require_relative '../errores'
 
 class Pelicula
   ANIO_MINIMO = 1800
+  ANIO_MAXIMO = Time.now.year
 
   attr_reader :titulo, :identificador, :anio, :genero, :created_on, :updated_on
   attr_accessor :id
@@ -30,6 +31,7 @@ class Pelicula
 
     anio_numerico = anio.to_i
     raise AnioInvalido if anio_numerico < ANIO_MINIMO
+    raise AnioInvalido if anio_numerico > ANIO_MAXIMO
 
     anio_numerico
   end
