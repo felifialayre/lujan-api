@@ -35,12 +35,24 @@ Dado('un lote con una película {string} sin el campo {string}') do |identificad
   @lote = [pelicula]
 end
 
+Dado('un lote con películas válidas de identificadores {string}, {string} y {string}') do
+  |identificador1, identificador2, identificador3|
+  identificadores = [identificador1, identificador2, identificador3]
+  @lote = identificadores.each_with_index.map do |identificador, indice|
+    pelicula_valida(indice + 1).merge(identificador: identificador)
+  end
+end
+
 Cuando('envío el lote') do
   @response = enviar_lote(@lote)
 end
 
 Entonces('el alta se da exitosamente') do
   expect(@response.status).to eq 201
+end
+
+Entonces('el alta es parcial') do
+  expect(@response.status).to eq 207
 end
 
 Entonces('la película con identificador {string} está dada de alta') do |identificador|
@@ -74,4 +86,12 @@ Entonces('el error indica que hay campos faltantes') do
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response['rechazadas'])
     .to include(a_hash_including('motivo' => 'campos_faltantes'))
+end
+
+Entonces('la respuesta indica que no se procesó la película {string} por identificador repetido') do
+  |identificador|
+  parsed_response = JSON.parse(@response.body)
+  expect(parsed_response['rechazadas'])
+    .to include(a_hash_including('identificador' => identificador,
+                                 'motivo' => 'identificador_repetido'))
 end
