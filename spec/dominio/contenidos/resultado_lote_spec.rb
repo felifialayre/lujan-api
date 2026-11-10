@@ -15,4 +15,17 @@ describe ResultadoLote do
     expect(resultado.aceptadas.first.identificador).to eq 'nf-0001'
     expect(resultado).to be_exitoso
   end
+
+  it 'deberia aceptar un lote de 3 peliculas validas' do
+    datos = [
+      DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
+      DatosDePelicula.new('Inception', 'nf-0002', 2010, 'Acción'),
+      DatosDePelicula.new('Interstellar', 'nf-0003', 2014, 'Ciencia ficción')
+    ]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado.aceptadas.size).to eq 3
+    expect(resultado).to be_exitoso
+  end
 end
