@@ -6,11 +6,11 @@
             "description": ""
         },
         {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
+            "url": "https://api.9521.com.ar/lujan-test",
             "description": ""
         },
         {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
+            "url": "https://api.9521.com.ar/lujan-prod",
             "description": ""
         }
     ],
@@ -27,6 +27,10 @@
         {
             "name": "usuarios",
             "description": "Operaciones sobre las usuarios"
+        },
+        {
+            "name": "peliculas",
+            "description": "Operaciones sobre las películas"
         }
     ],
     "paths": {
@@ -122,6 +126,75 @@
                     "usuarios"
                 ]
             }
+        },
+        "/peliculas": {
+            "post": {
+                "summary": "Alta de una o más películas",
+                "description": "Registra un lote de hasta 100 películas. Las películas válidas se dan de alta y las inválidas se rechazan indicando su identificador y motivo. Un lote vacío o de más de 100 películas se rechaza completo.",
+                "operationId": "Alta de películas",
+                "tags": [
+                    "peliculas"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestAltaPeliculas"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Todas las películas fueron dadas de alta",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseAltaPeliculas"
+                                }
+                            }
+                        }
+                    },
+                    "207": {
+                        "description": "Alta parcial: algunas películas se dieron de alta y otras fueron rechazadas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseAltaPeliculas"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Solicitud inválida: lote vacío, más de 100 películas, o todas las películas rechazadas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Response400Error"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/ResponseAltaPeliculas"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto: todas las películas fueron rechazadas por identificador existente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseAltaPeliculas"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -201,6 +274,97 @@
                     "error": {
                         "type": "string",
                         "example": "Usuario no encontrado"
+                    }
+                }
+            },
+            "RequestAltaPeliculas": {
+                "type": "object",
+                "required": [
+                    "peliculas"
+                ],
+                "properties": {
+                    "peliculas": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 100,
+                        "items": {
+                            "$ref": "#/components/schemas/PeliculaInput"
+                        }
+                    }
+                }
+            },
+            "PeliculaInput": {
+                "type": "object",
+                "required": [
+                    "titulo",
+                    "identificador",
+                    "anio",
+                    "genero"
+                ],
+                "properties": {
+                    "titulo": {
+                        "type": "string",
+                        "example": "Matrix"
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador único de la película (por ejemplo el ID de OMDB o un UUID)",
+                        "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                    },
+                    "anio": {
+                        "type": "integer",
+                        "description": "Año de la película, entre 1800 y el año actual",
+                        "example": 1999
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Ciencia ficción"
+                    }
+                }
+            },
+            "ResponseAltaPeliculas": {
+                "type": "object",
+                "properties": {
+                    "registradas": {
+                        "type": "array",
+                        "description": "Identificadores de las películas dadas de alta",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                        ]
+                    },
+                    "rechazadas": {
+                        "type": "array",
+                        "description": "Películas que no se pudieron procesar",
+                        "items": {
+                            "$ref": "#/components/schemas/Rechazo"
+                        }
+                    }
+                }
+            },
+            "Rechazo": {
+                "type": "object",
+                "properties": {
+                    "posicion": {
+                        "type": "integer",
+                        "description": "Posición de la película dentro del lote (base 0)",
+                        "example": 1
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "example": "nf-0099"
+                    },
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "campos_faltantes",
+                            "anio_invalido",
+                            "identificador_repetido",
+                            "identificador_existente"
+                        ],
+                        "example": "campos_faltantes"
                     }
                 }
             }
