@@ -33,7 +33,6 @@ Característica: Alta de películas
     Cuando envío el lote
     Entonces el alta falla
 
-  @wip
   Esquema del escenario: AP6 - Una película con un campo obligatorio faltante se rechaza
     Dado un lote con una película "nf-0001" sin el campo "<campo>"
     Cuando envío el lote
