@@ -11,6 +11,11 @@ class RepositorioUsuarios < AbstractRepository
     load_object(found_record)
   end
 
+  def buscar_con_email(email)
+    found_record = dataset.first(email: email)
+    load_object(found_record)
+  end
+
   protected
 
   def load_object(a_hash)
