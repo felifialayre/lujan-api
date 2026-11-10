@@ -58,7 +58,7 @@ Entonces('el alta se da exitosamente') do
 end
 
 Entonces('el alta es parcial') do
-  expect(@response.status).to eq 207
+  expect(@response.status).to eq 201
 end
 
 Entonces('la película con identificador {string} está dada de alta') do |identificador|

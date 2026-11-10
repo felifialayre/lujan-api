@@ -42,11 +42,10 @@ def sistema
 end
 
 def estado_del_alta(resultado)
-  return 201 if resultado.exitoso?
   return 409 if resultado.conflicto?
-  return 207 if resultado.parcial?
+  return 400 if resultado.fallido?
 
-  400
+  201
 end
 
 def rechazo_a_json(rechazo)
@@ -54,7 +53,8 @@ def rechazo_a_json(rechazo)
 end
 
 def resultado_a_json(resultado)
-  { registradas: resultado.aceptadas.map(&:identificador),
+  { procesadas: resultado.aceptadas.size,
+    registradas: resultado.aceptadas.map(&:identificador),
     rechazadas: resultado.rechazadas.map { |rechazo| rechazo_a_json(rechazo) } }
 end
 
