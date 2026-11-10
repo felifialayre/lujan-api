@@ -69,7 +69,6 @@ Característica: Alta de películas
     Y la respuesta indica que no se procesó la película "nf-0099" por campos faltantes
     Y la cantidad de películas dadas de alta es 2
 
-  @wip
   Esquema del escenario: AP10 - Una película con un año inválido se rechaza
     Cuando envío la película "Matrix" con identificador "nf-0001", año "<anio>" y género "Ciencia ficción"
     Entonces el alta falla
