@@ -63,12 +63,6 @@ def pelicula_a_json(pelicula)
     anio: pelicula.anio, genero: pelicula.genero }
 end
 
-def datos_de_peliculas(lote)
-  lote.map do |datos|
-    DatosDePelicula.new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero])
-  end
-end
-
 options '*' do
   habilitar_cors(response)
   200
@@ -130,7 +124,7 @@ end
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   begin
-    resultado = sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
+    resultado = sistema.registrar_lote_peliculas(DatosDePelicula.desde_lote(@params[:peliculas]))
     status estado_del_alta(resultado)
     json(resultado_a_json(resultado))
   rescue LoteDemasiadoGrande, LoteVacio => e
