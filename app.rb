@@ -41,6 +41,18 @@ def sistema
   settings.sistema
 end
 
+def estado_del_alta(resultado)
+  return 201 if resultado.exitoso?
+  return 207 if resultado.parcial?
+
+  400
+end
+
+def resultado_a_json(resultado)
+  { registradas: resultado.registradas.map(&:identificador),
+    rechazadas: resultado.rechazadas.map(&:to_h) }
+end
+
 def pelicula_a_json(pelicula)
   { id: pelicula.id, identificador: pelicula.identificador, titulo: pelicula.titulo,
     anio: pelicula.anio, genero: pelicula.genero }
@@ -113,9 +125,9 @@ end
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   begin
-    sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
-    status 201
-    json({})
+    resultado = sistema.registrar_lote_peliculas(datos_de_peliculas(@params[:peliculas]))
+    status estado_del_alta(resultado)
+    json(resultado_a_json(resultado))
   rescue LoteDemasiadoGrande, LoteVacio => e
     status 400
     json({ error: e.message })
