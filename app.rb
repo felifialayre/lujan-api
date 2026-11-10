@@ -9,6 +9,8 @@ Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
+MENSAJE_JSON_INVALIDO = 'El body del request debe ser un JSON válido'.freeze
+MENSAJE_BODY_INVALIDO = 'El body del request debe ser un objeto JSON'.freeze
 
 configure do
   customer_logger = Configuration.logger
@@ -28,12 +30,21 @@ def habilitar_cors(response)
   response.headers['Access-Control-Allow-Headers'] = 'Origin, Content-Type, Accept, Authorization'
 end
 
+def body_parseado(body)
+  JSON.parse(body, symbolize_names: true)
+rescue JSON::ParserError
+  halt 400, json({ error: MENSAJE_JSON_INVALIDO })
+end
+
 before do
   habilitar_cors(response)
 
   if !request.body.nil? && request.body.size.positive?
     request.body.rewind
-    @params = JSON.parse(request.body.read, symbolize_names: true)
+    parseado = body_parseado(request.body.read)
+    halt 400, json({ error: MENSAJE_BODY_INVALIDO }) unless parseado.is_a?(Hash)
+
+    @params = parseado
   end
 end
 
