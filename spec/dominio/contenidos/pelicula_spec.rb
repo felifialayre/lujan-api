@@ -14,6 +14,13 @@ describe Pelicula do
     expect(pelicula.genero).to eq 'Ciencia ficción'
   end
 
+  describe 'validaciones de anio' do
+    it 'no permite crear una pelicula con un anio menor a 1800' do
+      expect { described_class.new('Matrix', 'nf-0001', 1799, 'Ciencia ficción') }
+        .to raise_error(PeliculaInvalida)
+    end
+  end
+
   describe 'validaciones de campos' do
     it 'no permite crear una pelicula sin titulo' do
       expect { described_class.new(nil, 'nf-0001', 1999, 'Ciencia ficción') }

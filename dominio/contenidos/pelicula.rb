@@ -1,6 +1,8 @@
 require_relative '../errores'
 
 class Pelicula
+  ANIO_MINIMO = 1800
+
   attr_reader :titulo, :identificador, :anio, :genero, :created_on, :updated_on
   attr_accessor :id
 
@@ -12,7 +14,7 @@ class Pelicula
     validar_presencia(titulo, identificador, anio, genero)
     @titulo = titulo
     @identificador = identificador
-    @anio = anio
+    @anio = validar_anio(anio)
     @genero = genero
     @id = id
   end
@@ -21,5 +23,14 @@ class Pelicula
 
   def validar_presencia(*campos)
     raise CamposFaltantes if campos.any? { |campo| campo.to_s.strip.empty? }
+  end
+
+  def validar_anio(anio)
+    raise AnioInvalido unless anio.to_s.match?(/\A\d+\z/)
+
+    anio_numerico = anio.to_i
+    raise AnioInvalido if anio_numerico < ANIO_MINIMO
+
+    anio_numerico
   end
 end

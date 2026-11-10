@@ -18,3 +18,9 @@ class CamposFaltantes < PeliculaInvalida
     'campos_faltantes'
   end
 end
+
+class AnioInvalido < PeliculaInvalida
+  def motivo
+    'anio_invalido'
+  end
+end
