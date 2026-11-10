@@ -43,6 +43,7 @@ end
 
 def estado_del_alta(resultado)
   return 201 if resultado.exitoso?
+  return 409 if resultado.conflicto?
   return 207 if resultado.parcial?
 
   400

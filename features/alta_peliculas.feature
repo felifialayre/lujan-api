@@ -47,7 +47,6 @@ Característica: Alta de películas
       | anio          |
       | genero        |
 
-  @wip
   Escenario: AP7 - Una película con un identificador que ya existe se rechaza
     Dado que existe la película "Matrix" con identificador "nf-0001"
     Cuando envío la película "Inception" con identificador "nf-0001", año "2010" y género "Acción"
