@@ -60,6 +60,15 @@ describe ResultadoLote do
     expect(resultado).to be_parcial
   end
 
+  it 'no deberia ser conflicto si el rechazo es por campos faltantes' do
+    datos = [DatosDePelicula.new(nil, 'nf-0001', 1999, 'Acción')]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).not_to be_conflicto
+    expect(resultado).to be_fallido
+  end
+
   it 'deberia aceptar un lote de 3 peliculas validas' do
     datos = [
       DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
