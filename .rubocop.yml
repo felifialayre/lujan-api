@@ -9,7 +9,9 @@ Metrics/BlockLength:
   AllowedMethods: ['controllers', 'describe', 'context']
 Layout/LineLength:
   Max: 100
-  AllowedPatterns: ['(When|Given|Then)', '(get|post|put)']
+  AllowedPatterns:
+    - '^\s*(Cuando|Entonces|Dado)\b'
+    - '(get|post|put)'
 Naming/PredicateName:
   Enabled: false
 Style/FrozenStringLiteralComment:

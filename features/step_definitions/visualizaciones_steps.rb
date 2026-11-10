@@ -1,0 +1,30 @@
+def crear_usuario_visualizacion(email)
+  request_body = { email: email, chat_id: 123 }.to_json
+  response = Faraday.post('/usuarios', request_body, { 'Content-Type' => 'application/json' })
+  expect(response.status).to eq 201
+end
+
+def crear_pelicula_visualizacion(identificador)
+  pelicula = { titulo: "Pelicula #{identificador}", identificador: identificador,
+               anio: 1999, genero: 'Ciencia ficción' }
+  request_body = { peliculas: [pelicula] }.to_json
+  response = Faraday.post('/peliculas', request_body, { 'Content-Type' => 'application/json' })
+  expect(response.status).to eq 201
+end
+
+Dado('que el usuario con mail {string} está registrado en el bot') do |email|
+  crear_usuario_visualizacion(email)
+end
+
+Y('existe la película con identificador {string}') do |identificador|
+  crear_pelicula_visualizacion(identificador)
+end
+
+Cuando('la plataforma informa que el usuario con mail {string} visualizó el contenido {string}') do |email, identificador|
+  request_body = { email: email, identificador: identificador }.to_json
+  @response = Faraday.post('/visualizaciones', request_body, { 'Content-Type' => 'application/json' })
+end
+
+Entonces('la operación es exitosa') do
+  expect(@response.status).to eq 201
+end
