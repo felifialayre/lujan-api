@@ -20,6 +20,11 @@ describe DatosDePelicula do
     expect(datos.identificador).to eq 'nf-0001'
   end
 
+  it 'deberia rechazar un lote que no vino en el request' do
+    expect { described_class.desde_lote(nil) }
+      .to raise_error(LoteInvalido, DatosDePelicula::MENSAJE_LOTE_INVALIDO)
+  end
+
   it 'deberia construir un lote con un dato por cada hash' do
     lote = described_class.desde_lote([{ titulo: 'Matrix', identificador: 'nf-0001',
                                          anio: 1999, genero: 'Ciencia ficción' },
