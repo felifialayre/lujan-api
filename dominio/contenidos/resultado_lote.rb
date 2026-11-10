@@ -32,6 +32,10 @@ class ResultadoLote
     @aceptadas.empty?
   end
 
+  def conflicto?
+    fallido? && @rechazadas.all? { |rechazo| rechazo.motivo == MOTIVO_IDENTIFICADOR_EXISTENTE }
+  end
+
   private
 
   def validar_lote!

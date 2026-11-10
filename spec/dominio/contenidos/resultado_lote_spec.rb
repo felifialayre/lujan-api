@@ -35,6 +35,18 @@ describe ResultadoLote do
       .to eq ResultadoLote::MOTIVO_IDENTIFICADOR_EXISTENTE
   end
 
+  it 'deberia ser conflicto si todas las rechazadas son por identificador existente' do
+    existente = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(existente)
+    datos = [DatosDePelicula.new('Inception', 'nf-0001', 2010, 'Acción')]
+
+    resultado = described_class.new(datos, repositorio_peliculas)
+
+    expect(resultado).to be_conflicto
+    expect(resultado).to be_fallido
+  end
+
   it 'deberia aceptar un lote de 3 peliculas validas' do
     datos = [
       DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
