@@ -61,7 +61,6 @@ Característica: Alta de películas
     Y la película con identificador "nf-0002" está dada de alta
     Y la cantidad de películas dadas de alta es 1
 
-  @wip
   Escenario: AP9 - En un lote con una película inválida se procesan las válidas
     Dado un lote de 2 películas válidas
     Y el lote incluye la película "nf-0099" sin el campo "titulo"
