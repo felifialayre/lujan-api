@@ -20,6 +20,7 @@ end
 
 
 Before do
+  RepositorioVisualizaciones.new.delete_all
   RepositorioUsuarios.new.delete_all
   RepositorioPeliculas.new.delete_all
 end
