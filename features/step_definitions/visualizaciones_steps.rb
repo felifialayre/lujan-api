@@ -16,6 +16,10 @@ Dado('que el usuario con mail {string} está registrado en el bot') do |email|
   crear_usuario_visualizacion(email)
 end
 
+Dado('que no existe un usuario registrado con el mail {string}') do |email|
+  expect(RepositorioUsuarios.new.buscar_con_email(email)).to be_nil
+end
+
 Y('existe la película con identificador {string}') do |identificador|
   crear_pelicula_visualizacion(identificador)
 end
@@ -41,4 +45,9 @@ end
 Entonces('la operación falla por pelicula inexistente') do
   expect(@response.status).to eq 404
   expect(JSON.parse(@response.body)['error']).to eq 'Pelicula inexistente'
+end
+
+Entonces('la operación falla por usuario no registrado') do
+  expect(@response.status).to eq 404
+  expect(JSON.parse(@response.body)['error']).to eq 'El usuario no está registrado'
 end
