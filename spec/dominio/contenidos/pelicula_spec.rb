@@ -26,6 +26,11 @@ describe Pelicula do
       expect { described_class.new('Matrix', 'nf-0001', anio_futuro, 'Ciencia ficción') }
         .to raise_error(AnioInvalido)
     end
+
+    it 'no permite crear una pelicula con un anio no numerico' do
+      expect { described_class.new('Matrix', 'nf-0001', 'mil novecientos', 'Ciencia ficción') }
+        .to raise_error(AnioInvalido)
+    end
   end
 
   describe 'validaciones de campos' do
