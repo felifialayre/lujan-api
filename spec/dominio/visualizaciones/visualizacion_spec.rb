@@ -41,4 +41,14 @@ describe Visualizacion do
 
     expect(visualizacion.estado).to eq 'calificada'
   end
+
+  it 'deberia quedar descartada cuando el usuario decide no calificar' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.descartar_calificacion
+
+    expect(visualizacion.estado).to eq 'descartada'
+  end
 end
