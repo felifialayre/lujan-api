@@ -63,4 +63,10 @@ describe NotificadorTelegram do
     expect(identificadores).to eq ['cal:10:1', 'cal:10:2', 'cal:10:3',
                                    'cal:10:4', 'cal:10:5', 'cal:10:no']
   end
+
+  it 'deberia avisar cuando Telegram rechaza el mensaje' do
+    stub_request(:post, url_send_message).to_return(status: 400, body: { ok: false }.to_json)
+
+    expect { notificador.pedir_calificacion(pedido) }.to raise_error(ErrorAlNotificar)
+  end
 end

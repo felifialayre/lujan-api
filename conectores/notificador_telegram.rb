@@ -1,5 +1,6 @@
 require 'faraday'
 require 'json'
+require_relative '../dominio/errores'
 require_relative '../dominio/calificaciones/notificador'
 require_relative '../dominio/calificaciones/pedido_de_calificacion'
 
@@ -15,13 +16,18 @@ class NotificadorTelegram < Notificador
   end
 
   def pedir_calificacion(pedido)
+    respuesta = enviar_mensaje(pedido)
+    raise ErrorAlNotificar unless respuesta.success?
+  end
+
+  private
+
+  def enviar_mensaje(pedido)
     Faraday.post("#{@url_base}/bot#{@token}/sendMessage") do |request|
       request.headers['Content-Type'] = 'application/json'
       request.body = cuerpo(pedido).to_json
     end
   end
-
-  private
 
   def cuerpo(pedido)
     { chat_id: pedido.chat_id, text: MENSAJE_PEDIDO_CALIFICACION, reply_markup: teclado(pedido) }
