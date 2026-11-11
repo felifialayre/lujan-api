@@ -1,5 +1,6 @@
 class Visualizacion
   PENDIENTE = 'pendiente'.freeze
+  CALIFICADA = 'calificada'.freeze
 
   attr_reader :usuario, :pelicula, :calificacion, :estado, :created_on, :updated_on
   attr_accessor :id
@@ -14,5 +15,6 @@ class Visualizacion
 
   def calificar(puntaje)
     @calificacion = puntaje
+    @estado = CALIFICADA
   end
 end
