@@ -18,13 +18,14 @@ class RepositorioVisualizaciones < AbstractRepository
   def load_object(a_hash)
     usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
     pelicula = @repositorio_peliculas.find(a_hash[:pelicula_id])
-    Visualizacion.new(usuario, pelicula, a_hash[:id])
+    Visualizacion.new(usuario, pelicula, a_hash[:id], a_hash[:calificacion])
   end
 
   def changeset(visualizacion)
     {
       usuario_id: visualizacion.usuario.id,
-      pelicula_id: visualizacion.pelicula.id
+      pelicula_id: visualizacion.pelicula.id,
+      calificacion: visualizacion.calificacion
     }
   end
 end

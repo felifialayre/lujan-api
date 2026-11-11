@@ -21,4 +21,18 @@ describe RepositorioVisualizaciones, :integration do
     expect(recuperada.usuario.id).to eq usuario.id
     expect(recuperada.pelicula.id).to eq pelicula.id
   end
+
+  it 'deberia guardar y recuperar la calificacion de una visualizacion' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    visualizacion = Visualizacion.new(usuario, pelicula)
+    repositorio.save(visualizacion)
+
+    visualizacion.calificar(4)
+    repositorio.save(visualizacion)
+
+    expect(repositorio.find(visualizacion.id).calificacion).to eq 4
+  end
 end
