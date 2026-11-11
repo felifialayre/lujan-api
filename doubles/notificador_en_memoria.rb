@@ -1,7 +1,10 @@
-class NotificadorEnMemoria
+require_relative '../dominio/calificaciones/notificador'
+
+class NotificadorEnMemoria < Notificador
   attr_reader :pedidos
 
   def initialize
+    super()
     @pedidos = []
   end
 
