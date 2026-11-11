@@ -188,6 +188,16 @@ describe Sistema do
     expect(id_al_pedir).to eq 10
   end
 
+  it 'deberia registrar la visualizacion aunque no se pueda pedir la calificacion' do
+    preparar_visualizacion
+    allow(notificador).to receive(:pedir_calificacion).and_raise(ErrorAlNotificar)
+
+    visualizacion = sistema.registrar_visualizacion('juan@test.com', 'pel-001')
+
+    expect(visualizacion.id).to eq 10
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+  end
+
   it 'deberia calificar y persistir la visualizacion' do
     visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
                                       Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 10)

@@ -35,7 +35,7 @@ class Sistema
 
     visualizacion = Visualizacion.new(usuario, pelicula)
     @repositorio_visualizaciones.save(visualizacion)
-    @notificador.pedir_calificacion(PedidoDeCalificacion.new(visualizacion))
+    pedir_calificacion(visualizacion)
     visualizacion
   end
 
@@ -60,5 +60,13 @@ class Sistema
 
   def peliculas
     @repositorio_peliculas.all
+  end
+
+  private
+
+  def pedir_calificacion(visualizacion)
+    @notificador.pedir_calificacion(PedidoDeCalificacion.new(visualizacion))
+  rescue ErrorAlNotificar
+    nil
   end
 end
