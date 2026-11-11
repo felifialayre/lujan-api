@@ -1,4 +1,4 @@
-@urlBase = http://localhost:3000
+@urlBase = https://api.9521.com.ar/lujan-test
 @identificadorValido = matrix-1999-uuid
 @identificadorNuevo = inception-2010-uuid
 
