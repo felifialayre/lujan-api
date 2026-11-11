@@ -6,12 +6,12 @@ class Visualizacion
   attr_reader :usuario, :pelicula, :calificacion, :estado, :created_on, :updated_on
   attr_accessor :id
 
-  def initialize(usuario, pelicula, id = nil, calificacion = nil)
+  def initialize(usuario, pelicula, id = nil, calificacion = nil, estado: PENDIENTE)
     @usuario = usuario
     @pelicula = pelicula
     @id = id
     @calificacion = calificacion
-    @estado = PENDIENTE
+    @estado = estado
   end
 
   def calificar(puntaje)

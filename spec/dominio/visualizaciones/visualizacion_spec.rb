@@ -51,4 +51,13 @@ describe Visualizacion do
 
     expect(visualizacion.estado).to eq 'descartada'
   end
+
+  it 'deberia poder reconstruirse en el estado en el que quedo' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+
+    visualizacion = described_class.new(usuario, pelicula, 10, 4, estado: 'calificada')
+
+    expect(visualizacion.estado).to eq 'calificada'
+  end
 end
