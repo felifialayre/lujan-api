@@ -14,6 +14,10 @@ describe PedidoDeCalificacion do
     expect(pedido.visualizacion).to eq visualizacion
   end
 
+  it 'debería exponer el chat_id asociada a la calificacion' do
+    expect(pedido.chat_id).to eq usuario.chat_id
+  end
+
   it 'deberia ofrecer las calificaciones del 1 al 5 y la opcion de no calificar' do
     expect(pedido.opciones.keys).to eq ['1', '2', '3', '4', '5', 'No calificar']
   end
