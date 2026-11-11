@@ -13,4 +13,12 @@ describe PedidoDeCalificacion do
   it 'deberia conocer la visualizacion que se quiere calificar' do
     expect(pedido.visualizacion).to eq visualizacion
   end
+
+  it 'deberia ofrecer las calificaciones del 1 al 5 y la opcion de no calificar' do
+    expect(pedido.opciones.keys).to eq ['1', '2', '3', '4', '5', 'No calificar']
+  end
+
+  it 'deberia traducir el botón por su valor real' do
+    expect(pedido.opciones.values).to eq [1, 2, 3, 4, 5, 'no']
+  end
 end
