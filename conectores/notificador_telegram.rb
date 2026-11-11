@@ -16,7 +16,21 @@ class NotificadorTelegram < Notificador
   def pedir_calificacion(pedido)
     Faraday.post("#{@url_base}/bot#{@token}/sendMessage") do |request|
       request.headers['Content-Type'] = 'application/json'
-      request.body = { chat_id: pedido.chat_id, text: MENSAJE_PEDIDO_CALIFICACION }.to_json
+      request.body = cuerpo(pedido).to_json
     end
+  end
+
+  private
+
+  def cuerpo(pedido)
+    { chat_id: pedido.chat_id, text: MENSAJE_PEDIDO_CALIFICACION, reply_markup: teclado(pedido) }
+  end
+
+  def teclado(pedido)
+    { inline_keyboard: [botones(pedido)] }
+  end
+
+  def botones(pedido)
+    pedido.opciones.keys.map { |etiqueta| { text: etiqueta } }
   end
 end

@@ -15,6 +15,17 @@ describe NotificadorTelegram do
   let(:pedido) { PedidoDeCalificacion.new(visualizacion) }
   let(:notificador) { described_class.new(token) }
 
+  def stub_capturando_el_mensaje
+    stub_request(:post, url_send_message).to_return do |request|
+      @mensaje_enviado = JSON.parse(request.body)
+      { status: 200, body: { ok: true }.to_json }
+    end
+  end
+
+  def botones_enviados
+    @mensaje_enviado.dig('reply_markup', 'inline_keyboard').flatten
+  end
+
   it 'deberia pedirle la calificacion al chat del usuario que visualizo' do
     stub_request(:post, url_send_message).to_return(status: 200, body: { ok: true }.to_json)
 
@@ -32,5 +43,14 @@ describe NotificadorTelegram do
     expect(a_request(:post, url_send_message)
       .with(body: hash_including({ 'text' => '¿Qué te pareció lo que viste?' })))
       .to have_been_made
+  end
+
+  it 'deberia ofrecer un boton por cada opcion del pedido' do
+    stub_capturando_el_mensaje
+
+    notificador.pedir_calificacion(pedido)
+
+    etiquetas = botones_enviados.map { |boton| boton['text'] }
+    expect(etiquetas).to eq ['1', '2', '3', '4', '5', 'No calificar']
   end
 end
