@@ -26,5 +26,5 @@ Before do
 end
 
 After do |_scenario|
-  Faraday.post('/reset')
+  post '/reset'
 end
