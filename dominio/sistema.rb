@@ -1,6 +1,7 @@
 require_relative 'contenidos/resultado_lote'
 require_relative 'errores'
 require_relative 'visualizaciones/visualizacion'
+require_relative 'calificaciones/pedido_de_calificacion'
 
 class Sistema
   def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_visualizaciones,
@@ -34,6 +35,7 @@ class Sistema
 
     visualizacion = Visualizacion.new(usuario, pelicula)
     @repositorio_visualizaciones.save(visualizacion)
+    @notificador.pedir_calificacion(PedidoDeCalificacion.new(visualizacion))
     visualizacion
   end
 

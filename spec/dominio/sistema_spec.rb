@@ -19,6 +19,29 @@ describe Sistema do
                         repositorio_visualizaciones, notificador)
   end
 
+  def preparar_visualizacion
+    preparar_usuario_registrado
+    preparar_pelicula_existente
+    preparar_guardado_de_visualizacion
+  end
+
+  def preparar_usuario_registrado
+    allow(repositorio_usuarios).to receive(:buscar_con_email)
+      .with('juan@test.com').and_return(Usuario.new('juan@test.com', 123, 1))
+  end
+
+  def preparar_pelicula_existente
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('pel-001').and_return(Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2))
+  end
+
+  def preparar_guardado_de_visualizacion
+    allow(repositorio_visualizaciones).to receive(:save) do |visualizacion|
+      visualizacion.id = 10
+      visualizacion
+    end
+  end
+
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)
     allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)
@@ -139,6 +162,7 @@ describe Sistema do
       visualizacion.id = 10
       visualizacion
     end
+    allow(notificador).to receive(:pedir_calificacion)
 
     visualizacion = sistema.registrar_visualizacion('juan@test.com', 'pel-001')
 
@@ -146,5 +170,21 @@ describe Sistema do
     expect(visualizacion.pelicula).to eq pelicula
     expect(visualizacion.id).to eq 10
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+  end
+
+  it 'deberia pedir la calificacion de la visualizacion ya persistida' do
+    preparar_visualizacion
+    pedido_recibido = nil
+    id_al_pedir = nil
+    allow(notificador).to receive(:pedir_calificacion) do |pedido|
+      pedido_recibido = pedido
+      id_al_pedir = pedido.visualizacion.id
+    end
+
+    visualizacion = sistema.registrar_visualizacion('juan@test.com', 'pel-001')
+
+    expect(pedido_recibido.visualizacion).to eq visualizacion
+    expect(pedido_recibido.chat_id).to eq 123
+    expect(id_al_pedir).to eq 10
   end
 end
