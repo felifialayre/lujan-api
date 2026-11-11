@@ -1,5 +1,8 @@
+require_relative '../visualizaciones/visualizacion'
+
 class PedidoDeCalificacion
-  OPCIONES = { '1' => 1, '2' => 2, '3' => 3, '4' => 4, '5' => 5, 'No calificar' => 'no' }.freeze
+  OPCIONES = { '1' => 1, '2' => 2, '3' => 3, '4' => 4, '5' => 5,
+               'No calificar' => Visualizacion::SIN_CALIFICAR }.freeze
 
   attr_reader :visualizacion
 

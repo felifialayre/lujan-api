@@ -52,6 +52,26 @@ describe Visualizacion do
     expect(visualizacion.estado).to eq 'descartada'
   end
 
+  it 'deberia descartarse cuando la respuesta es la de no calificar' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.registrar_respuesta('no')
+
+    expect(visualizacion.estado).to eq 'descartada'
+  end
+
+  it 'deberia calificarse cuando la respuesta es un puntaje' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.registrar_respuesta(4)
+
+    expect(visualizacion.calificacion).to eq 4
+  end
+
   it 'deberia poder reconstruirse en el estado en el que quedo' do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)

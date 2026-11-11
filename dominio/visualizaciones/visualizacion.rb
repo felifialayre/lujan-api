@@ -2,6 +2,7 @@ class Visualizacion
   PENDIENTE = 'pendiente'.freeze
   CALIFICADA = 'calificada'.freeze
   DESCARTADA = 'descartada'.freeze
+  SIN_CALIFICAR = 'no'.freeze
 
   attr_reader :usuario, :pelicula, :calificacion, :estado, :created_on, :updated_on
   attr_accessor :id
@@ -21,5 +22,11 @@ class Visualizacion
 
   def descartar_calificacion
     @estado = DESCARTADA
+  end
+
+  def registrar_respuesta(respuesta)
+    return descartar_calificacion if respuesta == SIN_CALIFICAR
+
+    calificar(respuesta)
   end
 end
