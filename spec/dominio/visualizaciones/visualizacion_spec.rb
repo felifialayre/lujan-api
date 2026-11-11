@@ -13,6 +13,15 @@ describe Visualizacion do
     expect(visualizacion.pelicula).to eq pelicula
   end
 
+  it 'deberia nacer pendiente de calificacion' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+
+    visualizacion = described_class.new(usuario, pelicula)
+
+    expect(visualizacion.estado).to eq 'pendiente'
+  end
+
   it 'deberia recordar el puntaje con el que fue calificada' do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)

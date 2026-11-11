@@ -1,5 +1,7 @@
 class Visualizacion
-  attr_reader :usuario, :pelicula, :calificacion, :created_on, :updated_on
+  PENDIENTE = 'pendiente'.freeze
+
+  attr_reader :usuario, :pelicula, :calificacion, :estado, :created_on, :updated_on
   attr_accessor :id
 
   def initialize(usuario, pelicula, id = nil, calificacion = nil)
@@ -7,6 +9,7 @@ class Visualizacion
     @pelicula = pelicula
     @id = id
     @calificacion = calificacion
+    @estado = PENDIENTE
   end
 
   def calificar(puntaje)
