@@ -13,7 +13,6 @@ Característica: US13 - Calificar visualizables
       Entonces el bot responde con el mensaje "¡Calificación guardada! 🌟"
       Y la calificación se registra de forma exitosa
 
-    @wip
     Escenario: C2 - Usuario decide no calificar
       Dado que Telegram es avisado que el usuario finalizó la visualización de un contenido
       Cuando el bot envía el menú con los botones del 1 al 5 y la opción de no calificar
