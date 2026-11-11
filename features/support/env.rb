@@ -4,6 +4,7 @@ require 'rack/test'
 require 'rspec/expectations'
 require_relative '../../app.rb'
 require 'faraday'
+require_relative '../../doubles/notificador_en_memoria'
 
 DB = Configuration.db
 Sequel.extension :migration
@@ -23,6 +24,10 @@ Before do
   RepositorioVisualizaciones.new.delete_all
   RepositorioUsuarios.new.delete_all
   RepositorioPeliculas.new.delete_all
+
+  @notificador = NotificadorEnMemoria.new
+  Sinatra::Application.set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
+                                                 RepositorioVisualizaciones.new, @notificador)
 end
 
 After do |_scenario|

@@ -6,6 +6,7 @@ require_relative './config/configuration'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
+require_relative 'doubles/notificador_en_memoria'
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
@@ -21,7 +22,7 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                            RepositorioVisualizaciones.new)
+                            RepositorioVisualizaciones.new, NotificadorEnMemoria.new)
   customer_logger.info('Iniciando sistema...')
 end
 

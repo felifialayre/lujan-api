@@ -1,22 +1,12 @@
 require 'json'
-require_relative '../../doubles/notificador_en_memoria'
 
 ETIQUETAS_DE_CALIFICACION = ['1', '2', '3', '4', '5', 'No calificar'].freeze
-
-def inyectar_notificador(notificador)
-  # para testing reemplazo al notificador real por un fake
-  Sinatra::Application.set :sistema,
-                           Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                                       RepositorioVisualizaciones.new, notificador)
-end
 
 Dado('que Telegram es avisado que el usuario finalizó la visualización de un contenido') do
   @email = 'juan@gmail.com'
   @identificador = 'pel-001'
   registrar_usuario(@email)
   registrar_pelicula(@identificador)
-  @notificador = NotificadorEnMemoria.new
-  inyectar_notificador(@notificador)
 
   post_json '/visualizaciones', { email: @email, identificador: @identificador }
   expect(last_response.status).to eq 201

@@ -3,10 +3,12 @@ require_relative 'errores'
 require_relative 'visualizaciones/visualizacion'
 
 class Sistema
-  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_visualizaciones)
+  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_visualizaciones,
+                 notificador)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_peliculas = repositorio_peliculas
     @repositorio_visualizaciones = repositorio_visualizaciones
+    @notificador = notificador
   end
 
   def crear_usuario(email, chat_id)

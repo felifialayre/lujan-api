@@ -7,14 +7,16 @@ require_relative '../../dominio/contenidos/datos_de_pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../persistencia/repositorio_visualizaciones'
+require_relative '../../dominio/calificaciones/notificador'
 
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
+  let(:notificador) { instance_double(Notificador) }
   let(:sistema) do
     described_class.new(repositorio_usuarios, repositorio_peliculas,
-                        repositorio_visualizaciones)
+                        repositorio_visualizaciones, notificador)
   end
 
   it 'deberia buscar un usuario por chat_id' do
