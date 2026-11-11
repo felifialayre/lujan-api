@@ -183,3 +183,15 @@ post '/visualizaciones' do
     json({ error: e.message })
   end
 end
+
+post '/visualizaciones/:id/calificacion' do
+  logger.debug("POST /visualizaciones/#{params[:id]}/calificacion: #{@params}")
+  begin
+    visualizacion = sistema.registrar_calificacion(params[:id].to_i, @params[:calificacion])
+    status 200
+    json({ id: visualizacion.id, calificacion: visualizacion.calificacion })
+  rescue ObjectNotFound => e
+    status 404
+    json({ error: e.message })
+  end
+end
