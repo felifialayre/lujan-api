@@ -1,0 +1,92 @@
+@urlBase = https://api.9521.com.ar/lujan-test
+@emailRegistrado = registrado.visualizacion@test.com
+@emailNoRegistrado = no-registrado.visualizacion@test.com
+@chatId = 987654321
+
+@identificador = demo-visualizacion-2026-11-11
+@identificadorInexistente = pelicula-inexistente-2026-11-11
+
+###
+# 1. Alta de pelicula
+# Esperado: 201 en la primera ejecucion
+# Si se repite devuelve 409 porque el identificador ya existe
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "El Señor de los Anillos: la Comunidad del Anillo",
+      "identificador": "{{identificador}}",
+      "anio": 2001,
+      "genero": "fantasía"
+    }
+  ]
+}
+
+###
+# 2. Registrar usuario
+# Esperado: 201
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "chat_id": {{chatId}}
+}
+
+###
+# 3. Visualizacion de un usuario registrado en una pelicula existente
+# Esperado: 201
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "identificador": "{{identificador}}"
+}
+
+###
+# 4. Visualizacion de un usuario registrado en una pelicula inexistente
+# Esperado: 404 con {"error":"Pelicula inexistente"}
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "identificador": "{{identificadorInexistente}}"
+}
+
+###
+# 5. Visualizacion de un usuario no registrado en una pelicula existente
+# Esperado: 404 con {"error":"El usuario no está registrado"}
+# La visualización debe descartarse
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailNoRegistrado}}",
+  "identificador": "{{identificador}}"
+}
+
+###
+# 6. Visualizacion de un usuario no registrado en una pelicula inexistente
+# Esperado: 404 con {"error":"El usuario no está registrado"}
+# La visualización debe descartarse
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailNoRegistrado}}",
+  "identificador": "{{identificadorInexistente}}"
+}
+
+###
+# 7. Verificar el usuario registrado
+# Esperado: 200
+GET {{urlBase}}/usuarios?chat_id={{chatId}}
+
+###
+# 8. Verificar la pelicula
+# Esperado: 200
+GET {{urlBase}}/peliculas?identificador={{identificador}}
