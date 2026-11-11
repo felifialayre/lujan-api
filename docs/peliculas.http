@@ -1,0 +1,124 @@
+@urlBase = http://localhost:3000
+@identificadorValido = matrix-1999-uuid
+@identificadorNuevo = inception-2010-uuid
+
+###
+# 1. Alta exitosa de una película individual
+# Esperado: 201 Created
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "Matrix",
+      "identificador": "{{identificadorValido}}",
+      "anio": 1999,
+      "genero": "Ciencia ficción"
+    }
+  ]
+}
+
+###
+# 2. Alta exitosa de un lote de películas
+# Esperado: 201 Created con procesadas: 2
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "Inception",
+      "identificador": "{{identificadorNuevo}}",
+      "anio": 2010,
+      "genero": "Acción"
+    },
+    {
+      "titulo": "Interstellar",
+      "identificador": "interstellar-2014-uuid",
+      "anio": 2014,
+      "genero": "Ciencia ficción"
+    }
+  ]
+}
+
+###
+# 3. Listar todas las películas
+# Esperado: 200 OK (Array de películas)
+GET {{urlBase}}/peliculas
+
+###
+# 4. Obtener película por identificador
+# Esperado: 200 OK con los datos de la película
+GET {{urlBase}}/peliculas?identificador={{identificadorValido}}
+
+###
+# 5. Obtener película inexistente
+# Esperado: 404 Not Found {"error": "Pelicula no encontrada"}
+GET {{urlBase}}/peliculas?identificador=pelicula-inexistente-123
+
+###
+# 6. Error 409 Conflicto por identificador ya existente
+# Esperado: 409 Conflict
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "Matrix Resurrections",
+      "identificador": "{{identificadorValido}}",
+      "anio": 2021,
+      "genero": "Ciencia ficción"
+    }
+  ]
+}
+
+###
+# 7. Error 400 Alta parcial por campos faltantes o repetidos en el lote
+# Esperado: 201 o 400 con lista de rechazadas
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "Avatar",
+      "identificador": "avatar-2009-uuid",
+      "anio": 2009,
+      "genero": "Ciencia ficción"
+    },
+    {
+      "identificador": "sin-titulo-uuid",
+      "anio": 2020,
+      "genero": "Drama"
+    }
+  ]
+}
+
+###
+# 8. Error 400 Año inválido
+# Esperado: 400 Bad Request
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    {
+      "titulo": "Película Futurista",
+      "identificador": "peli-anio-invalido",
+      "anio": 99,
+      "genero": "Acción"
+    }
+  ]
+}
+
+###
+# 9. Error 400 Lote vacío
+# Esperado: 400 Bad Request
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": []
+}
