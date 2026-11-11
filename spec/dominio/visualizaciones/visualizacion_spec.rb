@@ -12,4 +12,14 @@ describe Visualizacion do
     expect(visualizacion.usuario).to eq usuario
     expect(visualizacion.pelicula).to eq pelicula
   end
+
+  it 'deberia recordar el puntaje con el que fue calificada' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.calificar(4)
+
+    expect(visualizacion.calificacion).to eq 4
+  end
 end
