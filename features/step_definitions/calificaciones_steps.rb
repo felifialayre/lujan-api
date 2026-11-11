@@ -38,3 +38,13 @@ Y('la calificación se registra de forma exitosa') do
 
   expect(visualizacion.calificacion).to eq @valor_elegido
 end
+
+Entonces(/^el bot responde con el mensaje "¡Ok, sin problemas! 👍"$/) do
+  expect(last_response.status).to eq 200
+end
+
+Y('la calificación se descarta') do
+  visualizacion = RepositorioVisualizaciones.new.find(@visualizacion['id'])
+
+  expect(visualizacion.estado).to eq 'descartada'
+end
