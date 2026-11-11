@@ -23,7 +23,7 @@ describe NotificadorTelegram do
   end
 
   def botones_enviados
-    @mensaje_enviado.dig('reply_markup', 'inline_keyboard').flatten
+    @mensaje_enviado.dig('reply_markup', 'inline_keyboard').first
   end
 
   it 'deberia pedirle la calificacion al chat del usuario que visualizo' do
@@ -52,5 +52,15 @@ describe NotificadorTelegram do
 
     etiquetas = botones_enviados.map { |boton| boton['text'] }
     expect(etiquetas).to eq ['1', '2', '3', '4', '5', 'No calificar']
+  end
+
+  it 'deberia identificar en cada boton la visualizacion y el valor elegido' do
+    stub_capturando_el_mensaje
+
+    notificador.pedir_calificacion(pedido)
+
+    identificadores = botones_enviados.map { |boton| boton['callback_data'] }
+    expect(identificadores).to eq ['cal:10:1', 'cal:10:2', 'cal:10:3',
+                                   'cal:10:4', 'cal:10:5', 'cal:10:no']
   end
 end

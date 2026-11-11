@@ -5,6 +5,7 @@ require_relative '../dominio/calificaciones/pedido_de_calificacion'
 
 class NotificadorTelegram < Notificador
   URL_BASE = 'https://api.telegram.org'.freeze
+  PREFIJO_CALIFICACION = 'cal'.freeze
   MENSAJE_PEDIDO_CALIFICACION = '¿Qué te pareció lo que viste?'.freeze
 
   def initialize(token, url_base = URL_BASE)
@@ -31,6 +32,12 @@ class NotificadorTelegram < Notificador
   end
 
   def botones(pedido)
-    pedido.opciones.keys.map { |etiqueta| { text: etiqueta } }
+    pedido.opciones.map do |etiqueta, valor|
+      { text: etiqueta, callback_data: identificador_de(pedido, valor) }
+    end
+  end
+
+  def identificador_de(pedido, valor)
+    "#{PREFIJO_CALIFICACION}:#{pedido.visualizacion.id}:#{valor}"
   end
 end
