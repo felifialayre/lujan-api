@@ -199,4 +199,16 @@ describe Sistema do
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
     expect(visualizacion.calificacion).to eq 4
   end
+
+  it 'deberia descartar la calificacion cuando el usuario elige no calificar' do
+    visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 10)
+    allow(repositorio_visualizaciones).to receive(:find).with(10).and_return(visualizacion)
+    allow(repositorio_visualizaciones).to receive(:save)
+
+    sistema.registrar_calificacion(10, 'no')
+
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+    expect(visualizacion.estado).to eq 'descartada'
+  end
 end
