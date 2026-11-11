@@ -39,6 +39,13 @@ class Sistema
     visualizacion
   end
 
+  def registrar_calificacion(visualizacion_id, puntaje)
+    visualizacion = @repositorio_visualizaciones.find(visualizacion_id)
+    visualizacion.calificar(puntaje)
+    @repositorio_visualizaciones.save(visualizacion)
+    visualizacion
+  end
+
   def buscar_usuario_por_chat_id(chat_id)
     @repositorio_usuarios.buscar_con_chat_id(chat_id)
   end

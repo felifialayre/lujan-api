@@ -187,4 +187,16 @@ describe Sistema do
     expect(pedido_recibido.chat_id).to eq 123
     expect(id_al_pedir).to eq 10
   end
+
+  it 'deberia calificar y persistir la visualizacion' do
+    visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 10)
+    allow(repositorio_visualizaciones).to receive(:find).with(10).and_return(visualizacion)
+    allow(repositorio_visualizaciones).to receive(:save)
+
+    sistema.registrar_calificacion(10, 4)
+
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+    expect(visualizacion.calificacion).to eq 4
+  end
 end
