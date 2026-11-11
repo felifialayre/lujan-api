@@ -1,0 +1,26 @@
+require 'spec_helper'
+require 'webmock/rspec'
+require_relative '../../conectores/notificador_telegram'
+require_relative '../../dominio/calificaciones/pedido_de_calificacion'
+require_relative '../../dominio/visualizaciones/visualizacion'
+require_relative '../../dominio/usuarios/usuario'
+require_relative '../../dominio/contenidos/pelicula'
+
+describe NotificadorTelegram do
+  let(:token) { 'fake_token' }
+  let(:url_send_message) { "#{described_class::URL_BASE}/bot#{token}/sendMessage" }
+  let(:usuario) { Usuario.new('juan@test.com', 123, 1) }
+  let(:pelicula) { Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2) }
+  let(:visualizacion) { Visualizacion.new(usuario, pelicula, 10) }
+  let(:pedido) { PedidoDeCalificacion.new(visualizacion) }
+  let(:notificador) { described_class.new(token) }
+
+  it 'deberia pedirle la calificacion al chat del usuario que visualizo' do
+    stub_request(:post, url_send_message).to_return(status: 200, body: { ok: true }.to_json)
+
+    notificador.pedir_calificacion(pedido)
+
+    expect(a_request(:post, url_send_message)
+      .with(body: hash_including({ 'chat_id' => 123 }))).to have_been_made
+  end
+end
