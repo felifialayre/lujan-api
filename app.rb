@@ -46,7 +46,7 @@ before do
     parseado = body_parseado(request.body.read)
     halt 400, json({ error: MENSAJE_BODY_INVALIDO }) unless parseado.is_a?(Hash)
 
-    @params = parseado
+    @params = Sinatra::IndifferentHash[parseado]
   end
 end
 
