@@ -5,7 +5,7 @@ Característica: US13 - Calificar visualizables
   Para que el servicio sepa si me gustó el contenido
 
   Regla: Las opciones válidas de calificación son números enteros entre 1 y 5, o la opción de no calificar
-    @wip
+
     Escenario: C1 - Calificación exitosa dentro del rango
       Dado que Telegram es avisado que el usuario finalizó la visualización de un contenido
       Cuando el bot envía el menú con los botones del 1 al 5 y la opción de no calificar
