@@ -104,4 +104,15 @@ describe Visualizacion do
 
     expect { visualizacion.registrar_calificacion('excelente') }.to raise_error(ErrorDeCalificacion)
   end
+
+  it 'deberia seguir pendiente despues de una respuesta invalida' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    expect { visualizacion.registrar_calificacion(6) }.to raise_error(ErrorDeCalificacion)
+
+    expect(visualizacion.estado).to eq 'pendiente'
+    expect(visualizacion.calificacion).to be_nil
+  end
 end
