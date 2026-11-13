@@ -36,6 +36,7 @@ describe Sistema do
   end
 
   def preparar_guardado_de_visualizacion
+    allow(repositorio_visualizaciones).to receive(:buscar_de).and_return([])
     allow(repositorio_visualizaciones).to receive(:save) do |visualizacion|
       visualizacion.id = 10
       visualizacion
@@ -158,6 +159,7 @@ describe Sistema do
       .with('juan@test.com').and_return(usuario)
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
       .with('pel-001').and_return(pelicula)
+    allow(repositorio_visualizaciones).to receive(:buscar_de).and_return([])
     allow(repositorio_visualizaciones).to receive(:save) do |visualizacion|
       visualizacion.id = 10
       visualizacion
@@ -243,5 +245,18 @@ describe Sistema do
 
     expect { sistema.registrar_calificacion(10, 6) }.to raise_error(ErrorDeCalificacion)
     expect(repositorio_visualizaciones).not_to have_received(:save)
+  end
+
+  it 'no deberia pedir la calificacion si el usuario ya respondio esa pelicula' do
+    preparar_visualizacion
+    anterior = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                 Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2), 9)
+    anterior.registrar_calificacion(4)
+    allow(repositorio_visualizaciones).to receive(:buscar_de).and_return([anterior])
+    allow(notificador).to receive(:pedir_calificacion)
+
+    sistema.registrar_visualizacion('juan@test.com', 'pel-001')
+
+    expect(notificador).not_to have_received(:pedir_calificacion)
   end
 end

@@ -33,9 +33,10 @@ class Sistema
     pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)
     raise PeliculaInexistente, 'Pelicula inexistente' if pelicula.nil?
 
+    ya_respondida = ya_respondio?(usuario, pelicula)
     visualizacion = Visualizacion.new(usuario, pelicula)
     @repositorio_visualizaciones.save(visualizacion)
-    pedir_calificacion(visualizacion)
+    pedir_calificacion(visualizacion) unless ya_respondida
     visualizacion
   end
 
@@ -66,6 +67,10 @@ class Sistema
   end
 
   private
+
+  def ya_respondio?(usuario, pelicula)
+    @repositorio_visualizaciones.buscar_de(usuario, pelicula).any?(&:respondida?)
+  end
 
   def pedir_calificacion(visualizacion)
     @notificador.pedir_calificacion(PedidoDeCalificacion.new(visualizacion))
