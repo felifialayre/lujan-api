@@ -96,4 +96,12 @@ describe Visualizacion do
 
     expect { visualizacion.registrar_calificacion(0) }.to raise_error(ErrorDeCalificacion)
   end
+
+  it 'deberia rechazar una respuesta de texto' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    expect { visualizacion.registrar_calificacion('excelente') }.to raise_error(ErrorDeCalificacion)
+  end
 end
