@@ -198,3 +198,12 @@ post '/visualizaciones/:id/calificacion' do
     status 400
   end
 end
+
+get '/visualizaciones/pendiente' do
+  logger.debug("GET /visualizaciones/pendiente: #{params}")
+  visualizacion = sistema.calificacion_pendiente(params[:chat_id].to_i)
+  halt 404, json({ error: 'No hay calificacion pendiente' }) if visualizacion.nil?
+
+  status 200
+  json({ id: visualizacion.id })
+end
