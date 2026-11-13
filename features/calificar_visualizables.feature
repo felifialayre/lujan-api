@@ -22,7 +22,6 @@ Característica: US13 - Calificar visualizables
       Cuando el cliente elige la opción "No calificar"
       Entonces la calificación se descarta
 
-    @wip
     Regla: Rechazo ante respuestas inválidas y reintento de solicitud
 
     Esquema del escenario: C3 - El cliente responde con una opción inválida

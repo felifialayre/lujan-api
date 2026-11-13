@@ -194,5 +194,7 @@ post '/visualizaciones/:id/calificacion' do
   rescue ObjectNotFound => e
     status 404
     json({ error: e.message })
+  rescue ErrorDeCalificacion
+    status 400
   end
 end
