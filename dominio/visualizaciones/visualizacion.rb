@@ -28,7 +28,7 @@ class Visualizacion
 
   def registrar_respuesta(respuesta)
     return descartar_calificacion if respuesta == SIN_CALIFICAR
-    raise ErrorDeCalificacion if respuesta > 5
+    raise ErrorDeCalificacion unless (1..5).cover?(respuesta)
 
     calificar(respuesta)
   end
