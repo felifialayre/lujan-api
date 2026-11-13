@@ -14,6 +14,10 @@ class PedidoDeCalificacion
     visualizacion.usuario.chat_id
   end
 
+  def titulo
+    visualizacion.pelicula.titulo
+  end
+
   def opciones
     OPCIONES
   end

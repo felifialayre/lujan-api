@@ -18,6 +18,10 @@ describe PedidoDeCalificacion do
     expect(pedido.chat_id).to eq usuario.chat_id
   end
 
+  it 'deberia conocer el titulo del contenido a calificar' do
+    expect(pedido.titulo).to eq 'Matrix'
+  end
+
   it 'deberia ofrecer las calificaciones del 1 al 5 y la opcion de no calificar' do
     expect(pedido.opciones.keys).to eq ['1', '2', '3', '4', '5', 'No calificar']
   end
