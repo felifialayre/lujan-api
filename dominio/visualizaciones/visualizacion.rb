@@ -26,7 +26,7 @@ class Visualizacion
     @estado = DESCARTADA
   end
 
-  def registrar_respuesta(respuesta)
+  def registrar_calificacion(respuesta)
     return descartar_calificacion if respuesta == SIN_CALIFICAR
     raise ErrorDeCalificacion unless (1..5).cover?(respuesta)
 

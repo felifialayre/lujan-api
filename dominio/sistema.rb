@@ -41,7 +41,7 @@ class Sistema
 
   def registrar_calificacion(visualizacion_id, respuesta)
     visualizacion = @repositorio_visualizaciones.find(visualizacion_id)
-    visualizacion.registrar_respuesta(respuesta)
+    visualizacion.registrar_calificacion(respuesta)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
   end

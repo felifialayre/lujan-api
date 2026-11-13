@@ -57,7 +57,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_respuesta('no')
+    visualizacion.registrar_calificacion('no')
 
     expect(visualizacion.estado).to eq 'descartada'
   end
@@ -67,7 +67,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_respuesta(4)
+    visualizacion.registrar_calificacion(4)
 
     expect(visualizacion.calificacion).to eq 4
   end
@@ -86,7 +86,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_respuesta(6) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion(6) }.to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia rechazar una respuesta menor a 1' do
@@ -94,6 +94,6 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_respuesta(0) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion(0) }.to raise_error(ErrorDeCalificacion)
   end
 end
