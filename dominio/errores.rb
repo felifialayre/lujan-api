@@ -31,6 +31,10 @@ end
 class UsuarioNoRegistrado < StandardError; end
 class PeliculaInexistente < StandardError; end
 
+# Errores de calificación
+
+class ErrorDeCalificacion < StandardError; end
+
 # Errores de notificación
 
 class ErrorAlNotificar < StandardError; end

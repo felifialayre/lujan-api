@@ -1,3 +1,5 @@
+require_relative '../errores'
+
 class Visualizacion
   PENDIENTE = 'pendiente'.freeze
   CALIFICADA = 'calificada'.freeze
@@ -26,6 +28,7 @@ class Visualizacion
 
   def registrar_respuesta(respuesta)
     return descartar_calificacion if respuesta == SIN_CALIFICAR
+    raise ErrorDeCalificacion if respuesta > 5
 
     calificar(respuesta)
   end
