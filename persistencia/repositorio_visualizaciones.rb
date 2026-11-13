@@ -13,6 +13,10 @@ class RepositorioVisualizaciones < AbstractRepository
     @repositorio_peliculas = repositorio_peliculas
   end
 
+  def buscar_de(usuario, pelicula)
+    load_collection dataset.where(usuario_id: usuario.id, pelicula_id: pelicula.id).all
+  end
+
   protected
 
   def load_object(a_hash)

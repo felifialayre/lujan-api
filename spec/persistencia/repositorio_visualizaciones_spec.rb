@@ -49,4 +49,17 @@ describe RepositorioVisualizaciones, :integration do
 
     expect(repositorio.find(visualizacion.id).estado).to eq 'descartada'
   end
+
+  it 'deberia buscar las visualizaciones de un usuario para una pelicula' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    visualizacion = Visualizacion.new(usuario, pelicula)
+    repositorio.save(visualizacion)
+
+    encontradas = repositorio.buscar_de(usuario, pelicula)
+
+    expect(encontradas.map(&:id)).to eq [visualizacion.id]
+  end
 end
