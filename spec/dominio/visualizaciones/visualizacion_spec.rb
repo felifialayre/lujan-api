@@ -127,4 +127,16 @@ describe Visualizacion do
     expect(visualizacion.estado).to eq 'descartada'
     expect(visualizacion.calificacion).to be_nil
   end
+
+  it 'deberia reemplazar el puntaje anterior por el nuevo' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.registrar_calificacion(4)
+    visualizacion.registrar_calificacion(2)
+
+    expect(visualizacion.estado).to eq 'calificada'
+    expect(visualizacion.calificacion).to eq 2
+  end
 end
