@@ -33,4 +33,8 @@ class Visualizacion
 
     calificar(respuesta)
   end
+
+  def respondida?
+    estado == CALIFICADA
+  end
 end
