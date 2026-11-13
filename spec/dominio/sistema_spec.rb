@@ -259,4 +259,16 @@ describe Sistema do
 
     expect(notificador).not_to have_received(:pedir_calificacion)
   end
+
+  it 'deberia devolver la calificacion pendiente mas reciente del usuario' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    reciente = Visualizacion.new(usuario, pelicula, 11)
+    vieja = Visualizacion.new(usuario, pelicula, 10)
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)
+    allow(repositorio_visualizaciones).to receive(:pendientes_de).with(usuario)
+                                                                 .and_return([reciente, vieja])
+
+    expect(sistema.calificacion_pendiente(123)).to eq reciente
+  end
 end
