@@ -286,4 +286,10 @@ describe Sistema do
                                                              .and_return([respondida, sin_pedido])
     expect(sistema.calificacion_pendiente(123)).to be_nil
   end
+
+  it 'no deberia devolver calificacion pendiente para un chat sin usuario registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(999).and_return(nil)
+
+    expect(sistema.calificacion_pendiente(999)).to be_nil
+  end
 end
