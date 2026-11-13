@@ -35,6 +35,6 @@ class Visualizacion
   end
 
   def respondida?
-    estado == CALIFICADA
+    estado != PENDIENTE
   end
 end

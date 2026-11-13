@@ -161,4 +161,14 @@ describe Visualizacion do
 
     expect(visualizacion.respondida?).to be true
   end
+
+  it 'deberia estar respondida cuando se decidio no calificar' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    visualizacion = described_class.new(usuario, pelicula)
+
+    visualizacion.registrar_calificacion('no')
+
+    expect(visualizacion.respondida?).to be true
+  end
 end
