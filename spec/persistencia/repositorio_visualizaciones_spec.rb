@@ -62,4 +62,20 @@ describe RepositorioVisualizaciones, :integration do
 
     expect(encontradas.map(&:id)).to eq [visualizacion.id]
   end
+
+  it 'deberia buscar las pendientes de un usuario, de la mas reciente a la mas vieja' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    primera = repositorio.save(Visualizacion.new(usuario, pelicula))
+    calificada = Visualizacion.new(usuario, pelicula)
+    calificada.registrar_calificacion(4)
+    repositorio.save(calificada)
+    ultima = repositorio.save(Visualizacion.new(usuario, pelicula))
+
+    pendientes = repositorio.pendientes_de(usuario)
+
+    expect(pendientes.map(&:id)).to eq [ultima.id, primera.id]
+  end
 end
