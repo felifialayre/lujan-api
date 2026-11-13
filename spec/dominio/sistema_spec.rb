@@ -268,7 +268,22 @@ describe Sistema do
     allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)
     allow(repositorio_visualizaciones).to receive(:pendientes_de).with(usuario)
                                                                  .and_return([reciente, vieja])
+    allow(repositorio_visualizaciones).to receive(:buscar_de).and_return([])
 
     expect(sistema.calificacion_pendiente(123)).to eq reciente
+  end
+
+  it 'no deberia devolver como pendiente una visualizacion de un contenido ya respondido' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+    respondida = Visualizacion.new(usuario, pelicula, 10)
+    respondida.registrar_calificacion(4)
+    sin_pedido = Visualizacion.new(usuario, pelicula, 11)
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)
+    allow(repositorio_visualizaciones).to receive(:pendientes_de).with(usuario)
+                                                                 .and_return([sin_pedido])
+    allow(repositorio_visualizaciones).to receive(:buscar_de).with(usuario, pelicula)
+                                                             .and_return([respondida, sin_pedido])
+    expect(sistema.calificacion_pendiente(123)).to be_nil
   end
 end

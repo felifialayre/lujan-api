@@ -52,7 +52,9 @@ class Sistema
 
   def calificacion_pendiente(chat_id)
     usuario = @repositorio_usuarios.buscar_con_chat_id(chat_id)
-    @repositorio_visualizaciones.pendientes_de(usuario).first
+    @repositorio_visualizaciones.pendientes_de(usuario).find do |visualizacion|
+      !ya_respondio?(usuario, visualizacion.pelicula)
+    end
   end
 
   def buscar_usuario_por_chat_id(chat_id)
