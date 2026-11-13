@@ -9,13 +9,13 @@ Característica: US13 - Calificar visualizables
     Y existe la película con identificador "pel-001"
 
   Regla: Las opciones válidas de calificación son números enteros entre 1 y 5, o la opción de no calificar
-    @wip
+
     Escenario: C1 - Calificación exitosa dentro del rango
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Y se le solicita calificar el contenido del 1 al 5 o no calificar
       Cuando el cliente elige la opción "4"
       Entonces la calificación se registra de forma exitosa
-    @wip
+
     Escenario: C2 - El cliente decide no calificar
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Y se le solicita calificar el contenido del 1 al 5 o no calificar
