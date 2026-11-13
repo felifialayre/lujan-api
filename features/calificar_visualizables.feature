@@ -53,7 +53,6 @@ Característica: US13 - Calificar visualizables
         | 4            | No calificar |
         | No calificar | 5            |
 
-    @wip
     Regla: Una vez que el cliente eligió una opción no se le vuelve a pedir calificar el contenido
 
     Esquema del escenario: C5 - No se vuelve a pedir calificación al volver a ver el contenido
