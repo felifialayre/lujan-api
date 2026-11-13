@@ -44,6 +44,9 @@ class Sistema
     visualizacion.registrar_calificacion(respuesta)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
+  rescue ErrorDeCalificacion
+    pedir_calificacion(visualizacion)
+    raise
   end
 
   def buscar_usuario_por_chat_id(chat_id)

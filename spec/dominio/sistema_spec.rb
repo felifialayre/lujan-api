@@ -221,4 +221,16 @@ describe Sistema do
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
     expect(visualizacion.estado).to eq 'descartada'
   end
+
+  it 'deberia rechazar la respuesta invalida y volver a pedir la calificacion' do
+    visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 10)
+    allow(repositorio_visualizaciones).to receive(:find).with(10).and_return(visualizacion)
+    allow(repositorio_visualizaciones).to receive(:save)
+    pedido_recibido = nil
+    allow(notificador).to receive(:pedir_calificacion) { |pedido| pedido_recibido = pedido }
+
+    expect { sistema.registrar_calificacion(10, 6) }.to raise_error(ErrorDeCalificacion)
+    expect(pedido_recibido.visualizacion).to eq visualizacion
+  end
 end
