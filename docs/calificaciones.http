@@ -1,0 +1,58 @@
+# Como probar US13 - Calificar visualizables
+#
+# Este archivo simula que un usuario terminó de ver una pelicula. Al registrar
+# esa visualizacion, el sistema le manda a ese usuario, por Telegram, el pedido
+# de calificacion de esa película.
+#
+# 1. Registrate en el bot
+#    Abri el bot en Telegram, mandale cualquier mensaje y registrate con tu mail
+#    cuando te lo pida
+#
+# 2. Completa las variables de abajo
+#    - @emailRegistrado: el mismo mail con el que te registraste en el bot.
+#    - @identificadorPelicula: el identificador de la pelicula que "viste".
+#
+# 3. Registra la visualización
+#    - Si la pelicula todavia no existe: corré tod0 el archivo. El paso 1 crea
+#      la pelicula y el paso 2 registra la visualizacion.
+#        * RubyMine: boton "Run All Requests in File".
+#    - Si la película ya existe: corré solo el paso 2.
+#
+# 4. Califica desde Telegram
+#    Te va a llegar "¿Qué te pareció lo que viste?" con botones del 1 al 5 y
+#    "No calificar". Elegi una opcion.
+#
+# A tener en cuenta
+#    - Una vez que respondiste el pedido de una pelicula, aunque vuelvas a
+#      registrar una visualizacion de esa misma pelicula, no se te vuelve a
+#      preguntar. Para una prueba nueva, usa una pelicula distinta.
+#    - Si escribis un texto en lugar de tocar un boton, el bot no lo toma como
+#      calificacion y te vuelve a mostrar el menu.
+#    - Podes cambiar tu calificacion tocando otra opcion del mismo menu, y queda
+#      guardada la ultima.
+
+@urlBase = https://api.9521.com.ar/lujan-test
+# Usar un identificador nuevo en cada prueba
+@identificadorPelicula = test
+@emailRegistrado = test@mail.com
+
+###
+# 1. Alta de la pelicula
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "{{identificadorPelicula}}", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 2. Visualizacion de la pelicula
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "identificador": "{{identificadorPelicula}}"
+}
