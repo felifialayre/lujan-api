@@ -23,6 +23,7 @@ class Visualizacion
   end
 
   def descartar_calificacion
+    @calificacion = nil
     @estado = DESCARTADA
   end
 
