@@ -30,7 +30,11 @@ class NotificadorTelegram < Notificador
   end
 
   def cuerpo(pedido)
-    { chat_id: pedido.chat_id, text: MENSAJE_PEDIDO_CALIFICACION, reply_markup: teclado(pedido) }
+    { chat_id: pedido.chat_id, text: texto(pedido), reply_markup: teclado(pedido) }
+  end
+
+  def texto(pedido)
+    "#{MENSAJE_PEDIDO_CALIFICACION} 🎬 #{pedido.titulo}"
   end
 
   def teclado(pedido)

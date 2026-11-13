@@ -35,13 +35,13 @@ describe NotificadorTelegram do
       .with(body: hash_including({ 'chat_id' => 123 }))).to have_been_made
   end
 
-  it 'deberia preguntar con el texto que el bot tiene registrado' do
+  it 'deberia preguntar mencionando el titulo de la pelicula' do
     stub_request(:post, url_send_message).to_return(status: 200, body: { ok: true }.to_json)
 
     notificador.pedir_calificacion(pedido)
 
     expect(a_request(:post, url_send_message)
-      .with(body: hash_including({ 'text' => '¿Qué te pareció lo que viste?' })))
+      .with(body: hash_including({ 'text' => '¿Qué te pareció lo que viste? 🎬 Matrix' })))
       .to have_been_made
   end
 
