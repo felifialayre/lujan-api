@@ -39,7 +39,7 @@ Característica: US13 - Calificar visualizables
         | excelente  |
 
   Regla: El cliente puede cambiar su respuesta y se conserva la última
-    @wip
+
     Esquema del escenario: C4 - El cliente cambia su respuesta
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Y el cliente elige la opción "<primera>"
