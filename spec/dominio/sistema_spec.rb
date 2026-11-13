@@ -233,4 +233,15 @@ describe Sistema do
     expect { sistema.registrar_calificacion(10, 6) }.to raise_error(ErrorDeCalificacion)
     expect(pedido_recibido.visualizacion).to eq visualizacion
   end
+
+  it 'no deberia persistir una respuesta invalida' do
+    visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 10)
+    allow(repositorio_visualizaciones).to receive(:find).with(10).and_return(visualizacion)
+    allow(repositorio_visualizaciones).to receive(:save)
+    allow(notificador).to receive(:pedir_calificacion)
+
+    expect { sistema.registrar_calificacion(10, 6) }.to raise_error(ErrorDeCalificacion)
+    expect(repositorio_visualizaciones).not_to have_received(:save)
+  end
 end
