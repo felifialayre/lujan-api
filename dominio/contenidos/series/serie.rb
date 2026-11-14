@@ -14,6 +14,10 @@ class Serie
     @temporadas = temporadas
   end
 
+  def miniserie?
+    temporadas.size == 1
+  end
+
   private
 
   def validar_presencia(*campos)
