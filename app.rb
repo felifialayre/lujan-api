@@ -81,6 +81,11 @@ def pelicula_a_json(pelicula)
     anio: pelicula.anio, genero: pelicula.genero }
 end
 
+def serie_a_json(serie)
+  { id: serie.id, identificador: serie.identificador, titulo: serie.titulo,
+    anio: serie.anio, genero: serie.genero, tipo: serie.tipo }
+end
+
 def visualizacion_a_json(visualizacion)
   { id: visualizacion.id, usuario_id: visualizacion.usuario.id,
     pelicula_id: visualizacion.pelicula.id,
@@ -171,6 +176,13 @@ get '/peliculas' do
     status 200
     json(sistema.peliculas.map { |peli| pelicula_a_json(peli) })
   end
+end
+
+post '/series' do
+  logger.debug("POST /series: #{@params}")
+  serie = sistema.registrar_serie(DatosDeSerie.desde_hash(@params))
+  status 201
+  json(serie_a_json(serie))
 end
 
 post '/visualizaciones' do
