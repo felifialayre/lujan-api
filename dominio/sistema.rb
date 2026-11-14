@@ -1,4 +1,5 @@
 require_relative 'contenidos/peliculas/resultado_lote'
+require_relative 'contenidos/series/serie'
 require_relative 'errores'
 require_relative 'visualizaciones/visualizacion'
 require_relative 'calificaciones/pedido_de_calificacion'
@@ -28,13 +29,7 @@ class Sistema
   end
 
   def registrar_serie(datos)
-    temporadas = datos.datos_de_temporadas.map do |datos_temporada|
-      capitulos = datos_temporada.datos_de_capitulos.map do |datos_capitulo|
-        Capitulo.new(datos_capitulo.identificador, datos_capitulo.titulo)
-      end
-      Temporada.new(datos_temporada.numero, capitulos)
-    end
-    serie = Serie.new(datos.titulo, datos.identificador, datos.anio, datos.genero, temporadas)
+    serie = Serie.desde_datos(datos)
     @repositorio_series.save(serie)
     serie
   end
