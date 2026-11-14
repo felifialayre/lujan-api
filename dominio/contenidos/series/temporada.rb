@@ -9,4 +9,8 @@ class Temporada
   def cant_capitulos
     @capitulos.size
   end
+
+  def identificadores_de_capitulos
+    @capitulos.map(&:identificador)
+  end
 end
