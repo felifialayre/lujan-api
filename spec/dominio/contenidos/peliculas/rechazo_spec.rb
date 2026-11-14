@@ -1,5 +1,5 @@
 require 'spec_helper'
-require_relative '../../../dominio/contenidos/rechazo'
+require_relative '../../../../dominio/contenidos/peliculas/rechazo'
 
 describe Rechazo do
   it 'deberia conservar el identificador de la pelicula rechazada' do

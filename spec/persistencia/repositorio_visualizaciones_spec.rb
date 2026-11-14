@@ -1,7 +1,7 @@
 require 'integration_helper'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../dominio/usuarios/usuario'
-require_relative '../../dominio/contenidos/pelicula'
+require_relative '../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe RepositorioVisualizaciones, :integration do

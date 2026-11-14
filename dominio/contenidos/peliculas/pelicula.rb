@@ -1,4 +1,4 @@
-require_relative '../errores'
+require_relative '../../errores'
 
 class Pelicula
   ANIO_MINIMO = 1800

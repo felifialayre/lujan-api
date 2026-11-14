@@ -1,6 +1,6 @@
 require 'spec_helper'
-require_relative '../../../dominio/contenidos/pelicula'
-require_relative '../../../dominio/errores'
+require_relative '../../../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../../../dominio/errores'
 
 describe Pelicula do
   let(:identificador) { 'e8d97071-ccec-40dc-bfa4-480f1ff751a5' }
@@ -17,7 +17,7 @@ describe Pelicula do
   describe 'validaciones de anio' do
     it 'no permite crear una pelicula con un anio menor a 1800' do
       expect { described_class.new('Matrix', 'nf-0001', 1799, 'Ciencia ficción') }
-        .to raise_error(PeliculaInvalida)
+        .to raise_error(ContenidoInvalido)
     end
 
     it 'no permite crear una pelicula con un anio mayor al actual' do

@@ -1,7 +1,7 @@
 require 'spec_helper'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
-require_relative '../../../dominio/contenidos/pelicula'
+require_relative '../../../dominio/contenidos/peliculas/pelicula'
 
 describe Visualizacion do
   it 'deberia exponer el usuario y la pelicula visualizada' do

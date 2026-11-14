@@ -1,6 +1,6 @@
 require_relative 'pelicula'
 require_relative 'rechazo'
-require_relative '../errores'
+require_relative '../../errores'
 
 class ResultadoLote
   MAXIMO_PELICULAS = 100
@@ -59,7 +59,7 @@ class ResultadoLote
     end
 
     @aceptadas << pelicula
-  rescue PeliculaInvalida => e
+  rescue ContenidoInvalido => e
     rechazar(posicion, datos.identificador, e.motivo)
   end
 

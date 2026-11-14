@@ -1,4 +1,4 @@
-require_relative 'contenidos/resultado_lote'
+require_relative 'contenidos/peliculas/resultado_lote'
 require_relative 'errores'
 require_relative 'visualizaciones/visualizacion'
 require_relative 'calificaciones/pedido_de_calificacion'

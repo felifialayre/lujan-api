@@ -2,7 +2,7 @@ require 'spec_helper'
 require_relative '../../../dominio/calificaciones/pedido_de_calificacion'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
-require_relative '../../../dominio/contenidos/pelicula'
+require_relative '../../../dominio/contenidos/peliculas/pelicula'
 
 describe PedidoDeCalificacion do
   let(:usuario) { Usuario.new('juan@test.com', 123, 1) }

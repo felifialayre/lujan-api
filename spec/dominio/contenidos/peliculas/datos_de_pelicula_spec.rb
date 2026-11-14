@@ -1,5 +1,5 @@
 require 'spec_helper'
-require_relative '../../../dominio/contenidos/datos_de_pelicula'
+require_relative '../../../../dominio/contenidos/peliculas/datos_de_pelicula'
 
 describe DatosDePelicula do
   it 'deberia construirse desde un hash' do

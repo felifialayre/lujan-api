@@ -1,7 +1,7 @@
 require 'spec_helper'
-require_relative '../../../dominio/contenidos/resultado_lote'
-require_relative '../../../dominio/contenidos/datos_de_pelicula'
-require_relative '../../../persistencia/repositorio_peliculas'
+require_relative '../../../../dominio/contenidos/peliculas/resultado_lote'
+require_relative '../../../../dominio/contenidos/peliculas/datos_de_pelicula'
+require_relative '../../../../persistencia/repositorio_peliculas'
 
 describe ResultadoLote do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }

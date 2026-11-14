@@ -7,20 +7,20 @@ class LoteDemasiadoGrande < StandardError; end
 class LoteVacio < StandardError; end
 class LoteInvalido < StandardError; end
 
-# Errores de película
-class PeliculaInvalida < StandardError
+# Errores de contenido
+class ContenidoInvalido < StandardError
   def motivo
     raise 'Subclass must implement'
   end
 end
 
-class CamposFaltantes < PeliculaInvalida
+class CamposFaltantes < ContenidoInvalido
   def motivo
     'campos_faltantes'
   end
 end
 
-class AnioInvalido < PeliculaInvalida
+class AnioInvalido < ContenidoInvalido
   def motivo
     'anio_invalido'
   end

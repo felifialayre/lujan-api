@@ -1,5 +1,5 @@
 require 'integration_helper'
-require_relative '../../dominio/contenidos/pelicula'
+require_relative '../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
 
 describe RepositorioPeliculas, :integration do

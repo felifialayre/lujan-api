@@ -4,7 +4,7 @@ require_relative '../../conectores/notificador_telegram'
 require_relative '../../dominio/calificaciones/pedido_de_calificacion'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../dominio/usuarios/usuario'
-require_relative '../../dominio/contenidos/pelicula'
+require_relative '../../dominio/contenidos/peliculas/pelicula'
 
 describe NotificadorTelegram do
   let(:token) { 'fake_token' }
