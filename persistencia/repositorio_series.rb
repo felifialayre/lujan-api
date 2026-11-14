@@ -14,7 +14,10 @@ class RepositorioSeries < AbstractRepository
   end
 
   def buscar_con_identificador(identificador)
-    load_object(dataset.where(identificador: identificador).first)
+    registro = dataset.where(identificador: identificador).first
+    return nil unless registro
+
+    load_object(registro)
   end
 
   def delete_all

@@ -41,4 +41,8 @@ describe RepositorioSeries, :integration do
     expect(recuperada.temporadas.size).to eq 2
     expect(recuperada.temporadas.last.capitulos.first.identificador).to eq 'ser-001-t2-c1'
   end
+
+  it 'devuelve nil si no existe una serie con el identificador' do
+    expect(repositorio.buscar_con_identificador('ser-inexistente')).to be_nil
+  end
 end
