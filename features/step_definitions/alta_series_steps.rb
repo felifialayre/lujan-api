@@ -59,3 +59,53 @@ end
 Entonces('la cantidad de series dadas de alta es {int}') do |cantidad|
   expect(RepositorioSeries.new.all.size).to eq cantidad
 end
+
+Dado('que existe la serie con identificador {string}, título {string}, año {string} y género {string}') do
+|identificador, titulo, anio, genero|
+  post_json '/series', { identificador: identificador, titulo: titulo, anio: anio,
+                         genero: genero, temporadas: [] }
+  expect(last_response.status).to eq 201
+end
+
+Dado('que existe la serie con identificador {string} que tiene {int} capítulos con identificador {string} en la temporada {int}') do
+|identificador, cantidad, identificador_capitulo, numero|
+  capitulos = (1..cantidad).map do |orden|
+    { identificador: identificador_capitulo, titulo: "Capitulo #{orden}" }
+  end
+  post_json '/series', { identificador: identificador, titulo: 'Serie existente', anio: '2017',
+                         genero: 'Misterio',
+                         temporadas: [{ numero: numero, capitulos: capitulos }] }
+  expect(last_response.status).to eq 201
+end
+
+Dado('con la temporada {int}, que tiene {int} capítulos con identificador {string}') do
+|numero, cantidad, identificador_capitulo|
+  capitulos = (1..cantidad).map do |orden|
+    { identificador: identificador_capitulo, titulo: "Capitulo #{orden}" }
+  end
+  @serie[:temporadas] << { numero: numero, capitulos: capitulos }
+end
+
+Dado('con la temporada {int}, que tiene el capitulo con identificador {string}') do
+|numero, identificador_capitulo|
+  capitulos = [{ identificador: identificador_capitulo, titulo: 'Capitulo 1' }]
+  @serie[:temporadas] << { numero: numero, capitulos: capitulos }
+end
+
+Entonces('el alta de la serie falla por identificador repetido') do
+  expect(last_response.status).to eq 409
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'identificador_existente'
+end
+
+Entonces('el alta de la serie falla por identificador de capítulo repetido') do
+  expect(last_response.status).to eq 409
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'capitulo_repetido'
+end
+
+Entonces('el alta de la serie falla por temporada repetida') do
+  expect(last_response.status).to eq 409
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'temporada_repetida'
+end
