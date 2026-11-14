@@ -2,6 +2,9 @@ require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/serie'
 require_relative '../../../../dominio/contenidos/series/temporada'
 require_relative '../../../../dominio/contenidos/series/capitulo'
+require_relative '../../../../dominio/contenidos/series/datos_de_serie'
+require_relative '../../../../dominio/contenidos/series/datos_de_temporada'
+require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
 require_relative '../../../../dominio/errores'
 
 describe Serie do
@@ -25,6 +28,21 @@ describe Serie do
     serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio', [primera, segunda])
 
     expect(serie.cantidad_de_capitulos).to eq 3
+  end
+
+  it 'deberia construirse desde sus datos con sus temporadas y capitulos' do
+    datos_de_capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Secretos')]
+    datos_de_temporadas = [DatosDeTemporada.new(1, datos_de_capitulos)]
+    datos = DatosDeSerie.new('Dark', 'ser-001', '2017', 'Misterio', datos_de_temporadas)
+
+    serie = described_class.desde_datos(datos)
+
+    expect(serie.titulo).to eq 'Dark'
+    expect(serie.identificador).to eq 'ser-001'
+    expect(serie.anio).to eq 2017
+    expect(serie.genero).to eq 'Misterio'
+    expect(serie.temporadas.first.numero).to eq 1
+    expect(serie.temporadas.first.identificadores_de_capitulos).to eq ['ser-001-t1-c1']
   end
 
   describe 'clasificacion' do

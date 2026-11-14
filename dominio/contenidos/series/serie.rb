@@ -1,3 +1,4 @@
+require_relative 'temporada'
 require_relative '../../errores'
 
 class Serie
@@ -7,6 +8,13 @@ class Serie
 
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
   attr_accessor :id, :created_on, :updated_on
+
+  def self.desde_datos(datos)
+    temporadas = datos.datos_de_temporadas.map do |datos_temporada|
+      Temporada.desde_datos(datos_temporada)
+    end
+    new(datos.titulo, datos.identificador, datos.anio, datos.genero, temporadas)
+  end
 
   def initialize(titulo, identificador, anio, genero, temporadas)
     validar_presencia(titulo, identificador, anio, genero)
