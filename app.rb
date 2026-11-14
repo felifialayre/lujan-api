@@ -187,6 +187,9 @@ post '/series' do
   rescue CamposFaltantes => e
     status 400
     json({ motivo: e.motivo })
+  rescue TemporadaRepetida => e
+    status 409
+    json({ motivo: e.motivo })
   end
 end
 
