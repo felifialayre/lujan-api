@@ -5,6 +5,7 @@ class Serie
 
   def initialize(titulo, identificador, anio, genero, temporadas)
     validar_presencia(titulo, identificador, anio, genero)
+    validar_temporadas(temporadas)
     @titulo = titulo
     @identificador = identificador
     @anio = anio.to_i
@@ -16,5 +17,10 @@ class Serie
 
   def validar_presencia(*campos)
     raise CamposFaltantes if campos.any? { |campo| campo.to_s.strip.empty? }
+  end
+
+  def validar_temporadas(temporadas)
+    numeros = temporadas.map(&:numero)
+    raise TemporadaRepetida if numeros.uniq.size != numeros.size
   end
 end

@@ -26,6 +26,12 @@ class AnioInvalido < ContenidoInvalido
   end
 end
 
+class TemporadaRepetida < ContenidoInvalido
+  def motivo
+    'temporada_repetida'
+  end
+end
+
 # Errores de visualización
 
 class UsuarioNoRegistrado < StandardError; end

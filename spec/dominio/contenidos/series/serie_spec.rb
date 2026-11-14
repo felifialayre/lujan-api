@@ -23,4 +23,14 @@ describe Serie do
         .to raise_error(CamposFaltantes)
     end
   end
+
+  describe 'validaciones de temporadas' do
+    it 'no permite crear una serie con numeros de temporada repetidos' do
+      primera = Temporada.new(1, [Capitulo.new('ser-009-t1-c1')])
+      otra = Temporada.new(1, [Capitulo.new('ser-009-t1-c2')])
+
+      expect { described_class.new('Dark', 'ser-009', '2017', 'Misterio', [primera, otra]) }
+        .to raise_error(TemporadaRepetida)
+    end
+  end
 end
