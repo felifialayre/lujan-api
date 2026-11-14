@@ -45,4 +45,14 @@ describe RepositorioSeries, :integration do
   it 'devuelve nil si no existe una serie con el identificador' do
     expect(repositorio.buscar_con_identificador('ser-inexistente')).to be_nil
   end
+
+  it 'elimina la serie y sus capitulos' do
+    serie = crear_serie
+    repositorio.save(serie)
+
+    repositorio.destroy(serie)
+
+    expect(repositorio.buscar_con_identificador('ser-001')).to be_nil
+    expect(DB[:capitulos].where(serie_id: serie.id).count).to eq 0
+  end
 end
