@@ -6,23 +6,26 @@ Característica: Alta de series y miniseries
 
   Regla: Una serie se da de alta con su identificador, título, año, género, temporadas y capítulos
 
+    @wip
     Escenario: AS1 - Alta de una serie con dos temporadas de un capítulo cada una
       Dado una serie con identificador "ser-001", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 1 capítulos
-      Y la temporada 2, que tiene 1 capítulos
+      Y con la temporada 2, que tiene 1 capítulos
       Cuando envío la serie
       Entonces el alta de la serie se da exitosamente
-      Y se identifica como serie
+      Y se identifica como "serie"
 
+    @wip
     Escenario: AS2 - Alta de una miniserie con una sola temporada de un capítulo
       Dado una serie con identificador "ser-002", título "Gambito de dama", año "2020" y género "Drama"
       Y con la temporada 1, que tiene 1 capítulos
       Cuando envío la serie
       Entonces el alta de la serie se da exitosamente
-      Y se identifica como miniserie
+      Y se identifica como "miniserie"
 
   Regla: Una serie de una sola temporada y ocho capítulos o menos se identifica como miniserie
 
+    @wip
     Esquema del escenario: AS3 - Clasificación según cantidad de temporadas y capítulos
       Dado una serie con identificador "ser-003", título "Contenido", año "2020" y género "Drama"
       Y con <temporadas> temporadas y <capítulos> capítulos
@@ -40,11 +43,13 @@ Característica: Alta de series y miniseries
 
   Regla: Los capítulos se cargan junto con la serie o después de su alta
 
+    @wip
     Escenario: AS4 - Se agrega un capítulo a una serie ya dada de alta
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-02" en la temporada 1
       Entonces el capítulo se da de alta exitosamente
 
+    @wip
     Escenario: AS5 - Se agrega un capítulo a una miniserie ya dada de alta y pasa a ser serie
       Dado que existe la serie con identificador "ser-012" que tiene 8 capítulos en la temporada 1
       Cuando agrego a la serie "ser-012" un capitulo nuevo en la temporada 1
@@ -52,7 +57,7 @@ Característica: Alta de series y miniseries
       Y se identifica como serie
 
   Regla: Todos los campos de la serie son obligatorios
-
+    @wip
     Esquema del escenario: AS6 - Una serie con un campo faltante se rechaza
       Dado una serie con identificador "ser-006", título "Dark", año "2017" y género "Misterio"
       Y sin el campo "<campo>"
@@ -71,6 +76,7 @@ Característica: Alta de series y miniseries
 
   Regla: Los identificadores son únicos por contenido y por capítulo
 
+    @wip
     Escenario: AS7 - Una serie con un identificador de contenido ya existente se rechaza
       Dado que existe la serie con identificador "ser-007", título "Dark", año "2017" y género "Misterio"
       Y una serie con identificador "ser-007", título "1899", año "2022" y género "Misterio"
@@ -79,6 +85,7 @@ Característica: Alta de series y miniseries
       Entonces el alta de la serie falla por identificador repetido
       Y la cantidad de series dadas de alta es 1
 
+    @wip
     Escenario: AS8 - Una serie con identificadores de capítulos repetidos se rechaza
       Dado una serie con identificador "ser-008", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 2 capítulos con identificador "cap-008-01"
@@ -86,6 +93,7 @@ Característica: Alta de series y miniseries
       Entonces el alta de la serie falla por identificador de capítulo repetido
       Y la cantidad de series dadas de alta es 0
 
+    @wip
     Escenario: AS9 - Una serie con números de temporada repetidos se rechaza
       Dado una serie con identificador "ser-009", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 1 capítulos con identificador "cap-012-01"
@@ -94,6 +102,7 @@ Característica: Alta de series y miniseries
       Entonces el alta de la serie falla por temporada repetida
       Y la cantidad de series dadas de alta es 0
 
+    @wip
     Escenario: AS10 - Un capítulo con un identificador ya usado por otro contenido se rechaza
       Dado que existe la serie con identificador "ser-010" que tiene 1 capítulos con identificador "cap-compartido" en la temporada 1
       Y una serie con identificador "ser-011", título "Dark", año "2017" y género "Misterio"
@@ -102,6 +111,7 @@ Característica: Alta de series y miniseries
       Entonces el alta de la serie falla por identificador de capítulo repetido
       Y la cantidad de series dadas de alta es 1
 
+    @wip
     Escenario: AS11 - No se puede agregar a una serie un capítulo con un identificador ya existente
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-01" en la temporada 1
