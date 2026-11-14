@@ -5,4 +5,8 @@ class Temporada
     @numero = numero
     @capitulos = capitulos
   end
+
+  def cant_capitulos
+    @capitulos.size
+  end
 end
