@@ -54,7 +54,6 @@ Característica: US05 - Alta de series y miniseries
       Y se identifica como serie
 
   Regla: Todos los campos de la serie son obligatorios
-    @wip
     Esquema del escenario: AS6 - Una serie con un campo faltante se rechaza
       Dado una serie con identificador "ser-006", título "Dark", año "2017" y género "Misterio"
       Y sin el campo "<campo>"
