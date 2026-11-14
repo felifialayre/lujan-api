@@ -1,6 +1,7 @@
+require_relative '../contenido_visualizable'
 require_relative '../../errores'
 
-class Pelicula
+class Pelicula < ContenidoVisualizable
   ANIO_MINIMO = 1800
   ANIO_MAXIMO = Time.now.year
 
@@ -12,6 +13,7 @@ class Pelicula
   end
 
   def initialize(titulo, identificador, anio, genero, id = nil)
+    super()
     validar_presencia(titulo, identificador, anio, genero)
     @titulo = titulo
     @identificador = identificador

@@ -1,6 +1,6 @@
 def agregar_temporada(numero, cantidad_de_capitulos)
   capitulos = (1..cantidad_de_capitulos).map do |orden|
-    { identificador: "#{@identificador_base}-t#{numero}-c#{orden}" }
+    { identificador: "#{@identificador_base}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
   end
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end

@@ -5,6 +5,11 @@ require_relative '../../../../dominio/errores'
 describe Pelicula do
   let(:identificador) { 'e8d97071-ccec-40dc-bfa4-480f1ff751a5' }
 
+  it 'deberia ser un contenido visualizable' do
+    expect(described_class.new('Matrix', identificador, 1999, 'Ciencia ficción'))
+      .to be_a ContenidoVisualizable
+  end
+
   it 'expone el titulo, el identificador, el anio y el genero' do
     pelicula = described_class.new('Matrix', identificador, 1999, 'Ciencia ficción')
 

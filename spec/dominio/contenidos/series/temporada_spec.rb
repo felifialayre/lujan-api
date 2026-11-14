@@ -3,7 +3,7 @@ require_relative '../../../../dominio/contenidos/series/temporada'
 require_relative '../../../../dominio/contenidos/series/capitulo'
 
 describe Temporada do
-  let(:cap1) { Capitulo.new('ser-001-t1-c1') }
+  let(:cap1) { Capitulo.new('ser-001-t1-c1', 'Capitulo 1') }
   let(:temporada_1_cap) { described_class.new(1, [cap1]) }
 
   it 'deberia exponer su numero y sus capitulos' do
@@ -14,13 +14,13 @@ describe Temporada do
   it 'deberia exponer cantidad de capítulos' do
     expect(temporada_1_cap.cant_capitulos).to eq 1
 
-    cap2 = Capitulo.new('ser-002-t1-c1-2')
+    cap2 = Capitulo.new('ser-002-t1-c1-2', 'Capitulo 2')
     temp_2_caps = Temporada.new(1, [cap1, cap2])
     expect(temp_2_caps.cant_capitulos).to eq 2
   end
 
   it 'deberia exponer los identificadores de sus capitulos' do
-    cap2 = Capitulo.new('ser-001-t1-c2')
+    cap2 = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
     temporada = described_class.new(1, [cap1, cap2])
 
     expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]

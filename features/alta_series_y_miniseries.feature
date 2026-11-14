@@ -1,5 +1,5 @@
 # language: es
-Característica: Alta de series y miniseries
+Característica: US05 - Alta de series y miniseries
   Como Netflix
   Quiero informar series con sus temporadas y capítulos
   Para que también estén disponibles en el bot

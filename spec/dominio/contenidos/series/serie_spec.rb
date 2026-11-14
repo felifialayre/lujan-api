@@ -6,7 +6,7 @@ require_relative '../../../../dominio/errores'
 
 describe Serie do
   it 'deberia exponer sus datos y sus temporadas' do
-    temporada = Temporada.new(1, [Capitulo.new('ser-001-t1-c1')])
+    temporada = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
 
     serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio', [temporada])
 
@@ -26,8 +26,8 @@ describe Serie do
 
   describe 'validaciones de temporadas' do
     it 'no permite crear una serie con numeros de temporada repetidos' do
-      primera = Temporada.new(1, [Capitulo.new('ser-009-t1-c1')])
-      otra = Temporada.new(1, [Capitulo.new('ser-009-t1-c2')])
+      primera = Temporada.new(1, [Capitulo.new('ser-009-t1-c1', 'Capitulo 1')])
+      otra = Temporada.new(1, [Capitulo.new('ser-009-t1-c2', 'Capitulo 2')])
 
       expect { described_class.new('Dark', 'ser-009', '2017', 'Misterio', [primera, otra]) }
         .to raise_error(TemporadaRepetida)
@@ -36,7 +36,9 @@ describe Serie do
 
   describe 'validaciones de capitulos' do
     it 'no permite crear una serie con identificadores de capitulo repetidos en una temporada' do
-      temporada = Temporada.new(1, [Capitulo.new('cap-008-01'), Capitulo.new('cap-008-01')])
+      capitulos = [Capitulo.new('cap-008-01', 'Capitulo 1'),
+                   Capitulo.new('cap-008-01', 'Capitulo 2')]
+      temporada = Temporada.new(1, capitulos)
 
       expect { described_class.new('Dark', 'ser-008', '2017', 'Misterio', [temporada]) }
         .to raise_error(CapituloRepetido)
