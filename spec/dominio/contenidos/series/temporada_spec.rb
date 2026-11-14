@@ -1,6 +1,8 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/temporada'
 require_relative '../../../../dominio/contenidos/series/capitulo'
+require_relative '../../../../dominio/contenidos/series/datos_de_temporada'
+require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
 
 describe Temporada do
   let(:cap1) { Capitulo.new('ser-001-t1-c1', 'Capitulo 1') }
@@ -23,6 +25,17 @@ describe Temporada do
     cap2 = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
     temporada = described_class.new(1, [cap1, cap2])
 
+    expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
+  end
+
+  it 'deberia construirse desde sus datos con sus capitulos' do
+    datos_de_capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Secretos'),
+                          DatosDeCapitulo.new('ser-001-t1-c2', 'Mentiras')]
+    datos = DatosDeTemporada.new(1, datos_de_capitulos)
+
+    temporada = described_class.desde_datos(datos)
+
+    expect(temporada.numero).to eq 1
     expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
   end
 end
