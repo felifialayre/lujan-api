@@ -1,5 +1,6 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/capitulo'
+require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
 require_relative '../../../../dominio/contenidos/contenido_visualizable'
 require_relative '../../../../dominio/errores'
 
@@ -21,5 +22,14 @@ describe Capitulo do
 
   it 'deberia rechazar un titulo vacio' do
     expect { described_class.new('ser-001-t1-c1', '') }.to raise_error CamposFaltantes
+  end
+
+  it 'deberia construirse desde sus datos' do
+    datos = DatosDeCapitulo.new('ser-001-t1-c1', 'Secretos')
+
+    capitulo = described_class.desde_datos(datos)
+
+    expect(capitulo.identificador).to eq 'ser-001-t1-c1'
+    expect(capitulo.titulo).to eq 'Secretos'
   end
 end
