@@ -81,7 +81,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie falla por identificador repetido
       Y la cantidad de series dadas de alta es 1
 
-    @wip
     Escenario: AS8 - Una serie con identificadores de capítulos repetidos se rechaza
       Dado una serie con identificador "ser-008", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 2 capítulos con identificador "cap-008-01"
