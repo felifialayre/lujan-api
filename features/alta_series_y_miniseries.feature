@@ -89,7 +89,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie falla por identificador de capítulo repetido
       Y la cantidad de series dadas de alta es 0
 
-    @wip
     Escenario: AS9 - Una serie con números de temporada repetidos se rechaza
       Dado una serie con identificador "ser-009", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 1 capítulos con identificador "cap-012-01"
