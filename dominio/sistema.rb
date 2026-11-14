@@ -33,6 +33,7 @@ class Sistema
     existente = @repositorio_series.buscar_con_identificador(serie.identificador)
     raise IdentificadorExistente unless existente.nil?
 
+    validar_capitulos_disponibles(serie)
     @repositorio_series.save(serie)
     serie
   end
@@ -87,6 +88,14 @@ class Sistema
   end
 
   private
+
+  def validar_capitulos_disponibles(serie)
+    identificadores = serie.temporadas.flat_map(&:identificadores_de_capitulos)
+    identificadores.each do |identificador|
+      capitulo = @repositorio_series.buscar_capitulo_con_identificador(identificador)
+      raise CapituloRepetido unless capitulo.nil?
+    end
+  end
 
   def ya_respondio?(usuario, pelicula)
     @repositorio_visualizaciones.buscar_de(usuario, pelicula).any?(&:respondida?)
