@@ -2,6 +2,8 @@ require_relative '../../errores'
 
 class Serie
   MAXIMO_CAPITULOS_MINISERIE = 8
+  SERIE = 'serie'.freeze
+  MINISERIE = 'miniserie'.freeze
 
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
   attr_accessor :id, :created_on, :updated_on
@@ -19,6 +21,12 @@ class Serie
 
   def cantidad_de_capitulos
     temporadas.sum(&:cant_capitulos)
+  end
+
+  def tipo
+    return MINISERIE if miniserie?
+
+    SERIE
   end
 
   def miniserie?
