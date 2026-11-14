@@ -46,6 +46,15 @@ describe RepositorioSeries, :integration do
     expect(repositorio.buscar_con_identificador('ser-inexistente')).to be_nil
   end
 
+  it 'busca un capitulo por su identificador' do
+    repositorio.save(crear_serie)
+
+    capitulo = repositorio.buscar_capitulo_con_identificador('ser-001-t2-c1')
+
+    expect(capitulo.identificador).to eq 'ser-001-t2-c1'
+    expect(capitulo.titulo).to eq 'Capitulo 1'
+  end
+
   it 'elimina la serie y sus capitulos' do
     serie = crear_serie
     repositorio.save(serie)

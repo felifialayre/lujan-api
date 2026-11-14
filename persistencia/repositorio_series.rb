@@ -20,6 +20,13 @@ class RepositorioSeries < AbstractRepository
     load_object(registro)
   end
 
+  def buscar_capitulo_con_identificador(identificador)
+    registro = DB[:capitulos].where(identificador: identificador).first
+    return nil unless registro
+
+    cargar_capitulo(registro)
+  end
+
   protected
 
   def load_object(a_hash)
