@@ -13,6 +13,10 @@ class RepositorioSeries < AbstractRepository
     serie
   end
 
+  def buscar_con_identificador(identificador)
+    load_object(dataset.where(identificador: identificador).first)
+  end
+
   def delete_all
     DB[:capitulos].delete
     dataset.delete

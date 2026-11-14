@@ -31,4 +31,14 @@ describe RepositorioSeries, :integration do
     expect(recuperada.temporadas.first.capitulos.first.titulo).to eq 'Capitulo 1'
     expect(recuperada.temporadas.last.numero).to eq 2
   end
+
+  it 'busca una serie por su identificador' do
+    repositorio.save(crear_serie)
+
+    recuperada = repositorio.buscar_con_identificador('ser-001')
+
+    expect(recuperada.identificador).to eq 'ser-001'
+    expect(recuperada.temporadas.size).to eq 2
+    expect(recuperada.temporadas.last.capitulos.first.identificador).to eq 'ser-001-t2-c1'
+  end
 end
