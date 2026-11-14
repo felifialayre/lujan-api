@@ -180,9 +180,14 @@ end
 
 post '/series' do
   logger.debug("POST /series: #{@params}")
-  serie = sistema.registrar_serie(DatosDeSerie.desde_hash(@params))
-  status 201
-  json(serie_a_json(serie))
+  begin
+    serie = sistema.registrar_serie(DatosDeSerie.desde_hash(@params))
+    status 201
+    json(serie_a_json(serie))
+  rescue CamposFaltantes => e
+    status 400
+    json({ motivo: e.motivo })
+  end
 end
 
 post '/visualizaciones' do
