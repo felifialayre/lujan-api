@@ -23,6 +23,7 @@ end
 Before do
   RepositorioVisualizaciones.new.delete_all
   RepositorioUsuarios.new.delete_all
+  RepositorioSeries.new.delete_all
   RepositorioPeliculas.new.delete_all
 
   @notificador = NotificadorEnMemoria.new

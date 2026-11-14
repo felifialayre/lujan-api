@@ -1,0 +1,34 @@
+require 'integration_helper'
+require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/temporada'
+require_relative '../../dominio/contenidos/series/capitulo'
+require_relative '../../persistencia/repositorio_series'
+
+describe RepositorioSeries, :integration do
+  let(:repositorio) { described_class.new }
+
+  def crear_serie
+    primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
+    segunda = Temporada.new(2, [Capitulo.new('ser-001-t2-c1', 'Capitulo 1')])
+    Serie.new('Dark', 'ser-001', '2017', 'Misterio', [primera, segunda])
+  end
+
+  it 'guarda una serie asignandole un id y recupera temporadas y capitulos' do
+    serie = crear_serie
+
+    repositorio.save(serie)
+
+    expect(serie.id).not_to be_nil
+
+    recuperada = repositorio.find(serie.id)
+    expect(recuperada.titulo).to eq 'Dark'
+    expect(recuperada.identificador).to eq 'ser-001'
+    expect(recuperada.anio).to eq 2017
+    expect(recuperada.genero).to eq 'Misterio'
+    expect(recuperada.temporadas.size).to eq 2
+    expect(recuperada.temporadas.first.numero).to eq 1
+    expect(recuperada.temporadas.first.capitulos.first.identificador).to eq 'ser-001-t1-c1'
+    expect(recuperada.temporadas.first.capitulos.first.titulo).to eq 'Capitulo 1'
+    expect(recuperada.temporadas.last.numero).to eq 2
+  end
+end

@@ -3,6 +3,7 @@ require 'spec_helper'
 require_relative '../config/configuration'
 require_relative '../persistencia/repositorio_usuarios'
 require_relative '../persistencia/repositorio_peliculas'
+require_relative '../persistencia/repositorio_series'
 require_relative '../persistencia/repositorio_visualizaciones'
 
 ENV['APP_MODE'] = 'test'
@@ -19,6 +20,7 @@ RSpec.configure do |config|
   config.after :each do
     RepositorioVisualizaciones.new.delete_all
     RepositorioUsuarios.new.delete_all
+    RepositorioSeries.new.delete_all
     RepositorioPeliculas.new.delete_all
   end
 end

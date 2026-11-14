@@ -2,6 +2,7 @@ require_relative '../../errores'
 
 class Serie
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
+  attr_accessor :id, :created_on, :updated_on
 
   def initialize(titulo, identificador, anio, genero, temporadas)
     validar_presencia(titulo, identificador, anio, genero)
