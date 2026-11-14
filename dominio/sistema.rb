@@ -30,6 +30,9 @@ class Sistema
 
   def registrar_serie(datos)
     serie = Serie.desde_datos(datos)
+    existente = @repositorio_series.buscar_con_identificador(serie.identificador)
+    raise IdentificadorExistente unless existente.nil?
+
     @repositorio_series.save(serie)
     serie
   end

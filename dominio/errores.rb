@@ -1,13 +1,13 @@
-# Errores de usuario
+# ------ Errores de usuario ------
 class EmailInvalido < StandardError; end
 
-# Errores de lote
+# ------  Errores de lote ------
 
 class LoteDemasiadoGrande < StandardError; end
 class LoteVacio < StandardError; end
 class LoteInvalido < StandardError; end
 
-# Errores de contenido
+#  ------ Errores de contenido ------
 class ContenidoInvalido < StandardError
   def motivo
     raise 'Subclass must implement'
@@ -38,15 +38,21 @@ class CapituloRepetido < ContenidoInvalido
   end
 end
 
-# Errores de visualización
+class IdentificadorExistente < ContenidoInvalido
+  def motivo
+    'identificador_existente'
+  end
+end
+
+# ------  Errores de visualización ------
 
 class UsuarioNoRegistrado < StandardError; end
 class PeliculaInexistente < StandardError; end
 
-# Errores de calificación
+#  ------ Errores de calificación ------
 
 class ErrorDeCalificacion < StandardError; end
 
-# Errores de notificación
+# ------  Errores de notificación ------
 
 class ErrorAlNotificar < StandardError; end

@@ -129,8 +129,20 @@ describe Sistema do
     expect(sistema.peliculas).to eq(peliculas)
   end
 
+  it 'deberia rechazar una serie con un identificador ya existente' do
+    capitulos = [DatosDeCapitulo.new('ser-007-t1-c1', 'Capitulo 1')]
+    temporadas = [DatosDeTemporada.new(1, capitulos)]
+    datos = DatosDeSerie.new('1899', 'ser-007', '2022', 'Misterio', temporadas)
+    serie_existente = Serie.new('Dark', 'ser-007', '2017', 'Misterio', [])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('ser-007').and_return(serie_existente)
+
+    expect { sistema.registrar_serie(datos) }.to raise_error IdentificadorExistente
+  end
+
   it 'deberia registrar una serie con sus temporadas y capitulos' do
     allow(repositorio_series).to receive(:save) { |serie| serie }
+    allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
     capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Capitulo 1')]
     temporadas = [DatosDeTemporada.new(1, capitulos)]
     datos = DatosDeSerie.new('Dark', 'ser-001', '2017', 'Misterio', temporadas)
