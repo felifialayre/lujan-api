@@ -28,6 +28,25 @@ describe Serie do
   end
 
   describe 'clasificacion' do
+    def temporada_con(numero, cantidad_de_capitulos)
+      capitulos = (1..cantidad_de_capitulos).map do |orden|
+        Capitulo.new("ser-003-t#{numero}-c#{orden}", "Capitulo #{orden}")
+      end
+      Temporada.new(numero, capitulos)
+    end
+
+    it 'deberia ser miniserie si tiene una temporada con ocho capitulos' do
+      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 8)])
+
+      expect(serie.miniserie?).to be true
+    end
+
+    it 'no deberia ser miniserie si tiene una temporada con nueve capitulos' do
+      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 9)])
+
+      expect(serie.miniserie?).to be false
+    end
+
     it 'no deberia ser miniserie si tiene mas de una temporada' do
       primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
       segunda = Temporada.new(2, [Capitulo.new('ser-001-t2-c1', 'Capitulo 1')])

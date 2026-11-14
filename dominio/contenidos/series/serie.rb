@@ -1,6 +1,8 @@
 require_relative '../../errores'
 
 class Serie
+  MAXIMO_CAPITULOS_MINISERIE = 8
+
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
   attr_accessor :id, :created_on, :updated_on
 
@@ -20,7 +22,7 @@ class Serie
   end
 
   def miniserie?
-    temporadas.size == 1
+    temporadas.size == 1 && cantidad_de_capitulos <= MAXIMO_CAPITULOS_MINISERIE
   end
 
   private
