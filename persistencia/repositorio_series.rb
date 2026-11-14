@@ -20,11 +20,6 @@ class RepositorioSeries < AbstractRepository
     load_object(registro)
   end
 
-  def delete_all
-    DB[:capitulos].delete
-    dataset.delete
-  end
-
   protected
 
   def load_object(a_hash)

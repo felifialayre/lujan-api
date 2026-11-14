@@ -55,4 +55,14 @@ describe RepositorioSeries, :integration do
     expect(repositorio.buscar_con_identificador('ser-001')).to be_nil
     expect(DB[:capitulos].where(serie_id: serie.id).count).to eq 0
   end
+
+  it 'elimina todas las series y sus capitulos' do
+    serie = crear_serie
+    repositorio.save(serie)
+
+    repositorio.delete_all
+
+    expect(repositorio.all).to be_empty
+    expect(DB[:capitulos].where(serie_id: serie.id).count).to eq 0
+  end
 end
