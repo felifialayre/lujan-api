@@ -72,7 +72,6 @@ Característica: US05 - Alta de series y miniseries
 
   Regla: Los identificadores son únicos por contenido y por capítulo
 
-    @wip
     Escenario: AS7 - Una serie con un identificador de contenido ya existente se rechaza
       Dado que existe la serie con identificador "ser-007", título "Dark", año "2017" y género "Misterio"
       Y una serie con identificador "ser-007", título "1899", año "2022" y género "Misterio"
