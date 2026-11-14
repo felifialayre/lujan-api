@@ -15,6 +15,10 @@ class Serie
     @temporadas = temporadas
   end
 
+  def cantidad_de_capitulos
+    temporadas.sum(&:cant_capitulos)
+  end
+
   def miniserie?
     temporadas.size == 1
   end

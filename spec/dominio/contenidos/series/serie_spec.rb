@@ -17,6 +17,16 @@ describe Serie do
     expect(serie.temporadas).to eq [temporada]
   end
 
+  it 'deberia saber cuantos capitulos tiene en total' do
+    primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1'),
+                                Capitulo.new('ser-001-t1-c2', 'Capitulo 2')])
+    segunda = Temporada.new(2, [Capitulo.new('ser-001-t2-c1', 'Capitulo 1')])
+
+    serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio', [primera, segunda])
+
+    expect(serie.cantidad_de_capitulos).to eq 3
+  end
+
   describe 'clasificacion' do
     it 'no deberia ser miniserie si tiene mas de una temporada' do
       primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
