@@ -95,7 +95,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie falla por temporada repetida
       Y la cantidad de series dadas de alta es 0
 
-    @wip
     Escenario: AS10 - Un capítulo con un identificador ya usado por otro contenido se rechaza
       Dado que existe la serie con identificador "ser-010" que tiene 1 capítulos con identificador "cap-compartido" en la temporada 1
       Y una serie con identificador "ser-011", título "Dark", año "2017" y género "Misterio"
