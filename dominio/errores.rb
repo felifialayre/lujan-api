@@ -32,6 +32,12 @@ class TemporadaRepetida < ContenidoInvalido
   end
 end
 
+class CapituloRepetido < ContenidoInvalido
+  def motivo
+    'capitulo_repetido'
+  end
+end
+
 # Errores de visualización
 
 class UsuarioNoRegistrado < StandardError; end

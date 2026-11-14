@@ -6,6 +6,7 @@ class Serie
   def initialize(titulo, identificador, anio, genero, temporadas)
     validar_presencia(titulo, identificador, anio, genero)
     validar_temporadas(temporadas)
+    validar_capitulos(temporadas)
     @titulo = titulo
     @identificador = identificador
     @anio = anio.to_i
@@ -22,5 +23,10 @@ class Serie
   def validar_temporadas(temporadas)
     numeros = temporadas.map(&:numero)
     raise TemporadaRepetida if numeros.uniq.size != numeros.size
+  end
+
+  def validar_capitulos(temporadas)
+    identificadores = temporadas.flat_map(&:identificadores_de_capitulos)
+    raise CapituloRepetido if identificadores.uniq.size != identificadores.size
   end
 end

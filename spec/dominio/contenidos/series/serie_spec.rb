@@ -33,4 +33,13 @@ describe Serie do
         .to raise_error(TemporadaRepetida)
     end
   end
+
+  describe 'validaciones de capitulos' do
+    it 'no permite crear una serie con identificadores de capitulo repetidos en una temporada' do
+      temporada = Temporada.new(1, [Capitulo.new('cap-008-01'), Capitulo.new('cap-008-01')])
+
+      expect { described_class.new('Dark', 'ser-008', '2017', 'Misterio', [temporada]) }
+        .to raise_error(CapituloRepetido)
+    end
+  end
 end
