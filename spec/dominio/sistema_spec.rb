@@ -5,6 +5,13 @@ require_relative '../../persistencia/repositorio_usuarios'
 require_relative '../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../dominio/contenidos/peliculas/datos_de_pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
+require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/temporada'
+require_relative '../../dominio/contenidos/series/capitulo'
+require_relative '../../dominio/contenidos/series/datos_de_serie'
+require_relative '../../dominio/contenidos/series/datos_de_temporada'
+require_relative '../../dominio/contenidos/series/datos_de_capitulo'
+require_relative '../../persistencia/repositorio_series'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../dominio/calificaciones/notificador'
@@ -12,10 +19,11 @@ require_relative '../../dominio/calificaciones/notificador'
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
+  let(:repositorio_series) { instance_double(RepositorioSeries) }
   let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
   let(:notificador) { instance_double(Notificador) }
   let(:sistema) do
-    described_class.new(repositorio_usuarios, repositorio_peliculas,
+    described_class.new(repositorio_usuarios, repositorio_peliculas, repositorio_series,
                         repositorio_visualizaciones, notificador)
   end
 
@@ -119,6 +127,21 @@ describe Sistema do
     allow(repositorio_peliculas).to receive(:all).and_return(peliculas)
 
     expect(sistema.peliculas).to eq(peliculas)
+  end
+
+  it 'deberia registrar una serie con sus temporadas y capitulos' do
+    allow(repositorio_series).to receive(:save) { |serie| serie }
+    capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Capitulo 1')]
+    temporadas = [DatosDeTemporada.new(1, capitulos)]
+    datos = DatosDeSerie.new('Dark', 'ser-001', '2017', 'Misterio', temporadas)
+
+    serie = sistema.registrar_serie(datos)
+
+    expect(serie.titulo).to eq 'Dark'
+    expect(serie.anio).to eq 2017
+    expect(serie.temporadas.first.numero).to eq 1
+    expect(serie.temporadas.first.capitulos.first.identificador).to eq 'ser-001-t1-c1'
+    expect(repositorio_series).to have_received(:save).with(serie)
   end
 
   it 'deberia rechazar un lote de mas de 100 peliculas sin guardar ninguna' do

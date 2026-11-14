@@ -22,7 +22,7 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                            RepositorioVisualizaciones.new,
+                            RepositorioSeries.new, RepositorioVisualizaciones.new,
                             NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)))
   customer_logger.info('Iniciando sistema...')
 end

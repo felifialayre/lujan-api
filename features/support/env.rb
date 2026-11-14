@@ -28,6 +28,7 @@ Before do
 
   @notificador = NotificadorEnMemoria.new
   Sinatra::Application.set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
+                                                 RepositorioSeries.new,
                                                  RepositorioVisualizaciones.new, @notificador)
 end
 

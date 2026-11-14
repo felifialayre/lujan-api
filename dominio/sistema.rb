@@ -4,10 +4,11 @@ require_relative 'visualizaciones/visualizacion'
 require_relative 'calificaciones/pedido_de_calificacion'
 
 class Sistema
-  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_visualizaciones,
-                 notificador)
+  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_series,
+                 repositorio_visualizaciones, notificador)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_peliculas = repositorio_peliculas
+    @repositorio_series = repositorio_series
     @repositorio_visualizaciones = repositorio_visualizaciones
     @notificador = notificador
   end
@@ -24,6 +25,18 @@ class Sistema
     resultado = ResultadoLote.new(datos, @repositorio_peliculas)
     resultado.aceptadas.each { |pelicula| @repositorio_peliculas.save(pelicula) }
     resultado
+  end
+
+  def registrar_serie(datos)
+    temporadas = datos.datos_de_temporadas.map do |datos_temporada|
+      capitulos = datos_temporada.datos_de_capitulos.map do |datos_capitulo|
+        Capitulo.new(datos_capitulo.identificador, datos_capitulo.titulo)
+      end
+      Temporada.new(datos_temporada.numero, capitulos)
+    end
+    serie = Serie.new(datos.titulo, datos.identificador, datos.anio, datos.genero, temporadas)
+    @repositorio_series.save(serie)
+    serie
   end
 
   def registrar_visualizacion(email, identificador)
