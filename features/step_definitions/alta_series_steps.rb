@@ -42,3 +42,20 @@ end
 Entonces('se identifica como {string}') do |tipo|
   esperar_tipo(tipo)
 end
+
+Dado('sin el campo {string}') do |campo|
+  @serie.delete(campo.to_sym)
+end
+
+Entonces('el alta de la serie falla') do
+  expect(last_response.status).to eq 400
+end
+
+Entonces('el error indica que hay campos faltantes en la serie') do
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'campos_faltantes'
+end
+
+Entonces('la cantidad de series dadas de alta es {int}') do |cantidad|
+  expect(RepositorioSeries.new.all.size).to eq cantidad
+end
