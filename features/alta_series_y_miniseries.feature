@@ -6,7 +6,6 @@ Característica: US05 - Alta de series y miniseries
 
   Regla: Una serie se da de alta con su identificador, título, año, género, temporadas y capítulos
 
-    @wip
     Escenario: AS1 - Alta de una serie con dos temporadas de un capítulo cada una
       Dado una serie con identificador "ser-001", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 1 capítulos
@@ -15,7 +14,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie se da exitosamente
       Y se identifica como "serie"
 
-    @wip
     Escenario: AS2 - Alta de una miniserie con una sola temporada de un capítulo
       Dado una serie con identificador "ser-002", título "Gambito de dama", año "2020" y género "Drama"
       Y con la temporada 1, que tiene 1 capítulos
@@ -25,7 +23,6 @@ Característica: US05 - Alta de series y miniseries
 
   Regla: Una serie de una sola temporada y ocho capítulos o menos se identifica como miniserie
 
-    @wip
     Esquema del escenario: AS3 - Clasificación según cantidad de temporadas y capítulos
       Dado una serie con identificador "ser-003", título "Contenido", año "2020" y género "Drama"
       Y con <temporadas> temporadas y <capítulos> capítulos
