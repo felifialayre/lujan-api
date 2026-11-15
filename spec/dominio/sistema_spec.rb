@@ -399,4 +399,13 @@ describe Sistema do
 
     expect(visualizacion.usuario.email).to eq 'juan@test.com'
   end
+
+  it 'deberia registrar la visualizacion aunque el mail venga con espacios' do
+    preparar_visualizacion
+    allow(notificador).to receive(:pedir_calificacion)
+
+    visualizacion = sistema.registrar_visualizacion('  juan@test.com  ', 'pel-001')
+
+    expect(visualizacion.usuario.email).to eq 'juan@test.com'
+  end
 end
