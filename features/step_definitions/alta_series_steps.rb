@@ -78,6 +78,16 @@ Dado('que existe la serie con identificador {string} que tiene {int} capítulos 
   expect(last_response.status).to eq 201
 end
 
+Dado('que existe la serie con identificador {string} que tiene {int} capítulos en la temporada {int}') do
+|identificador, cantidad, numero|
+  @identificador_serie = identificador
+  @serie = { identificador: identificador, titulo: 'Serie existente', anio: '2017',
+             genero: 'Misterio', temporadas: [] }
+  agregar_temporada(numero, cantidad)
+  post_json '/series', @serie
+  expect(last_response.status).to eq 201
+end
+
 Dado('con la temporada {int}, que tiene {int} capítulos con identificador {string}') do
 |numero, cantidad, identificador_capitulo|
   capitulos = (1..cantidad).map do |orden|
@@ -110,11 +120,20 @@ Entonces('el alta de la serie falla por temporada repetida') do
   expect(cuerpo['motivo']).to eq 'temporada_repetida'
 end
 
-Cuando('agrego a la serie {string} el capítulo {string} en la temporada {int}') do
-|identificador_serie, identificador_capitulo, numero|
+def agregar_capitulo(identificador_serie, identificador_capitulo, numero)
   @identificador_capitulo = identificador_capitulo
   post_json "/series/#{identificador_serie}/temporadas/#{numero}/capitulos",
             { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
+end
+
+Cuando('agrego a la serie {string} el capítulo {string} en la temporada {int}') do
+|identificador_serie, identificador_capitulo, numero|
+  agregar_capitulo(identificador_serie, identificador_capitulo, numero)
+end
+
+Cuando('agrego a la serie {string} un capitulo nuevo en la temporada {int}') do
+|identificador_serie, numero|
+  agregar_capitulo(identificador_serie, "#{identificador_serie}-nuevo", numero)
 end
 
 Entonces('el capítulo se da de alta exitosamente') do

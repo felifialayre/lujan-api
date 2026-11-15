@@ -45,7 +45,6 @@ Característica: US05 - Alta de series y miniseries
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-02" en la temporada 1
       Entonces el capítulo se da de alta exitosamente
 
-    @wip
     Escenario: AS5 - Se agrega un capítulo a una miniserie ya dada de alta y pasa a ser serie
       Dado que existe la serie con identificador "ser-012" que tiene 8 capítulos en la temporada 1
       Cuando agrego a la serie "ser-012" un capitulo nuevo en la temporada 1
