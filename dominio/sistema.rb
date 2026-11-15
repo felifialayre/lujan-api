@@ -100,9 +100,13 @@ class Sistema
 
   def validar_capitulos_disponibles(identificadores)
     identificadores.each do |identificador|
-      capitulo = @repositorio_series.buscar_capitulo_con_identificador(identificador)
-      raise CapituloRepetido unless capitulo.nil?
+      raise CapituloRepetido if identificador_de_visualizable_en_uso?(identificador)
     end
+  end
+
+  def identificador_de_visualizable_en_uso?(identificador)
+    !@repositorio_series.buscar_capitulo_con_identificador(identificador).nil? ||
+      !@repositorio_peliculas.buscar_con_identificador(identificador).nil?
   end
 
   def ya_respondio?(usuario, pelicula)

@@ -155,6 +155,7 @@ describe Sistema do
     allow(repositorio_series).to receive(:save) { |serie| serie }
     allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
     capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Capitulo 1')]
     temporadas = [DatosDeTemporada.new(1, capitulos)]
     datos = DatosDeSerie.new('Dark', 'ser-001', '2017', 'Misterio', temporadas)
@@ -174,6 +175,7 @@ describe Sistema do
     allow(repositorio_series).to receive(:buscar_con_identificador)
       .with('ser-012').and_return(serie)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:save) { |una_serie| una_serie }
 
     sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-012-02', 'Capitulo 2'))
@@ -193,6 +195,22 @@ describe Sistema do
 
     expect do
       sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-compartido', 'Capitulo 2'))
+    end.to raise_error CapituloRepetido
+    expect(repositorio_series).not_to have_received(:save)
+  end
+
+  it 'deberia rechazar agregar un capitulo cuyo identificador es de una pelicula' do
+    serie = Serie.new('Dark', 'ser-012', '2017', 'Misterio',
+                      [Temporada.new(1, [Capitulo.new('cap-012-01', 'Capitulo 1')])])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('ser-012').and_return(serie)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(Pelicula.new('Matrix', 'nf-0001', 1999, 'Accion'))
+    allow(repositorio_series).to receive(:save)
+
+    expect do
+      sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('nf-0001', 'Capitulo 2'))
     end.to raise_error CapituloRepetido
     expect(repositorio_series).not_to have_received(:save)
   end
