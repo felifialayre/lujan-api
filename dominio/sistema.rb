@@ -42,6 +42,8 @@ class Sistema
 
   def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
     serie = @repositorio_series.buscar_con_identificador(identificador_serie)
+    raise SerieInexistente if serie.nil?
+
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     serie.agregar_capitulo(numero_temporada, capitulo)
     validar_capitulos_disponibles([capitulo.identificador])

@@ -44,6 +44,12 @@ class IdentificadorExistente < ContenidoInvalido
   end
 end
 
+class SerieInexistente < ContenidoInvalido
+  def motivo
+    'serie_inexistente'
+  end
+end
+
 # ------  Errores de visualización ------
 
 class UsuarioNoRegistrado < StandardError; end

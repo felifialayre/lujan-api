@@ -231,6 +231,17 @@ describe Sistema do
     expect(repositorio_series).not_to have_received(:save)
   end
 
+  it 'deberia rechazar agregar un capitulo a una serie que no existe' do
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('ser-inexistente').and_return(nil)
+    allow(repositorio_series).to receive(:save)
+
+    expect do
+      sistema.agregar_capitulo('ser-inexistente', 1, DatosDeCapitulo.new('cap-999-01', 'Cap 1'))
+    end.to raise_error SerieInexistente
+    expect(repositorio_series).not_to have_received(:save)
+  end
+
   it 'deberia rechazar un lote de mas de 100 peliculas sin guardar ninguna' do
     lote = (1..101).map { |numero| DatosDePelicula.new('Matrix', "nf-#{numero}", 1999, 'Accion') }
 
