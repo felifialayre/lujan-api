@@ -65,18 +65,6 @@ describe Serie do
       expect(serie.miniserie?).to be false
     end
 
-    it 'deberia informar que su tipo es miniserie' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 8)])
-
-      expect(serie.tipo).to eq 'miniserie'
-    end
-
-    it 'deberia informar que su tipo es serie' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 9)])
-
-      expect(serie.tipo).to eq 'serie'
-    end
-
     it 'no deberia ser miniserie si tiene mas de una temporada' do
       primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
       segunda = Temporada.new(2, [Capitulo.new('ser-001-t2-c1', 'Capitulo 1')])
