@@ -2,7 +2,6 @@
 Característica: US24 - Normalización de mails
 
   Regla: El mail de un cliente se registra normalizado
-    @wip
     Escenario: N1 - Registro con un mail con mayúsculas
       Dado que el usuario no está registrado en el sistema
       Cuando ingreso el mail "Juan@Gmail.com"
