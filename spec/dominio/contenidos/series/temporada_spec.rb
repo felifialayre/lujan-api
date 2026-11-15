@@ -28,6 +28,14 @@ describe Temporada do
     expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
   end
 
+  it 'deberia agregar un capitulo' do
+    cap2 = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
+
+    temporada_1_cap.agregar_capitulo(cap2)
+
+    expect(temporada_1_cap.capitulos).to eq [cap1, cap2]
+  end
+
   it 'deberia construirse desde sus datos con sus capitulos' do
     datos_de_capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Secretos'),
                           DatosDeCapitulo.new('ser-001-t1-c2', 'Mentiras')]

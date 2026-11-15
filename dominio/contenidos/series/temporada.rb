@@ -15,6 +15,10 @@ class Temporada
     @capitulos = capitulos
   end
 
+  def agregar_capitulo(capitulo)
+    @capitulos << capitulo
+  end
+
   def cant_capitulos
     @capitulos.size
   end
