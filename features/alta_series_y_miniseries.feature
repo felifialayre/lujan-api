@@ -101,7 +101,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie falla por identificador de capítulo repetido
       Y la cantidad de series dadas de alta es 1
 
-    @wip
     Escenario: AS11 - No se puede agregar a una serie un capítulo con un identificador ya existente
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-01" en la temporada 1

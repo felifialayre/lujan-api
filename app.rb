@@ -195,10 +195,15 @@ end
 
 post '/series/:identificador_serie/temporadas/:numero/capitulos' do
   logger.debug("POST #{request.path_info}: #{@params}")
-  capitulo = sistema.agregar_capitulo(params[:identificador_serie], params[:numero].to_i,
-                                      DatosDeCapitulo.desde_hash(@params))
-  status 201
-  json({ identificador: capitulo.identificador, titulo: capitulo.titulo })
+  begin
+    capitulo = sistema.agregar_capitulo(params[:identificador_serie], params[:numero].to_i,
+                                        DatosDeCapitulo.desde_hash(@params))
+    status 201
+    json({ identificador: capitulo.identificador, titulo: capitulo.titulo })
+  rescue CapituloRepetido => e
+    status 409
+    json({ motivo: e.motivo })
+  end
 end
 
 post '/visualizaciones' do
