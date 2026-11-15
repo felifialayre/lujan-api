@@ -147,6 +147,7 @@ describe Sistema do
     allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
       .with('cap-compartido').and_return(Capitulo.new('cap-compartido', 'Otro titulo'))
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
 
     expect { sistema.registrar_serie(datos) }.to raise_error CapituloRepetido
   end
@@ -191,6 +192,7 @@ describe Sistema do
       .with('ser-012').and_return(serie)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
       .with('cap-compartido').and_return(Capitulo.new('cap-compartido', 'Otro titulo'))
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:save)
 
     expect do

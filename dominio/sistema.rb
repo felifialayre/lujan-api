@@ -1,5 +1,6 @@
 require_relative 'contenidos/peliculas/resultado_lote'
 require_relative 'contenidos/series/serie'
+require_relative 'contenidos/catalogo_de_visualizables'
 require_relative 'errores'
 require_relative 'visualizaciones/visualizacion'
 require_relative 'calificaciones/pedido_de_calificacion'
@@ -12,6 +13,7 @@ class Sistema
     @repositorio_series = repositorio_series
     @repositorio_visualizaciones = repositorio_visualizaciones
     @notificador = notificador
+    @catalogo = CatalogoDeVisualizables.new(repositorio_peliculas, repositorio_series)
   end
 
   def crear_usuario(email, chat_id)
@@ -100,13 +102,8 @@ class Sistema
 
   def validar_capitulos_disponibles(identificadores)
     identificadores.each do |identificador|
-      raise CapituloRepetido if identificador_de_visualizable_en_uso?(identificador)
+      raise CapituloRepetido if @catalogo.identificador_en_uso?(identificador)
     end
-  end
-
-  def identificador_de_visualizable_en_uso?(identificador)
-    !@repositorio_series.buscar_capitulo_con_identificador(identificador).nil? ||
-      !@repositorio_peliculas.buscar_con_identificador(identificador).nil?
   end
 
   def ya_respondio?(usuario, pelicula)
