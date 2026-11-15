@@ -42,6 +42,18 @@ describe RepositorioSeries, :integration do
     expect(recuperada.temporadas.last.capitulos.first.identificador).to eq 'ser-001-t2-c1'
   end
 
+  it 'guarda un capitulo agregado a una serie ya guardada' do
+    serie = crear_serie
+    repositorio.save(serie)
+
+    serie.agregar_capitulo(1, Capitulo.new('ser-001-t1-c2', 'Capitulo 2'))
+    repositorio.save(serie)
+
+    recuperada = repositorio.buscar_con_identificador('ser-001')
+    expect(recuperada.temporadas.first.identificadores_de_capitulos)
+      .to eq %w[ser-001-t1-c1 ser-001-t1-c2]
+  end
+
   it 'devuelve nil si no existe una serie con el identificador' do
     expect(repositorio.buscar_con_identificador('ser-inexistente')).to be_nil
   end
