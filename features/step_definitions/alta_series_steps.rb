@@ -153,3 +153,8 @@ Entonces('el capítulo se da de alta exitosamente') do
   capitulo = RepositorioSeries.new.buscar_capitulo_con_identificador(@identificador_capitulo)
   expect(capitulo).not_to be_nil
 end
+
+Entonces('la serie {string} tiene {int} temporadas') do |identificador, cantidad|
+  serie = RepositorioSeries.new.buscar_con_identificador(identificador)
+  expect(serie.temporadas.size).to eq cantidad
+end
