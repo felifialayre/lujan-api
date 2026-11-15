@@ -120,7 +120,6 @@ Característica: US05 - Alta de series y miniseries
       Cuando agrego a la serie "ser-014" el capítulo "id-compartido" en la temporada 1
       Entonces la operación falla por identificador de capítulo repetido
 
-    @wip
     Escenario: AS14 - No se puede agregar un capítulo a una serie que no existe
       Cuando agrego a la serie "ser-inexistente" el capítulo "cap-999-01" en la temporada 1
       Entonces la operación falla porque la serie no existe

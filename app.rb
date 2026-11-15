@@ -200,6 +200,9 @@ post '/series/:identificador_serie/temporadas/:numero/capitulos' do
                                         DatosDeCapitulo.desde_hash(@params))
     status 201
     json({ identificador: capitulo.identificador, titulo: capitulo.titulo })
+  rescue SerieInexistente => e
+    status 404
+    json({ motivo: e.motivo })
   rescue CapituloRepetido => e
     status 409
     json({ motivo: e.motivo })
