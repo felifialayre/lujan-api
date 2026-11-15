@@ -33,7 +33,7 @@ class Sistema
     existente = @repositorio_series.buscar_con_identificador(serie.identificador)
     raise IdentificadorExistente unless existente.nil?
 
-    validar_capitulos_disponibles(serie)
+    validar_capitulos_disponibles(serie.identificadores_de_capitulos)
     @repositorio_series.save(serie)
     serie
   end
@@ -42,6 +42,7 @@ class Sistema
     serie = @repositorio_series.buscar_con_identificador(identificador_serie)
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     serie.agregar_capitulo(numero_temporada, capitulo)
+    validar_capitulos_disponibles([capitulo.identificador])
     @repositorio_series.save(serie)
     capitulo
   end
@@ -97,8 +98,7 @@ class Sistema
 
   private
 
-  def validar_capitulos_disponibles(serie)
-    identificadores = serie.temporadas.flat_map(&:identificadores_de_capitulos)
+  def validar_capitulos_disponibles(identificadores)
     identificadores.each do |identificador|
       capitulo = @repositorio_series.buscar_capitulo_con_identificador(identificador)
       raise CapituloRepetido unless capitulo.nil?
