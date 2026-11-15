@@ -86,6 +86,7 @@ describe Sistema do
 
   it 'deberia registrar un lote de una pelicula' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
     allow(repositorio_peliculas).to receive(:save) { |pelicula| pelicula }
     lote = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')]
 
@@ -99,6 +100,7 @@ describe Sistema do
 
   it 'deberia registrar las validas y rechazar las que tienen campos faltantes' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
     allow(repositorio_peliculas).to receive(:save) { |pelicula| pelicula }
     lote = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Accion'),
             DatosDePelicula.new(nil, 'nf-0099', 1999, 'Accion')]

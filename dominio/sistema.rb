@@ -25,7 +25,7 @@ class Sistema
   end
 
   def registrar_lote_peliculas(datos)
-    resultado = ResultadoLote.new(datos, @repositorio_peliculas)
+    resultado = ResultadoLote.new(datos, @catalogo)
     resultado.aceptadas.each { |pelicula| @repositorio_peliculas.save(pelicula) }
     resultado
   end

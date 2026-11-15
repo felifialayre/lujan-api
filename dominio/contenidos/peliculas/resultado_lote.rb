@@ -12,9 +12,9 @@ class ResultadoLote
 
   attr_reader :aceptadas, :rechazadas
 
-  def initialize(datos, repositorio_peliculas)
+  def initialize(datos, catalogo)
     @datos = datos
-    @repositorio_peliculas = repositorio_peliculas
+    @catalogo = catalogo
     @aceptadas = []
     @rechazadas = []
     validar_lote!
@@ -69,7 +69,7 @@ class ResultadoLote
   end
 
   def existente?(identificador)
-    !@repositorio_peliculas.buscar_con_identificador(identificador).nil?
+    @catalogo.identificador_en_uso?(identificador)
   end
 
   def rechazar(posicion, identificador, motivo)
