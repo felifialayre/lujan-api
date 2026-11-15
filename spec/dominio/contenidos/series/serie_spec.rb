@@ -103,6 +103,14 @@ describe Serie do
   end
 
   describe 'validaciones de capitulos' do
+    it 'no permite agregar un capitulo con un identificador que ya tiene la serie' do
+      serie = described_class.new('Dark', 'ser-012', '2017', 'Misterio',
+                                  [Temporada.new(1, [Capitulo.new('cap-012-01', 'Capitulo 1')])])
+
+      expect { serie.agregar_capitulo(1, Capitulo.new('cap-012-01', 'Otro capitulo')) }
+        .to raise_error(CapituloRepetido)
+    end
+
     it 'no permite crear una serie con identificadores de capitulo repetidos en una temporada' do
       capitulos = [Capitulo.new('cap-008-01', 'Capitulo 1'),
                    Capitulo.new('cap-008-01', 'Capitulo 2')]
