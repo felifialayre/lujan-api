@@ -109,3 +109,16 @@ Entonces('el alta de la serie falla por temporada repetida') do
   cuerpo = JSON.parse(last_response.body)
   expect(cuerpo['motivo']).to eq 'temporada_repetida'
 end
+
+Cuando('agrego a la serie {string} el capítulo {string} en la temporada {int}') do
+|identificador_serie, identificador_capitulo, numero|
+  @identificador_capitulo = identificador_capitulo
+  post_json "/series/#{identificador_serie}/temporadas/#{numero}/capitulos",
+            { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
+end
+
+Entonces('el capítulo se da de alta exitosamente') do
+  expect(last_response.status).to eq 201
+  capitulo = RepositorioSeries.new.buscar_capitulo_con_identificador(@identificador_capitulo)
+  expect(capitulo).not_to be_nil
+end
