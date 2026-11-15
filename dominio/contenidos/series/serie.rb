@@ -25,6 +25,11 @@ class Serie
     @temporadas = temporadas
   end
 
+  def agregar_capitulo(numero_temporada, capitulo)
+    temporada = temporadas.find { |una_temporada| una_temporada.numero == numero_temporada }
+    temporada.agregar_capitulo(capitulo)
+  end
+
   def cantidad_de_capitulos
     temporadas.sum(&:cant_capitulos)
   end
