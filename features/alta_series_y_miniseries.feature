@@ -114,7 +114,6 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie falla por identificador de capítulo repetido
       Y la cantidad de series dadas de alta es 0
 
-    @wip
     Escenario: AS13 - No se puede agregar a una serie un capítulo con el identificador de una película
       Dado que existe la película "Matrix" con identificador "id-compartido"
       Y que existe la serie con identificador "ser-014" que tiene 1 capítulos en la temporada 1
