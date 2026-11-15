@@ -83,7 +83,7 @@ end
 
 def serie_a_json(serie)
   { id: serie.id, identificador: serie.identificador, titulo: serie.titulo,
-    anio: serie.anio, genero: serie.genero, tipo: serie.tipo }
+    anio: serie.anio, genero: serie.genero }
 end
 
 def visualizacion_a_json(visualizacion)
