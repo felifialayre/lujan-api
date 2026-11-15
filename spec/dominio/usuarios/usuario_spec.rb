@@ -18,4 +18,10 @@ describe Usuario do
     expect { described_class.new('juan@com', 123) }
       .to raise_error(EmailInvalido, "El mail debe tener formato 'usuario@dominio.com'")
   end
+
+  it 'deberia guardar el email en minusculas' do
+    usuario = described_class.new('Juan@Test.com', 123)
+
+    expect(usuario.email).to eq 'juan@test.com'
+  end
 end

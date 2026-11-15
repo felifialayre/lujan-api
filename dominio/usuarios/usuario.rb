@@ -11,7 +11,7 @@ class Usuario
     raise ArgumentError, 'El email es obligatorio' if email.nil? || email.to_s.strip.empty?
     raise EmailInvalido, MENSAJE_MAIL_INVALIDO unless email.to_s.match?(FORMATO_MAIL)
 
-    @email = email
+    @email = email.downcase
     @id = id
     @chat_id = chat_id
   end
