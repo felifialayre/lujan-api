@@ -51,7 +51,7 @@ Característica: US05 - Alta de series y miniseries
       Dado que existe la serie con identificador "ser-012" que tiene 8 capítulos en la temporada 1
       Cuando agrego a la serie "ser-012" un capitulo nuevo en la temporada 1
       Entonces el capítulo se da de alta exitosamente
-      Y se identifica como serie
+      Y se identifica como "serie"
 
   Regla: Todos los campos de la serie son obligatorios
     Esquema del escenario: AS6 - Una serie con un campo faltante se rechaza

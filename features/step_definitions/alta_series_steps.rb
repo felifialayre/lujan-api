@@ -1,18 +1,18 @@
 def agregar_temporada(numero, cantidad_de_capitulos)
   capitulos = (1..cantidad_de_capitulos).map do |orden|
-    { identificador: "#{@identificador_base}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
+    { identificador: "#{@identificador_serie}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
   end
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end
 
 def esperar_tipo(tipo)
-  cuerpo = JSON.parse(last_response.body)
-  expect(cuerpo['tipo']).to eq tipo
+  serie = RepositorioSeries.new.buscar_con_identificador(@identificador_serie)
+  expect(serie.miniserie?).to eq(tipo == 'miniserie')
 end
 
 Dado('una serie con identificador {string}, título {string}, año {string} y género {string}') do
 |identificador, titulo, anio, genero|
-  @identificador_base = identificador
+  @identificador_serie = identificador
   @serie = { identificador: identificador, titulo: titulo, anio: anio, genero: genero,
              temporadas: [] }
 end
