@@ -168,6 +168,19 @@ describe Sistema do
     expect(repositorio_series).to have_received(:save).with(serie)
   end
 
+  it 'deberia agregar un capitulo a una serie existente' do
+    serie = Serie.new('Dark', 'ser-012', '2017', 'Misterio',
+                      [Temporada.new(1, [Capitulo.new('cap-012-01', 'Capitulo 1')])])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('ser-012').and_return(serie)
+    allow(repositorio_series).to receive(:save) { |una_serie| una_serie }
+
+    sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-012-02', 'Capitulo 2'))
+
+    expect(serie.temporadas.first.identificadores_de_capitulos).to eq %w[cap-012-01 cap-012-02]
+    expect(repositorio_series).to have_received(:save).with(serie)
+  end
+
   it 'deberia rechazar un lote de mas de 100 peliculas sin guardar ninguna' do
     lote = (1..101).map { |numero| DatosDePelicula.new('Matrix', "nf-#{numero}", 1999, 'Accion') }
 

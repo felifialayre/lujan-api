@@ -38,6 +38,14 @@ class Sistema
     serie
   end
 
+  def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
+    serie = @repositorio_series.buscar_con_identificador(identificador_serie)
+    capitulo = Capitulo.desde_datos(datos_de_capitulo)
+    serie.agregar_capitulo(numero_temporada, capitulo)
+    @repositorio_series.save(serie)
+    capitulo
+  end
+
   def registrar_visualizacion(email, identificador)
     usuario = @repositorio_usuarios.buscar_con_email(email)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
