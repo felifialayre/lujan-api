@@ -124,7 +124,6 @@ Característica: US05 - Alta de series y miniseries
       Cuando agrego a la serie "ser-inexistente" el capítulo "cap-999-01" en la temporada 1
       Entonces la operación falla porque la serie no existe
 
-    @wip
     Escenario: AS15 - Agregar un capítulo en una temporada inexistente crea la temporada
       Dado que existe la serie con identificador "ser-015" que tiene 1 capítulos en la temporada 1
       Cuando agrego a la serie "ser-015" el capítulo "cap-015-nuevo" en la temporada 2
