@@ -29,6 +29,10 @@ class Serie
     raise CapituloRepetido if identificadores_de_capitulos.include?(capitulo.identificador)
 
     temporada = temporadas.find { |una_temporada| una_temporada.numero == numero_temporada }
+    if temporada.nil?
+      temporada = Temporada.new(numero_temporada, [])
+      temporadas << temporada
+    end
     temporada.agregar_capitulo(capitulo)
   end
 

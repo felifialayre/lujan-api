@@ -41,6 +41,18 @@ describe Serie do
     expect(serie.temporadas.first.capitulos).to eq [primero, segundo]
   end
 
+  it 'deberia crear la temporada al agregar un capitulo en una temporada inexistente' do
+    primero = Capitulo.new('ser-001-t1-c1', 'Secretos')
+    nuevo = Capitulo.new('ser-001-t2-c1', 'Comienzos')
+    serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio',
+                                [Temporada.new(1, [primero])])
+
+    serie.agregar_capitulo(2, nuevo)
+
+    expect(serie.temporadas.map(&:numero)).to eq [1, 2]
+    expect(serie.temporadas.last.capitulos).to eq [nuevo]
+  end
+
   it 'deberia construirse desde sus datos con sus temporadas y capitulos' do
     datos_de_capitulos = [DatosDeCapitulo.new('ser-001-t1-c1', 'Secretos')]
     datos_de_temporadas = [DatosDeTemporada.new(1, datos_de_capitulos)]
