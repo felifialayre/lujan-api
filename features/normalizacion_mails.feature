@@ -14,7 +14,6 @@ Característica: US24 - Normalización de mails
       Y realizo la consulta de usuarios
       Entonces el usuario con email "juan@gmail.com" está en la lista
   Regla: El cliente se identifica por su mail sin importar mayúsculas ni espacios
-    @wip
     Escenario: N3 - Visualización informada con el mail con mayúsculas
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película con identificador "pel-001"
