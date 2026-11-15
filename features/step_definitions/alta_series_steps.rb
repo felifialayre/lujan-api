@@ -142,6 +142,12 @@ Entonces('la operación falla por identificador de capítulo repetido') do
   expect(cuerpo['motivo']).to eq 'capitulo_repetido'
 end
 
+Entonces('la operación falla porque la serie no existe') do
+  expect(last_response.status).to eq 404
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'serie_inexistente'
+end
+
 Entonces('el capítulo se da de alta exitosamente') do
   expect(last_response.status).to eq 201
   capitulo = RepositorioSeries.new.buscar_capitulo_con_identificador(@identificador_capitulo)
