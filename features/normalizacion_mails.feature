@@ -7,7 +7,7 @@ Característica: US24 - Normalización de mails
       Cuando ingreso el mail "Juan@Gmail.com"
       Y realizo la consulta de usuarios
       Entonces el usuario con email "juan@gmail.com" está en la lista
-    @wip
+
     Escenario: N2 - Registro con un mail con espacios al inicio y al final
       Dado que el usuario no está registrado en el sistema
       Cuando ingreso el mail "  juan@gmail.com  "
