@@ -24,4 +24,10 @@ describe Usuario do
 
     expect(usuario.email).to eq 'juan@test.com'
   end
+
+  it 'deberia guardar el email sin espacios al inicio ni al final' do
+    usuario = described_class.new('  juan@test.com  ', 123)
+
+    expect(usuario.email).to eq 'juan@test.com'
+  end
 end

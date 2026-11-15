@@ -9,7 +9,9 @@ class Usuario
 
   def initialize(email, chat_id, id = nil)
     raise ArgumentError, 'El email es obligatorio' if email.nil? || email.to_s.strip.empty?
-    raise EmailInvalido, MENSAJE_MAIL_INVALIDO unless email.to_s.match?(FORMATO_MAIL)
+
+    email = email.to_s.strip
+    raise EmailInvalido, MENSAJE_MAIL_INVALIDO unless email.match?(FORMATO_MAIL)
 
     @email = email.downcase
     @id = id
