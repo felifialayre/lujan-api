@@ -50,7 +50,7 @@ class Sistema
   end
 
   def registrar_visualizacion(email, identificador)
-    usuario = @repositorio_usuarios.buscar_con_email(email)
+    usuario = @repositorio_usuarios.buscar_con_email(email.to_s.downcase)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
 
     pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)

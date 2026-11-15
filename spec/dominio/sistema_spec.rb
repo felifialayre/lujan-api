@@ -390,4 +390,13 @@ describe Sistema do
 
     expect(sistema.calificacion_pendiente(999)).to be_nil
   end
+
+  it 'deberia registrar la visualizacion aunque el mail venga con mayusculas' do
+    preparar_visualizacion
+    allow(notificador).to receive(:pedir_calificacion)
+
+    visualizacion = sistema.registrar_visualizacion('Juan@Test.com', 'pel-001')
+
+    expect(visualizacion.usuario.email).to eq 'juan@test.com'
+  end
 end
