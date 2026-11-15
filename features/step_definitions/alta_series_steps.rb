@@ -136,6 +136,12 @@ Cuando('agrego a la serie {string} un capitulo nuevo en la temporada {int}') do
   agregar_capitulo(identificador_serie, "#{identificador_serie}-nuevo", numero)
 end
 
+Entonces('la operación falla por identificador de capítulo repetido') do
+  expect(last_response.status).to eq 409
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'capitulo_repetido'
+end
+
 Entonces('el capítulo se da de alta exitosamente') do
   expect(last_response.status).to eq 201
   capitulo = RepositorioSeries.new.buscar_capitulo_con_identificador(@identificador_capitulo)
