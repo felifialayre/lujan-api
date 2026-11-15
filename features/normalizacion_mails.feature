@@ -19,7 +19,7 @@ Característica: US24 - Normalización de mails
       Y existe la película con identificador "pel-001"
       Cuando la plataforma informa que el usuario con mail "Juan@Gmail.com" visualizó el contenido "pel-001"
       Entonces la operación es exitosa
-    @wip
+
     Escenario: N4 - Visualización informada con el mail con espacios al inicio y al final
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película con identificador "pel-001"
