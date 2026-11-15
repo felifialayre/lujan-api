@@ -105,3 +105,31 @@ Característica: US05 - Alta de series y miniseries
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-01" en la temporada 1
       Entonces la operación falla por identificador de capítulo repetido
+
+    @wip
+    Escenario: AS12 - Una serie con un capítulo cuyo identificador ya usa una película se rechaza
+      Dado que existe la película "Matrix" con identificador "id-compartido"
+      Y una serie con identificador "ser-013", título "Dark", año "2017" y género "Misterio"
+      Y con la temporada 1, que tiene el capitulo con identificador "id-compartido"
+      Cuando envío la serie
+      Entonces el alta de la serie falla por identificador de capítulo repetido
+      Y la cantidad de series dadas de alta es 0
+
+    @wip
+    Escenario: AS13 - No se puede agregar a una serie un capítulo con el identificador de una película
+      Dado que existe la película "Matrix" con identificador "id-compartido"
+      Y que existe la serie con identificador "ser-014" que tiene 1 capítulos en la temporada 1
+      Cuando agrego a la serie "ser-014" el capítulo "id-compartido" en la temporada 1
+      Entonces la operación falla por identificador de capítulo repetido
+
+    @wip
+    Escenario: AS14 - No se puede agregar un capítulo a una serie que no existe
+      Cuando agrego a la serie "ser-inexistente" el capítulo "cap-999-01" en la temporada 1
+      Entonces la operación falla porque la serie no existe
+
+    @wip
+    Escenario: AS15 - Agregar un capítulo en una temporada inexistente crea la temporada
+      Dado que existe la serie con identificador "ser-015" que tiene 1 capítulos en la temporada 1
+      Cuando agrego a la serie "ser-015" el capítulo "cap-015-nuevo" en la temporada 2
+      Entonces el capítulo se da de alta exitosamente
+      Y la serie "ser-015" tiene 2 temporadas

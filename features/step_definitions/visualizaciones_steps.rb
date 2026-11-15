@@ -10,7 +10,7 @@ Y('existe la película con identificador {string}') do |identificador|
   registrar_pelicula(identificador)
 end
 
-Y('no existe una película con identificador {string}') do |identificador|
+Y('no existe un visualizable con identificador {string}') do |identificador|
   expect(RepositorioPeliculas.new.buscar_con_identificador(identificador)).to be_nil
 end
 
@@ -31,7 +31,7 @@ Entonces('la operación es exitosa') do
   expect(visualizacion['pelicula']['id']).to eq visualizacion['pelicula_id']
 end
 
-Entonces('la operación falla por pelicula inexistente') do
+Entonces('la operación falla por visualizable inexistente') do
   expect(last_response.status).to eq 404
   expect(JSON.parse(last_response.body)['error']).to eq 'Pelicula inexistente'
 end
