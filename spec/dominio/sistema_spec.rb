@@ -154,6 +154,18 @@ describe Sistema do
     expect { sistema.registrar_serie(datos) }.to raise_error CapituloRepetido
   end
 
+  it 'deberia rechazar una serie con un capitulo cuyo identificador es de una pelicula existente' do
+    capitulos = [DatosDeCapitulo.new('id-compartido', 'Capitulo 1')]
+    temporadas = [DatosDeTemporada.new(1, capitulos)]
+    datos = DatosDeSerie.new('Dark', 'ser-013', '2017', 'Misterio', temporadas)
+    allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('id-compartido').and_return(Pelicula.new('Matrix', 'id-compartido', 1999, 'Accion'))
+
+    expect { sistema.registrar_serie(datos) }.to raise_error CapituloRepetido
+  end
+
   it 'deberia registrar una serie con sus temporadas y capitulos' do
     allow(repositorio_series).to receive(:save) { |serie| serie }
     allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)

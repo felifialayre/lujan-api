@@ -106,7 +106,6 @@ Característica: US05 - Alta de series y miniseries
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-01" en la temporada 1
       Entonces la operación falla por identificador de capítulo repetido
 
-    @wip
     Escenario: AS12 - Una serie con un capítulo cuyo identificador ya usa una película se rechaza
       Dado que existe la película "Matrix" con identificador "id-compartido"
       Y una serie con identificador "ser-013", título "Dark", año "2017" y género "Misterio"
