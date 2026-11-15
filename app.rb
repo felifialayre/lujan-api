@@ -193,6 +193,14 @@ post '/series' do
   end
 end
 
+post '/series/:identificador_serie/temporadas/:numero/capitulos' do
+  logger.debug("POST #{request.path_info}: #{@params}")
+  capitulo = sistema.agregar_capitulo(params[:identificador_serie], params[:numero].to_i,
+                                      DatosDeCapitulo.desde_hash(@params))
+  status 201
+  json({ identificador: capitulo.identificador, titulo: capitulo.titulo })
+end
+
 post '/visualizaciones' do
   logger.debug("POST /visualizaciones: #{@params}")
   begin

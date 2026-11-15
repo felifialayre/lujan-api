@@ -40,7 +40,6 @@ Característica: US05 - Alta de series y miniseries
 
   Regla: Los capítulos se cargan junto con la serie o después de su alta
 
-    @wip
     Escenario: AS4 - Se agrega un capítulo a una serie ya dada de alta
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-02" en la temporada 1
