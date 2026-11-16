@@ -1,15 +1,85 @@
-@urlBase=http://localhost:3000
-###
+# Como probar el registro y la consulta de usuarios
+#
+# Este archivo simula lo que hace el bot cuando un usuario se registra: le
+# manda a la API el mail y el chat_id de Telegram del usuario. Tambien permite
+# consultar los usuarios registrados.
+#
+# 1. Completa las variables de abajo
+#    - email: el mail del usuario a registrar.
+#    - chatId: el chat_id de Telegram del usuario (cualquier numero sirve).
+#    - chatIdNormalizado: el chat_id del usuario del paso 4.
+#    - chatIdInexistente: un chat_id que no este registrado.
+#
+# 2. Correr t0do el archivo
+#    * RubyMine: boton "Run All Requests in File".
+#
+# 3. Que deberias ver en cada paso
+#    1. 201 con el usuario creado.
+#    2. 400 con "El mail debe tener formato 'usuario@dominio.com'".
+#    3. 400 con "El chat_id es obligatorio".
+#    4. 201 con el mail guardado en minusculas y sin espacios:
+#       "ana.gomez@mail.com".
+#    5. 200 con el usuario del paso 1.
+#    6. 404 con "Usuario no encontrado".
+#    7. 200 con la lista de usuarios, incluidos los de los pasos 1 y 4.
+#
+# A tener en cuenta
+#    - El chat_id no se puede repetir. Para correr el archivo de nuevo, cambia
+#      chatId y chatIdNormalizado por numeros que no hayas usado.
 
-# crear usuario
+@urlBase = https://api.9521.com.ar/lujan-test
+@email = juan.perez@mail.com
+@chatId = 111111111
+@chatIdNormalizado = 222222222
+@chatIdInexistente = 999999999
+
+###
+# 1. Crear usuario
 POST {{urlBase}}/usuarios
-content-type: application/json
+Content-Type: application/json
 
 {
-  "email": "juan.perez@mail.com"
+  "email": "{{email}}",
+  "chat_id": {{chatId}}
 }
 
 ###
+# 2. Crear usuario con mail de formato invalido
+POST {{urlBase}}/usuarios
+Content-Type: application/json
 
-# listar usuarios
+{
+  "email": "juan@com",
+  "chat_id": {{chatIdInexistente}}
+}
+
+###
+# 3. Crear usuario sin chat_id
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+###
+# 4. Crear usuario con mail con mayusculas y espacios al inicio y al final
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "  Ana.Gomez@MAIL.com  ",
+  "chat_id": {{chatIdNormalizado}}
+}
+
+###
+# 5. Buscar usuario por chat_id
+GET {{urlBase}}/usuarios?chat_id={{chatId}}
+
+###
+# 6. Buscar usuario por chat_id inexistente
+GET {{urlBase}}/usuarios?chat_id={{chatIdInexistente}}
+
+###
+# 7. Listar usuarios
 GET {{urlBase}}/usuarios

@@ -1,124 +1,138 @@
-@urlBase = https://api.9521.com.ar/lujan-test
-@identificadorValido = matrix-1999-uuid
-@identificadorNuevo = inception-2010-uuid
+# Como probar el alta y la consulta de peliculas
+#
+# Este archivo simula lo que hace la plataforma cuando carga su catalogo:
+# manda un lote de hasta 100 peliculas. La API da de alta las que son validas
+# y, por cada una que rechaza, informa su posicion en el lote (desde 0), su
+# identificador y el motivo.
+#
+# 1. Completar la variable de abajo
+#    - sufijo: se agrega al final de todos los identificadores. Usa uno que
+#      no hayas usado antes (por ejemplo la fecha y un numero).
+#
+# 2. Correr t0do el archivo
+#    * RubyMine: boton "Run All Requests in File".
+#
+# 3. Que deberias ver en cada paso
+#    1. 201 con procesadas: 1.
+#    2. 201 con procesadas: 2.
+#    3. 200 con la lista de peliculas, incluidas las de los pasos 1 y 2.
+#    4. 200 con los datos de Matrix.
+#    5. 404 con "Pelicula no encontrada".
+#    6. 409: la unica pelicula del lote se rechaza con motivo
+#       "identificador_existente".
+#    7. 201 (alta parcial): se registra Avatar y se rechaza la pelicula de la
+#       posicion 1 con motivo "campos_faltantes".
+#    8. 400: la unica pelicula del lote se rechaza con motivo "anio_invalido".
+#    9. 400: las dos peliculas tienen el mismo identificador y se rechazan con
+#       motivo "identificador_repetido".
+#    10. 400 con "El lote no puede estar vacío".
+#    11. 400 porque "peliculas" no es una lista.
+#
+# A tener en cuenta
+#    - Si en un lote al menos una pelicula se registra, la respuesta es 201
+#      aunque otras se rechacen. Si se rechazan todas, es 400, salvo que todas
+#      se rechacen por identificador existente: en ese caso es 409.
+#    - Un identificador no se puede repetir. Para correr el archivo de nuevo,
+#      cambia sufijo.
+
+@urlBase = http://localhost:3000
+@sufijo = 2026-11-16-1
 
 ###
-# 1. Alta exitosa de una película individual
-# Esperado: 201 Created
+# 1. Alta de una pelicula
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    {
-      "titulo": "Matrix",
-      "identificador": "{{identificadorValido}}",
-      "anio": 1999,
-      "genero": "Ciencia ficción"
-    }
+    { "titulo": "Matrix", "identificador": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
   ]
 }
 
 ###
-# 2. Alta exitosa de un lote de películas
-# Esperado: 201 Created con procesadas: 2
+# 2. Alta de un lote de peliculas
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    {
-      "titulo": "Inception",
-      "identificador": "{{identificadorNuevo}}",
-      "anio": 2010,
-      "genero": "Acción"
-    },
-    {
-      "titulo": "Interstellar",
-      "identificador": "interstellar-2014-uuid",
-      "anio": 2014,
-      "genero": "Ciencia ficción"
-    }
+    { "titulo": "Inception", "identificador": "inception-{{sufijo}}", "anio": 2010, "genero": "Acción" },
+    { "titulo": "Interstellar", "identificador": "interstellar-{{sufijo}}", "anio": 2014, "genero": "Ciencia ficción" }
   ]
 }
 
 ###
-# 3. Listar todas las películas
-# Esperado: 200 OK (Array de películas)
+# 3. Listar todas las peliculas
 GET {{urlBase}}/peliculas
 
 ###
-# 4. Obtener película por identificador
-# Esperado: 200 OK con los datos de la película
-GET {{urlBase}}/peliculas?identificador={{identificadorValido}}
+# 4. Buscar pelicula por identificador
+GET {{urlBase}}/peliculas?identificador=matrix-{{sufijo}}
 
 ###
-# 5. Obtener película inexistente
-# Esperado: 404 Not Found {"error": "Pelicula no encontrada"}
-GET {{urlBase}}/peliculas?identificador=pelicula-inexistente-123
+# 5. Buscar pelicula inexistente
+GET {{urlBase}}/peliculas?identificador=inexistente-{{sufijo}}
 
 ###
-# 6. Error 409 Conflicto por identificador ya existente
-# Esperado: 409 Conflict
+# 6. Alta con un identificador ya existente
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    {
-      "titulo": "Matrix Resurrections",
-      "identificador": "{{identificadorValido}}",
-      "anio": 2021,
-      "genero": "Ciencia ficción"
-    }
+    { "titulo": "Matrix Resurrections", "identificador": "matrix-{{sufijo}}", "anio": 2021, "genero": "Ciencia ficción" }
   ]
 }
 
 ###
-# 7. Error 400 Alta parcial por campos faltantes o repetidos en el lote
-# Esperado: 201 o 400 con lista de rechazadas
+# 7. Alta parcial: una pelicula valida y otra sin titulo
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    {
-      "titulo": "Avatar",
-      "identificador": "avatar-2009-uuid",
-      "anio": 2009,
-      "genero": "Ciencia ficción"
-    },
-    {
-      "identificador": "sin-titulo-uuid",
-      "anio": 2020,
-      "genero": "Drama"
-    }
+    { "titulo": "Avatar", "identificador": "avatar-{{sufijo}}", "anio": 2009, "genero": "Ciencia ficción" },
+    { "identificador": "sin-titulo-{{sufijo}}", "anio": 2020, "genero": "Drama" }
   ]
 }
 
 ###
-# 8. Error 400 Año inválido
-# Esperado: 400 Bad Request
+# 8. Alta con un anio invalido
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    {
-      "titulo": "Película Futurista",
-      "identificador": "peli-anio-invalido",
-      "anio": 99,
-      "genero": "Acción"
-    }
+    { "titulo": "Pelicula Futurista", "identificador": "anio-invalido-{{sufijo}}", "anio": 99, "genero": "Acción" }
   ]
 }
 
 ###
-# 9. Error 400 Lote vacío
-# Esperado: 400 Bad Request
+# 9. Alta con un identificador repetido dentro del mismo lote
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Alien", "identificador": "repetido-{{sufijo}}", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Aliens", "identificador": "repetido-{{sufijo}}", "anio": 1986, "genero": "Terror" }
+  ]
+}
+
+###
+# 10. Alta de un lote vacio
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": []
+}
+
+###
+# 11. Alta con un lote que no es una lista
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": { "titulo": "Matrix" }
 }
