@@ -16,8 +16,9 @@ stages:
   - build
   - package
   - deploy_test
-  - acceptance_test
+  - verify_test
   - deploy_prod
+  - verify_prod
 
 build_job:
   stage: build
@@ -64,7 +65,9 @@ package_job:
 deploy_test_job:
   stage: deploy_test
   image: nicopaez/kubectl:1.37.0
-  environment: test
+  environment:
+    name: test
+    url: https://api.9521.com.ar/lujan-test
   script:
     - VERSION=$(cat VERSION.txt)
     - cp ${KUBECONFIG} $HOME/.kube/config
@@ -75,10 +78,25 @@ deploy_test_job:
   only:
     - tags
 
+verify_test_job:
+  stage: verify_test
+  image: nicopaez/kubectl:1.37.0
+  services: []
+  environment:
+    name: test
+    url: https://api.9521.com.ar/lujan-test
+    action: verify
+  script:
+    - sh ./scripts/smoke_test.sh ${CI_ENVIRONMENT_NAME} "$(cat VERSION.txt)"
+  only:
+    - tags
+
 deploy_prod_job:
   stage: deploy_prod
   image: nicopaez/kubectl:1.37.0
-  environment: prod
+  environment:
+    name: prod
+    url: https://api.9521.com.ar/lujan-prod
   script:
     - VERSION=$(cat VERSION.txt)
     - cp ${KUBECONFIG} $HOME/.kube/config
@@ -89,3 +107,16 @@ deploy_prod_job:
   only:
     - tags
   when: manual
+
+verify_prod_job:
+  stage: verify_prod
+  image: nicopaez/kubectl:1.37.0
+  services: []
+  environment:
+    name: prod
+    url: https://api.9521.com.ar/lujan-prod
+    action: verify
+  script:
+    - sh ./scripts/smoke_test.sh ${CI_ENVIRONMENT_NAME} "$(cat VERSION.txt)"
+  only:
+    - tags
