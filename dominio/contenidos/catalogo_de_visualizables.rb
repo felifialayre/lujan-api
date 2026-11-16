@@ -1,3 +1,5 @@
+require_relative '../errores'
+
 class CatalogoDeVisualizables
   def initialize(repositorio_peliculas, repositorio_series)
     @repositorio_peliculas = repositorio_peliculas
@@ -11,5 +13,11 @@ class CatalogoDeVisualizables
 
   def identificador_en_uso?(identificador)
     !buscar_con_identificador(identificador).nil?
+  end
+
+  def validar_capitulos_disponibles(identificadores)
+    identificadores.each do |identificador|
+      raise CapituloRepetido if identificador_en_uso?(identificador)
+    end
   end
 end

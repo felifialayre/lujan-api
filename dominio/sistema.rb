@@ -35,7 +35,7 @@ class Sistema
     existente = @repositorio_series.buscar_con_identificador(serie.identificador)
     raise IdentificadorExistente unless existente.nil?
 
-    validar_capitulos_disponibles(serie.identificadores_de_capitulos)
+    @catalogo.validar_capitulos_disponibles(serie.identificadores_de_capitulos)
     @repositorio_series.save(serie)
     serie
   end
@@ -46,7 +46,7 @@ class Sistema
 
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     serie.agregar_capitulo(numero_temporada, capitulo)
-    validar_capitulos_disponibles([capitulo.identificador])
+    @catalogo.validar_capitulos_disponibles([capitulo.identificador])
     @repositorio_series.save(serie)
     capitulo
   end
@@ -114,12 +114,6 @@ class Sistema
   end
 
   private
-
-  def validar_capitulos_disponibles(identificadores)
-    identificadores.each do |identificador|
-      raise CapituloRepetido if @catalogo.identificador_en_uso?(identificador)
-    end
-  end
 
   def ya_respondio?(usuario, visualizable)
     @repositorio_visualizaciones.buscar_de(usuario, visualizable).any?(&:respondida?)

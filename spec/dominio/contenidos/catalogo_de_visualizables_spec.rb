@@ -2,6 +2,7 @@ require 'spec_helper'
 require_relative '../../../dominio/contenidos/catalogo_de_visualizables'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
+require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
 
@@ -47,5 +48,15 @@ describe CatalogoDeVisualizables do
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
 
     expect(catalogo.buscar_con_identificador('no-existe')).to be_nil
+  end
+
+  it 'deberia rechazar capitulos cuyo identificador ya esta en uso' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
+      .with('cap-001').and_return(Capitulo.new('cap-001', 'Capitulo 1'))
+
+    expect { catalogo.validar_capitulos_disponibles(%w[cap-002 cap-001]) }
+      .to raise_error CapituloRepetido
   end
 end
