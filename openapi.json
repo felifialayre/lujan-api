@@ -304,6 +304,38 @@
                         }
                     }
                 }
+            },
+            "get": {
+                "summary": "Listar las visualizaciones de un usuario",
+                "description": "Devuelve las visualizaciones del usuario con ese mail, con su calificación y su estado. El mail se busca en minúsculas y sin espacios al inicio y al final. Si el mail no está registrado o no se envía, devuelve una lista vacía.",
+                "operationId": "Listar visualizaciones",
+                "tags": [
+                    "visualizaciones"
+                ],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": false,
+                        "description": "Mail del usuario",
+                        "schema": {
+                            "type": "string",
+                            "example": "juan.perez@mail.com"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Visualizaciones del usuario (puede ser una lista vacía)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200VisualizacionesDeUsuario"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/series": {
@@ -548,6 +580,50 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Version"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/visualizaciones/{id}": {
+            "get": {
+                "summary": "Obtener una visualización",
+                "description": "Devuelve la visualización con ese id, con su calificación y su estado.",
+                "operationId": "Obtener visualización",
+                "tags": [
+                    "visualizaciones"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Id de la visualización",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Visualización encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VisualizacionConCalificacion"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "La visualización no existe",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404VisualizacionInexistente"
                                 }
                             }
                         }
@@ -1044,6 +1120,49 @@
                     "equipo": {
                         "type": "string",
                         "example": "lujan"
+                    }
+                }
+            },
+            "VisualizacionConCalificacion": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Response201CrearVisualizacion"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "calificacion": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Puntaje del 1 al 5, o null si todavía no se calificó o se decidió no calificar",
+                                "example": 4
+                            },
+                            "estado": {
+                                "type": "string",
+                                "enum": [
+                                    "pendiente",
+                                    "calificada",
+                                    "descartada"
+                                ],
+                                "description": "pendiente: sin respuesta; calificada: con puntaje; descartada: se eligió no calificar",
+                                "example": "calificada"
+                            }
+                        }
+                    }
+                ]
+            },
+            "Response200VisualizacionesDeUsuario": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/VisualizacionConCalificacion"
+                }
+            },
+            "Response404VisualizacionInexistente": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Visualizacion inexistente"
                     }
                 }
             }
