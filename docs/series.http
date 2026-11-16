@@ -8,7 +8,7 @@
 # usar el identificador de una pelicula.
 #
 # 1. Completar la variable de abajo
-#    - @sufijo: se agrega al final de todos los identificadores. Usa uno que
+#    - sufijo: se agrega al final de todos los identificadores. Usa uno que
 #      no hayas usado antes (por ejemplo la fecha y un numero).
 #
 # 2. Correr t0do el archivo
@@ -34,7 +34,7 @@
 #      con el de otro capitulo o pelicula ya registrados.
 #    - Si al agregar un capitulo la temporada no existe, se crea.
 #    - Un identificador no se puede repetir. Para correr el archivo de nuevo,
-#      cambia @sufijo.
+#      cambia sufijo.
 
 @urlBase = https://api.9521.com.ar/lujan-test
 @sufijo = 2026-11-16-1

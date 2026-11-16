@@ -6,7 +6,7 @@
 # identificador y el motivo.
 #
 # 1. Completar la variable de abajo
-#    - @sufijo: se agrega al final de todos los identificadores. Usa uno que
+#    - sufijo: se agrega al final de todos los identificadores. Usa uno que
 #      no hayas usado antes (por ejemplo la fecha y un numero).
 #
 # 2. Correr t0do el archivo
@@ -33,7 +33,7 @@
 #      aunque otras se rechacen. Si se rechazan todas, es 400, salvo que todas
 #      se rechacen por identificador existente: en ese caso es 409.
 #    - Un identificador no se puede repetir. Para correr el archivo de nuevo,
-#      cambia @sufijo.
+#      cambia sufijo.
 
 @urlBase = http://localhost:3000
 @sufijo = 2026-11-16-1

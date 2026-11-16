@@ -5,10 +5,10 @@
 # consultar los usuarios registrados.
 #
 # 1. Completa las variables de abajo
-#    - @email: el mail del usuario a registrar.
-#    - @chatId: el chat_id de Telegram del usuario (cualquier numero sirve).
-#    - @chatIdNormalizado: el chat_id del usuario del paso 4.
-#    - @chatIdInexistente: un chat_id que no este registrado.
+#    - email: el mail del usuario a registrar.
+#    - chatId: el chat_id de Telegram del usuario (cualquier numero sirve).
+#    - chatIdNormalizado: el chat_id del usuario del paso 4.
+#    - chatIdInexistente: un chat_id que no este registrado.
 #
 # 2. Correr t0do el archivo
 #    * RubyMine: boton "Run All Requests in File".
@@ -25,7 +25,7 @@
 #
 # A tener en cuenta
 #    - El chat_id no se puede repetir. Para correr el archivo de nuevo, cambia
-#      @chatId y @chatIdNormalizado por numeros que no hayas usado.
+#      chatId y chatIdNormalizado por numeros que no hayas usado.
 
 @urlBase = https://api.9521.com.ar/lujan-test
 @email = juan.perez@mail.com

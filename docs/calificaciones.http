@@ -1,40 +1,57 @@
 # Como probar US13 - Calificar visualizables
 #
-# Este archivo simula que un usuario terminó de ver una pelicula. Al registrar
-# esa visualizacion, el sistema le manda a ese usuario, por Telegram, el pedido
-# de calificacion de esa película.
+# Este archivo simula que un usuario termino de ver un contenido (una pelicula
+# o un capitulo de una serie). Al registrar esa visualizacion, el sistema le
+# manda a ese usuario, por Telegram, el pedido de calificacion de ese contenido.
 #
 # 1. Registrate en el bot
 #    Abri el bot en Telegram, mandale cualquier mensaje y registrate con tu mail
-#    cuando te lo pida
+#    cuando te lo pida.
 #
-# 2. Completa las variables de abajo
-#    - @emailRegistrado: el mismo mail con el que te registraste en el bot.
-#    - @identificadorPelicula: el identificador de la pelicula que "viste".
+# 2. Completar las variables de abajo
+#    - emailRegistrado: el mismo mail con el que te registraste en el bot.
+#    - sufijo: se agrega al final de todos los identificadores. Usa uno que
+#      no hayas usado antes (por ejemplo la fecha y un numero).
 #
-# 3. Registra la visualización
-#    - Si la pelicula todavia no existe: corré tod0 el archivo. El paso 1 crea
-#      la pelicula y el paso 2 registra la visualizacion.
-#        * RubyMine: boton "Run All Requests in File".
-#    - Si la película ya existe: corré solo el paso 2.
+# 3. Registrar la visualizacion
+#    - De una pelicula: correr los pasos 1 y 2.
+#    - De un capitulo: correr los pasos 3 y 4.
+#    No corras t0do el archivo: los pasos 6 a 9 califican directo contra la
+#    API y responderian el pedido antes de que lo veas en Telegram.
 #
-# 4. Califica desde Telegram
-#    Te va a llegar "¿Qué te pareció lo que viste?" con botones del 1 al 5 y
-#    "No calificar". Elegi una opcion.
+# 4. Calificar desde Telegram
+#    Te va a llegar "¿Qué te pareció lo que viste? 🎬 <titulo>" con botones del
+#    1 al 5 y "No calificar". Elegi una opcion.
+#
+# Opcional: probar directo contra la API, sin Telegram
+#    5. Ver tu calificacion pendiente: completa chatId con tu chat_id (lo
+#       encontras en el paso 10, buscando tu mail). Esperado: 200 con el id de
+#       la visualizacion mas reciente que todavia no respondiste, o 404 si no
+#       tenes ninguna.
+#    6. Calificar con 4. Esperado: 200 con calificacion: 4.
+#    7. Decidir no calificar. Esperado: 200 con calificacion: null.
+#    8. Calificar con 6. Esperado: 400, y te vuelve a llegar el menu por
+#       Telegram.
+#    9. Calificar una visualizacion inexistente. Esperado: 404.
+#    ! Para los pasos 6 a 8, completa visualizacionId con el id que devuelve el
+#    paso 2 (o el paso 4, para calificar el capitulo).
 #
 # A tener en cuenta
-#    - Una vez que respondiste el pedido de una pelicula, aunque vuelvas a
-#      registrar una visualizacion de esa misma pelicula, no se te vuelve a
-#      preguntar. Para una prueba nueva, usa una pelicula distinta.
+#    - Una vez que respondiste el pedido de un contenido, aunque vuelvas a
+#      registrar una visualizacion de ese mismo contenido, no se te vuelve a
+#      preguntar. Para una prueba nueva, cambiar sufijo.
 #    - Si escribis un texto en lugar de tocar un boton, el bot no lo toma como
 #      calificacion y te vuelve a mostrar el menu.
 #    - Podes cambiar tu calificacion tocando otra opcion del mismo menu, y queda
 #      guardada la ultima.
+#    - Para que el mail coincida no importan las mayusculas ni los espacios al
+#      inicio y al final.
 
 @urlBase = https://api.9521.com.ar/lujan-test
-# Usar un identificador nuevo en cada prueba
-@identificadorPelicula = test
 @emailRegistrado = test@mail.com
+@sufijo = 2026-11-16-1
+@chatId = 123456789
+@visualizacionId = 1
 
 ###
 # 1. Alta de la pelicula
@@ -43,7 +60,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix", "identificador": "{{identificadorPelicula}}", "anio": 1999, "genero": "Ciencia ficción" }
+    { "titulo": "Matrix", "identificador": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
   ]
 }
 
@@ -54,5 +71,79 @@ Content-Type: application/json
 
 {
   "email": "{{emailRegistrado}}",
-  "identificador": "{{identificadorPelicula}}"
+  "identificador": "matrix-{{sufijo}}"
 }
+
+###
+# 3. Alta de una serie con un capitulo
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Breaking Bad",
+  "identificador": "bb-{{sufijo}}",
+  "anio": 2008,
+  "genero": "Drama",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" }
+      ]
+    }
+  ]
+}
+
+###
+# 4. Visualizacion del capitulo
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "identificador": "bb-s01e01-{{sufijo}}"
+}
+
+###
+# 5. Ver la calificacion pendiente
+GET {{urlBase}}/visualizaciones/pendiente?chat_id={{chatId}}
+
+###
+# 6. Calificar con 4
+POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 7. Decidir no calificar
+POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": "no"
+}
+
+###
+# 8. Calificar con un puntaje invalido
+POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 6
+}
+
+###
+# 9. Calificar una visualizacion inexistente
+POST {{urlBase}}/visualizaciones/999999999/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 10. Listar usuarios (para encontrar tu chat_id)
+GET {{urlBase}}/usuarios

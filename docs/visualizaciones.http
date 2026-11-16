@@ -10,9 +10,9 @@
 # calificaciones.http.
 #
 # 1. Completar las variables de abajo
-#    - @sufijo: se agrega a los identificadores y al mail. Usa uno que no
+#    - sufijo: se agrega a los identificadores y al mail. Usa uno que no
 #      hayas usado antes (por ejemplo la fecha y un numero).
-#    - @chatId: un chat_id que no este registrado (cualquier numero sirve).
+#    - chatId: un chat_id que no este registrado (cualquier numero sirve).
 #
 # 2. Correr t0do el archivo
 #    * RubyMine: boton "Run All Requests in File".
@@ -33,7 +33,7 @@
 #
 # A tener en cuenta
 #    - Los identificadores, el mail y el chat_id no se pueden repetir. Para
-#      correr el archivo de nuevo, cambia @sufijo y @chatId.
+#      correr el archivo de nuevo, cambia sufijo y chatId.
 
 @urlBase = https://api.9521.com.ar/lujan-test
 @sufijo = 2026-11-16-1
