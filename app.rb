@@ -2,7 +2,9 @@ require 'sinatra'
 require 'sinatra/json'
 require 'sequel'
 require 'sinatra/custom_logger'
+require 'uuid'
 require_relative './config/configuration'
+require_relative './config/middleware'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
@@ -24,6 +26,7 @@ configure do
   set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
                             RepositorioSeries.new, RepositorioVisualizaciones.new,
                             NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)))
+  use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -106,6 +109,7 @@ def servir_swagger
 end
 
 get '/version' do
+  logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'lujan' })
 end
 
