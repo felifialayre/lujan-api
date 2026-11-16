@@ -89,6 +89,18 @@ def serie_a_json(serie)
     anio: serie.anio, genero: serie.genero }
 end
 
+def capitulo_a_json(capitulo)
+  { identificador: capitulo.identificador, titulo: capitulo.titulo }
+end
+
+def temporada_a_json(temporada)
+  { numero: temporada.numero, capitulos: temporada.capitulos.map { |cap| capitulo_a_json(cap) } }
+end
+
+def serie_con_temporadas_a_json(serie)
+  serie_a_json(serie).merge(temporadas: serie.temporadas.map { |temp| temporada_a_json(temp) })
+end
+
 def visualizable_a_json(visualizable)
   { identificador: visualizable.identificador, titulo: visualizable.titulo }
 end
@@ -203,6 +215,15 @@ post '/series' do
     status 409
     json({ motivo: e.motivo })
   end
+end
+
+get '/series/:identificador' do
+  logger.debug("GET #{request.path_info}")
+  serie = sistema.buscar_serie_por_identificador(params[:identificador])
+  halt 404, json({ motivo: SerieInexistente.new.motivo }) if serie.nil?
+
+  status 200
+  json(serie_con_temporadas_a_json(serie))
 end
 
 post '/series/:identificador_serie/temporadas/:numero/capitulos' do
