@@ -105,6 +105,10 @@ class Sistema
     @repositorio_peliculas.buscar_con_identificador(identificador_pelicula)
   end
 
+  def buscar_serie_por_identificador(identificador_serie)
+    @repositorio_series.buscar_con_identificador(identificador_serie)
+  end
+
   def usuarios
     @repositorio_usuarios.all
   end

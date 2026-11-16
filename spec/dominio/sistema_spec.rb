@@ -123,6 +123,14 @@ describe Sistema do
     expect(sistema.buscar_pelicula_por_identificador('nf-0001')).to eq(pelicula)
   end
 
+  it 'deberia buscar una serie por su identificador' do
+    serie = Serie.new('Dark', 'ser-001', 2017, 'Misterio', [])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('ser-001').and_return(serie)
+
+    expect(sistema.buscar_serie_por_identificador('ser-001')).to eq(serie)
+  end
+
   it 'deberia devolver todas las peliculas' do
     peliculas = [Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
                  Pelicula.new('Inception', 'nf-0002', 2010, 'Acción')]
