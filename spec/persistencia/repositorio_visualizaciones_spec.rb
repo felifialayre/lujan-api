@@ -2,6 +2,10 @@ require 'integration_helper'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../dominio/usuarios/usuario'
 require_relative '../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/temporada'
+require_relative '../../dominio/contenidos/series/capitulo'
+require_relative '../../persistencia/repositorio_series'
 require_relative '../../persistencia/repositorio_visualizaciones'
 
 describe RepositorioVisualizaciones, :integration do
@@ -77,5 +81,21 @@ describe RepositorioVisualizaciones, :integration do
     pendientes = repositorio.pendientes_de(usuario)
 
     expect(pendientes.map(&:id)).to eq [ultima.id, primera.id]
+  end
+
+  it 'deberia guardar y recuperar la visualizacion de un capitulo' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    capitulo = Capitulo.new('ser-001-t1-c1', 'Capitulo 1')
+    serie = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, [capitulo])])
+    RepositorioSeries.new.save(serie)
+
+    visualizacion = Visualizacion.new(usuario, capitulo)
+    repositorio.save(visualizacion)
+    recuperada = repositorio.find(visualizacion.id)
+
+    expect(recuperada.visualizable).to be_a Capitulo
+    expect(recuperada.visualizable.identificador).to eq 'ser-001-t1-c1'
+    expect(recuperada.visualizable.titulo).to eq 'Capitulo 1'
   end
 end
