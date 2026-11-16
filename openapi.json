@@ -388,6 +388,26 @@
                         }
                     }
                 }
+            },
+            "get": {
+                "summary": "Listar series",
+                "description": "Devuelve todas las series dadas de alta, con sus datos básicos. Para ver sus temporadas y capítulos se consulta cada serie por su identificador.",
+                "operationId": "Listar series",
+                "tags": [
+                    "series"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de series",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200TodasSeries"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/series/{identificador_serie}/temporadas/{numero}/capitulos": {
@@ -624,6 +644,50 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Response404VisualizacionInexistente"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/{identificador}": {
+            "get": {
+                "summary": "Obtener una serie",
+                "description": "Devuelve la serie con ese identificador, con sus temporadas y los capítulos de cada una.",
+                "operationId": "Obtener serie",
+                "tags": [
+                    "series"
+                ],
+                "parameters": [
+                    {
+                        "name": "identificador",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador de la serie",
+                        "schema": {
+                            "type": "string",
+                            "example": "bb"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Serie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SerieConTemporadas"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "La serie no existe (motivo: serie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
                                 }
                             }
                         }
@@ -1164,6 +1228,45 @@
                         "type": "string",
                         "example": "Visualizacion inexistente"
                     }
+                }
+            },
+            "Temporada": {
+                "type": "object",
+                "properties": {
+                    "numero": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "capitulos": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Capitulo"
+                        }
+                    }
+                }
+            },
+            "SerieConTemporadas": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Serie"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "temporadas": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Temporada"
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "Response200TodasSeries": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/Serie"
                 }
             }
         },
