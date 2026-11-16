@@ -219,11 +219,14 @@ end
 
 get '/series/:identificador' do
   logger.debug("GET #{request.path_info}")
-  serie = sistema.buscar_serie_por_identificador(params[:identificador])
-  halt 404, json({ motivo: SerieInexistente.new.motivo }) if serie.nil?
-
-  status 200
-  json(serie_con_temporadas_a_json(serie))
+  begin
+    serie = sistema.buscar_serie_por_identificador(params[:identificador])
+    status 200
+    json(serie_con_temporadas_a_json(serie))
+  rescue SerieInexistente => e
+    status 404
+    json({ motivo: e.motivo })
+  end
 end
 
 post '/series/:identificador_serie/temporadas/:numero/capitulos' do
