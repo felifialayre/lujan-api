@@ -24,4 +24,12 @@ describe CatalogoDeVisualizables do
 
     expect(catalogo.identificador_en_uso?('cap-012-01')).to be true
   end
+
+  it 'deberia encontrar una pelicula por su identificador' do
+    pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Accion')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('nf-0001').and_return(pelicula)
+
+    expect(catalogo.buscar_con_identificador('nf-0001')).to eq pelicula
+  end
 end
