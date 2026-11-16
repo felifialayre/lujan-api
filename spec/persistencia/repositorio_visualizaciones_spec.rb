@@ -19,7 +19,7 @@ describe RepositorioVisualizaciones, :integration do
 
     expect(visualizacion.id).not_to be_nil
     expect(recuperada.usuario.id).to eq usuario.id
-    expect(recuperada.pelicula.id).to eq pelicula.id
+    expect(recuperada.visualizable.id).to eq pelicula.id
   end
 
   it 'deberia guardar y recuperar la calificacion de una visualizacion' do

@@ -6,12 +6,12 @@ class Visualizacion
   DESCARTADA = 'descartada'.freeze
   SIN_CALIFICAR = 'no'.freeze
 
-  attr_reader :usuario, :pelicula, :calificacion, :estado, :created_on, :updated_on
+  attr_reader :usuario, :visualizable, :calificacion, :estado, :created_on, :updated_on
   attr_accessor :id
 
-  def initialize(usuario, pelicula, id = nil, calificacion = nil, estado: PENDIENTE)
+  def initialize(usuario, visualizable, id = nil, calificacion = nil, estado: PENDIENTE)
     @usuario = usuario
-    @pelicula = pelicula
+    @visualizable = visualizable
     @id = id
     @calificacion = calificacion
     @estado = estado

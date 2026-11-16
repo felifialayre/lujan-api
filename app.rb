@@ -88,9 +88,9 @@ end
 
 def visualizacion_a_json(visualizacion)
   { id: visualizacion.id, usuario_id: visualizacion.usuario.id,
-    pelicula_id: visualizacion.pelicula.id,
+    pelicula_id: visualizacion.visualizable.id,
     usuario: usuario_a_json(visualizacion.usuario),
-    pelicula: pelicula_a_json(visualizacion.pelicula) }
+    pelicula: pelicula_a_json(visualizacion.visualizable) }
 end
 
 options '*' do

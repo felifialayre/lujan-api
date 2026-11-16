@@ -80,7 +80,7 @@ class Sistema
     return if usuario.nil?
 
     @repositorio_visualizaciones.pendientes_de(usuario).find do |visualizacion|
-      !ya_respondio?(usuario, visualizacion.pelicula)
+      !ya_respondio?(usuario, visualizacion.visualizable)
     end
   end
 
@@ -108,8 +108,8 @@ class Sistema
     end
   end
 
-  def ya_respondio?(usuario, pelicula)
-    @repositorio_visualizaciones.buscar_de(usuario, pelicula).any?(&:respondida?)
+  def ya_respondio?(usuario, visualizable)
+    @repositorio_visualizaciones.buscar_de(usuario, visualizable).any?(&:respondida?)
   end
 
   def pedir_calificacion(visualizacion)

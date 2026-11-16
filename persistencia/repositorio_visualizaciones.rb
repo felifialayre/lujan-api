@@ -13,8 +13,8 @@ class RepositorioVisualizaciones < AbstractRepository
     @repositorio_peliculas = repositorio_peliculas
   end
 
-  def buscar_de(usuario, pelicula)
-    load_collection dataset.where(usuario_id: usuario.id, pelicula_id: pelicula.id).all
+  def buscar_de(usuario, visualizable)
+    load_collection dataset.where(usuario_id: usuario.id, pelicula_id: visualizable.id).all
   end
 
   def pendientes_de(usuario)
@@ -27,15 +27,15 @@ class RepositorioVisualizaciones < AbstractRepository
 
   def load_object(a_hash)
     usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
-    pelicula = @repositorio_peliculas.find(a_hash[:pelicula_id])
-    Visualizacion.new(usuario, pelicula, a_hash[:id], a_hash[:calificacion],
+    visualizable = @repositorio_peliculas.find(a_hash[:pelicula_id])
+    Visualizacion.new(usuario, visualizable, a_hash[:id], a_hash[:calificacion],
                       estado: a_hash[:estado_calificacion])
   end
 
   def changeset(visualizacion)
     {
       usuario_id: visualizacion.usuario.id,
-      pelicula_id: visualizacion.pelicula.id,
+      pelicula_id: visualizacion.visualizable.id,
       calificacion: visualizacion.calificacion,
       estado_calificacion: visualizacion.estado
     }

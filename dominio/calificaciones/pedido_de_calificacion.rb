@@ -15,7 +15,7 @@ class PedidoDeCalificacion
   end
 
   def titulo
-    visualizacion.pelicula.titulo
+    visualizacion.visualizable.titulo
   end
 
   def opciones
