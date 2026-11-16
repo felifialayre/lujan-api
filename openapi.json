@@ -16,7 +16,7 @@
     ],
     "info": {
         "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.3.0",
+        "version": "0.4.2",
         "title": "Servidor REST",
         "termsOfService": "",
         "contact": {
@@ -26,15 +26,23 @@
     "tags": [
         {
             "name": "usuarios",
-            "description": "Operaciones sobre las usuarios"
+            "description": "Operaciones sobre los usuarios"
         },
         {
             "name": "peliculas",
             "description": "Operaciones sobre las películas"
         },
         {
+            "name": "series",
+            "description": "Operaciones sobre las series y sus capítulos"
+        },
+        {
             "name": "visualizaciones",
-            "description": "Operaciones sobre las visualizaciones de películas"
+            "description": "Operaciones sobre las visualizaciones de contenidos (películas o capítulos)"
+        },
+        {
+            "name": "calificaciones",
+            "description": "Operaciones sobre las calificaciones de las visualizaciones"
         }
     ],
     "paths": {
@@ -241,8 +249,8 @@
         },
         "/visualizaciones": {
             "post": {
-                "summary": "Registrar visualización de una película",
-                "description": "Registra que un usuario visualizó una película. El usuario debe estar registrado y la película debe existir; si alguno no existe, se devuelve 404.",
+                "summary": "Registrar visualización de un contenido",
+                "description": "Registra que un usuario visualizó un contenido (una película o un capítulo de una serie). El usuario debe estar registrado y el contenido debe existir, y si alguno no existe, se devuelve 404. Al registrarse la visualización se le pide al usuario, por Telegram, que la califique, salvo que ya haya respondido un pedido de calificación de ese mismo contenido.",
                 "operationId": "Registrar visualización",
                 "tags": [
                     "visualizaciones"
@@ -269,7 +277,7 @@
                         }
                     },
                     "400": {
-                        "description": "Solicitud inválida",
+                        "description": "Solicitud inválida: el body no es un objeto JSON válido",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -279,7 +287,7 @@
                         }
                     },
                     "404": {
-                        "description": "Usuario no registrado o película inexistente",
+                        "description": "Usuario no registrado o contenido inexistente",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -288,9 +296,258 @@
                                             "$ref": "#/components/schemas/Response404UsuarioNoRegistrado"
                                         },
                                         {
-                                            "$ref": "#/components/schemas/Response404PeliculaInexistente"
+                                            "$ref": "#/components/schemas/Response404VisualizableInexistente"
                                         }
                                     ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series": {
+            "post": {
+                "summary": "Alta de una serie",
+                "description": "Registra una serie con sus temporadas y capítulos. Los números de temporada no se pueden repetir dentro de la serie, y los identificadores de los capítulos no se pueden repetir ni coincidir con el de otro capítulo o película ya registrados.",
+                "operationId": "Alta de serie",
+                "tags": [
+                    "series"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestAltaSerie"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Serie registrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Serie"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Faltan campos obligatorios (motivo: campos_faltantes)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto: temporada repetida, capítulo repetido o identificador de serie existente (motivo: temporada_repetida, capitulo_repetido o identificador_existente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/{identificador_serie}/temporadas/{numero}/capitulos": {
+            "post": {
+                "summary": "Agregar un capítulo a una temporada de una serie",
+                "description": "Agrega un capítulo a la temporada indicada. Si la temporada no existe en la serie, se crea.",
+                "operationId": "Agregar capítulo",
+                "tags": [
+                    "series"
+                ],
+                "parameters": [
+                    {
+                        "name": "identificador_serie",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador de la serie",
+                        "schema": {
+                            "type": "string",
+                            "example": "bb"
+                        }
+                    },
+                    {
+                        "name": "numero",
+                        "in": "path",
+                        "required": true,
+                        "description": "Número de temporada",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CapituloInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Capítulo agregado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Capitulo"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "La serie no existe (motivo: serie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "El identificador del capítulo ya está en uso por otro capítulo o película (motivo: capitulo_repetido)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/visualizaciones/{id}/calificacion": {
+            "post": {
+                "summary": "Calificar una visualización",
+                "description": "Registra la respuesta del usuario al pedido de calificación: un puntaje del 1 al 5, o \"no\" para no calificar. Se puede volver a calificar la misma visualización y queda la última respuesta. Si la calificación es inválida, se rechaza y se le vuelve a enviar el pedido de calificación al usuario.",
+                "operationId": "Calificar visualización",
+                "tags": [
+                    "calificaciones"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Id de la visualización",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestCalificar"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Calificación registrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200Calificacion"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Calificación inválida (fuera de 1 a 5 y distinta de \"no\"). La respuesta no tiene body"
+                    },
+                    "404": {
+                        "description": "La visualización no existe",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404VisualizacionNoEncontrada"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/visualizaciones/pendiente": {
+            "get": {
+                "summary": "Obtener la calificación pendiente de un usuario",
+                "description": "Devuelve la visualización más reciente del usuario que tiene la calificación pendiente y de cuyo contenido todavía no respondió ningún pedido de calificación.",
+                "operationId": "Obtener calificación pendiente",
+                "tags": [
+                    "calificaciones"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Chat ID del usuario",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Visualización pendiente de calificar",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseCalificacionPendiente"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El usuario no existe o no tiene calificaciones pendientes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404SinCalificacionPendiente"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/version": {
+            "get": {
+                "summary": "Obtener la versión del servicio",
+                "operationId": "Obtener versión",
+                "tags": [
+                    "general"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Versión actual y equipo",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Version"
                                 }
                             }
                         }
@@ -306,7 +563,8 @@
                 "properties": {
                     "email": {
                         "type": "string",
-                        "example": "juan.perez@mail.com"
+                        "example": "juan.perez@mail.com",
+                        "description": "Se ignoran mayúsculas y espacios al inicio y al final: el mail se guarda y se busca en minúsculas y sin espacios."
                     },
                     "chat_id": {
                         "type": "integer",
@@ -525,11 +783,12 @@
                 "properties": {
                     "email": {
                         "type": "string",
-                        "example": "juan.perez@mail.com"
+                        "example": "juan.perez@mail.com",
+                        "description": "Mail del usuario registrado. Se ignoran mayúsculas y espacios al inicio y al final: el mail se guarda y se busca en minúsculas y sin espacios."
                     },
                     "identificador": {
                         "type": "string",
-                        "description": "Identificador de la película visualizada",
+                        "description": "Identificador de la película o del capítulo visualizado",
                         "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
                     }
                 }
@@ -541,19 +800,11 @@
                         "type": "integer",
                         "example": 1
                     },
-                    "usuario_id": {
-                        "type": "integer",
-                        "example": 1
-                    },
-                    "pelicula_id": {
-                        "type": "integer",
-                        "example": 1
-                    },
                     "usuario": {
                         "$ref": "#/components/schemas/Usuario"
                     },
-                    "pelicula": {
-                        "$ref": "#/components/schemas/Pelicula"
+                    "visualizable": {
+                        "$ref": "#/components/schemas/Visualizable"
                     }
                 }
             },
@@ -566,12 +817,233 @@
                     }
                 }
             },
-            "Response404PeliculaInexistente": {
+            "Visualizable": {
+                "type": "object",
+                "description": "Contenido visualizable: una película o un capítulo de una serie",
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Matrix"
+                    }
+                }
+            },
+            "Response404VisualizableInexistente": {
                 "type": "object",
                 "properties": {
                     "error": {
                         "type": "string",
-                        "example": "Pelicula inexistente"
+                        "example": "Visualizable inexistente"
+                    }
+                }
+            },
+            "CapituloInput": {
+                "type": "object",
+                "required": [
+                    "identificador",
+                    "titulo"
+                ],
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador único del capítulo. No puede coincidir con el de otro capítulo ni con el de una película",
+                        "example": "bb-s01e01"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Pilot"
+                    }
+                }
+            },
+            "TemporadaInput": {
+                "type": "object",
+                "required": [
+                    "numero",
+                    "capitulos"
+                ],
+                "properties": {
+                    "numero": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "capitulos": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CapituloInput"
+                        }
+                    }
+                }
+            },
+            "RequestAltaSerie": {
+                "type": "object",
+                "required": [
+                    "titulo",
+                    "identificador",
+                    "anio",
+                    "genero",
+                    "temporadas"
+                ],
+                "properties": {
+                    "titulo": {
+                        "type": "string",
+                        "example": "Breaking Bad"
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador único de la serie",
+                        "example": "bb"
+                    },
+                    "anio": {
+                        "type": "integer",
+                        "example": 2008
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Drama"
+                    },
+                    "temporadas": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TemporadaInput"
+                        }
+                    }
+                }
+            },
+            "Serie": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "example": "bb"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Breaking Bad"
+                    },
+                    "anio": {
+                        "type": "integer",
+                        "example": 2008
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Drama"
+                    }
+                }
+            },
+            "Capitulo": {
+                "type": "object",
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "example": "bb-s01e01"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Pilot"
+                    }
+                }
+            },
+            "ResponseErrorMotivo": {
+                "type": "object",
+                "properties": {
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "campos_faltantes",
+                            "temporada_repetida",
+                            "capitulo_repetido",
+                            "identificador_existente",
+                            "serie_inexistente"
+                        ],
+                        "example": "campos_faltantes"
+                    }
+                }
+            },
+            "RequestCalificar": {
+                "type": "object",
+                "required": [
+                    "calificacion"
+                ],
+                "properties": {
+                    "calificacion": {
+                        "description": "Puntaje entero del 1 al 5, o \"no\" si el usuario decide no calificar",
+                        "oneOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 5,
+                                "example": 4
+                            },
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "no"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "Response200Calificacion": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "calificacion": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Puntaje registrado, o null si el usuario decidió no calificar",
+                        "example": 4
+                    }
+                }
+            },
+            "Response404VisualizacionNoEncontrada": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "No se encontró el objeto de clase Visualizacion con id 9999"
+                    }
+                }
+            },
+            "ResponseCalificacionPendiente": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Id de la visualización pendiente",
+                        "example": 1
+                    }
+                }
+            },
+            "Response404SinCalificacionPendiente": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "No hay calificacion pendiente"
+                    }
+                }
+            },
+            "Version": {
+                "type": "object",
+                "properties": {
+                    "version": {
+                        "type": "string",
+                        "example": "0.4.2"
+                    },
+                    "equipo": {
+                        "type": "string",
+                        "example": "lujan"
                     }
                 }
             }
