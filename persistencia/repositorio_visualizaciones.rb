@@ -2,18 +2,18 @@ require_relative './abstract_repository'
 require_relative './repositorio_peliculas'
 require_relative './repositorio_series'
 require_relative './repositorio_usuarios'
-require_relative '../dominio/contenidos/catalogo_de_visualizables'
 
 class RepositorioVisualizaciones < AbstractRepository
   self.table_name = :visualizaciones
   self.model_class = 'Visualizacion'
 
   def initialize(repositorio_usuarios = RepositorioUsuarios.new,
-                 catalogo = CatalogoDeVisualizables.new(RepositorioPeliculas.new,
-                                                        RepositorioSeries.new))
+                 repositorio_peliculas = RepositorioPeliculas.new,
+                 repositorio_series = RepositorioSeries.new)
     super()
     @repositorio_usuarios = repositorio_usuarios
-    @catalogo = catalogo
+    @repositorio_peliculas = repositorio_peliculas
+    @repositorio_series = repositorio_series
   end
 
   def buscar_de(usuario, visualizable)
@@ -35,9 +35,14 @@ class RepositorioVisualizaciones < AbstractRepository
 
   def load_object(a_hash)
     usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
-    visualizable = @catalogo.buscar_con_identificador(a_hash[:identificador_visualizable])
+    visualizable = buscar_visualizable(a_hash[:identificador_visualizable])
     Visualizacion.new(usuario, visualizable, a_hash[:id], a_hash[:calificacion],
                       estado: a_hash[:estado_calificacion])
+  end
+
+  def buscar_visualizable(identificador)
+    @repositorio_peliculas.buscar_con_identificador(identificador) ||
+      @repositorio_series.buscar_capitulo_con_identificador(identificador)
   end
 
   def changeset(visualizacion)
