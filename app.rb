@@ -247,6 +247,13 @@ post '/visualizaciones/:id/calificacion' do
   end
 end
 
+get '/visualizaciones' do
+  logger.debug("GET /visualizaciones: #{params}")
+  visualizaciones = sistema.visualizaciones_de(params[:email])
+  status 200
+  json(visualizaciones.map { |visualizacion| visualizacion_con_calificacion_a_json(visualizacion) })
+end
+
 get '/visualizaciones/pendiente' do
   logger.debug("GET /visualizaciones/pendiente: #{params}")
   visualizacion = sistema.calificacion_pendiente(params[:chat_id].to_i)
