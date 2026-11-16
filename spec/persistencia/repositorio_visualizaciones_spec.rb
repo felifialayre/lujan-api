@@ -98,4 +98,20 @@ describe RepositorioVisualizaciones, :integration do
     expect(recuperada.visualizable.identificador).to eq 'ser-001-t1-c1'
     expect(recuperada.visualizable.titulo).to eq 'Capitulo 1'
   end
+
+  it 'deberia buscar todas las visualizaciones de un usuario' do
+    juan = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(juan)
+    ana = Usuario.new('ana@test.com', 456)
+    RepositorioUsuarios.new.save(ana)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    primera = repositorio.save(Visualizacion.new(juan, pelicula))
+    segunda = repositorio.save(Visualizacion.new(juan, pelicula))
+    repositorio.save(Visualizacion.new(ana, pelicula))
+
+    visualizaciones = repositorio.de_usuario(juan)
+
+    expect(visualizaciones.map(&:id)).to contain_exactly(primera.id, segunda.id)
+  end
 end

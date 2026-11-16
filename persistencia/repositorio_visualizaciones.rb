@@ -21,6 +21,10 @@ class RepositorioVisualizaciones < AbstractRepository
                                   identificador_visualizable: visualizable.identificador).all
   end
 
+  def de_usuario(usuario)
+    load_collection dataset.where(usuario_id: usuario.id).all
+  end
+
   def pendientes_de(usuario)
     pendientes = dataset.where(usuario_id: usuario.id,
                                estado_calificacion: Visualizacion::PENDIENTE)
