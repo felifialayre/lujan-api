@@ -263,14 +263,16 @@ describe Sistema do
       .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
   end
 
-  it 'deberia rechazar una visualizacion de una pelicula inexistente' do
+  it 'deberia rechazar una visualizacion de un visualizable inexistente' do
     allow(repositorio_usuarios).to receive(:buscar_con_email)
       .with('juan@test.com').and_return(Usuario.new('juan@test.com', 123, 1))
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
       .with('pel-999').and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
+      .with('pel-999').and_return(nil)
 
     expect { sistema.registrar_visualizacion('juan@test.com', 'pel-999') }
-      .to raise_error(PeliculaInexistente, 'Pelicula inexistente')
+      .to raise_error(VisualizableInexistente, 'Visualizable inexistente')
   end
 
   it 'deberia registrar y persistir la visualizacion' do

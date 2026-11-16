@@ -215,7 +215,7 @@ post '/visualizaciones' do
     visualizacion = sistema.registrar_visualizacion(@params[:email], @params[:identificador])
     status 201
     json(visualizacion_a_json(visualizacion))
-  rescue UsuarioNoRegistrado, PeliculaInexistente => e
+  rescue UsuarioNoRegistrado, VisualizableInexistente => e
     status 404
     json({ error: e.message })
   end

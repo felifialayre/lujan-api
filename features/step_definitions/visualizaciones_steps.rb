@@ -33,7 +33,7 @@ end
 
 Entonces('la operación falla por visualizable inexistente') do
   expect(last_response.status).to eq 404
-  expect(JSON.parse(last_response.body)['error']).to eq 'Pelicula inexistente'
+  expect(JSON.parse(last_response.body)['error']).to eq 'Visualizable inexistente'
 end
 
 Entonces('la operación falla por usuario no registrado') do

@@ -53,7 +53,7 @@ end
 # ------  Errores de visualización ------
 
 class UsuarioNoRegistrado < StandardError; end
-class PeliculaInexistente < StandardError; end
+class VisualizableInexistente < StandardError; end
 
 #  ------ Errores de calificación ------
 

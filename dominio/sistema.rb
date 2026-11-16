@@ -55,11 +55,11 @@ class Sistema
     usuario = @repositorio_usuarios.buscar_con_email(email.to_s.strip.downcase)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
 
-    pelicula = @repositorio_peliculas.buscar_con_identificador(identificador)
-    raise PeliculaInexistente, 'Pelicula inexistente' if pelicula.nil?
+    visualizable = @catalogo.buscar_con_identificador(identificador)
+    raise VisualizableInexistente, 'Visualizable inexistente' if visualizable.nil?
 
-    ya_respondida = ya_respondio?(usuario, pelicula)
-    visualizacion = Visualizacion.new(usuario, pelicula)
+    ya_respondida = ya_respondio?(usuario, visualizable)
+    visualizacion = Visualizacion.new(usuario, visualizable)
     @repositorio_visualizaciones.save(visualizacion)
     pedir_calificacion(visualizacion) unless ya_respondida
     visualizacion
