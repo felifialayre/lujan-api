@@ -1,4 +1,5 @@
 require_relative 'capitulo'
+require_relative '../../errores'
 
 class Temporada
   attr_reader :numero, :capitulos
@@ -11,6 +12,7 @@ class Temporada
   end
 
   def initialize(numero, capitulos)
+    validar_presencia(numero, capitulos)
     @numero = numero
     @capitulos = capitulos
   end
@@ -25,5 +27,11 @@ class Temporada
 
   def identificadores_de_capitulos
     @capitulos.map(&:identificador)
+  end
+
+  private
+
+  def validar_presencia(*campos)
+    raise CamposFaltantes if campos.any? { |campo| campo.to_s.strip.empty? }
   end
 end
