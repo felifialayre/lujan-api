@@ -1,7 +1,7 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/peliculas/resultado_lote'
 require_relative '../../../../conectores/datos_de_pelicula'
-require_relative '../../../../dominio/contenidos/catalogo_de_visualizables'
+require_relative '../../../../dominio/contenidos/catalogo'
 require_relative '../../../../dominio/contenidos/series/capitulo'
 require_relative '../../../../persistencia/repositorio_peliculas'
 require_relative '../../../../persistencia/repositorio_series'
@@ -9,7 +9,7 @@ require_relative '../../../../persistencia/repositorio_series'
 describe ResultadoLote do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_series) { instance_double(RepositorioSeries) }
-  let(:catalogo) { CatalogoDeVisualizables.new(repositorio_peliculas, repositorio_series) }
+  let(:catalogo) { Catalogo.desde_repositorios(repositorio_peliculas, repositorio_series) }
 
   before do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)

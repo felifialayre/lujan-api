@@ -11,6 +11,10 @@ class Series
     @repositorio_series.buscar_con_identificador(identificador)
   end
 
+  def capitulo_con_identificador(identificador)
+    @repositorio_series.buscar_capitulo_con_identificador(identificador)
+  end
+
   def todas
     @repositorio_series.all
   end

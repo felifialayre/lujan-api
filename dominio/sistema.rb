@@ -1,8 +1,4 @@
-require_relative 'contenidos/peliculas/peliculas'
-require_relative 'contenidos/peliculas/resultado_lote'
-require_relative 'contenidos/series/serie'
-require_relative 'contenidos/series/series'
-require_relative 'contenidos/catalogo_de_visualizables'
+require_relative 'contenidos/catalogo'
 require_relative 'errores'
 require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizacion'
@@ -12,11 +8,9 @@ class Sistema
   def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_series,
                  repositorio_visualizaciones, notificador)
     @clientes = Clientes.new(repositorio_usuarios)
-    @peliculas = Peliculas.new(repositorio_peliculas)
-    @series = Series.new(repositorio_series)
     @repositorio_visualizaciones = repositorio_visualizaciones
     @notificador = notificador
-    @catalogo = CatalogoDeVisualizables.new(repositorio_peliculas, repositorio_series)
+    @catalogo = Catalogo.desde_repositorios(repositorio_peliculas, repositorio_series)
   end
 
   def crear_usuario(email, chat_id)
@@ -24,28 +18,15 @@ class Sistema
   end
 
   def registrar_lote_peliculas(datos)
-    resultado = ResultadoLote.new(datos, @catalogo)
-    @peliculas.guardar_todas(resultado.aceptadas)
-    resultado
+    @catalogo.registrar_lote_peliculas(datos)
   end
 
   def registrar_serie(datos)
-    serie = Serie.desde_datos(datos)
-    existente = @series.serie_con_identificador(serie.identificador)
-    raise IdentificadorExistente unless existente.nil?
-
-    @catalogo.validar_capitulos_disponibles(serie.identificadores_de_capitulos)
-    @series.guardar(serie)
-    serie
+    @catalogo.registrar_serie(datos)
   end
 
   def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
-    serie = buscar_serie_por_identificador(identificador_serie)
-    capitulo = Capitulo.desde_datos(datos_de_capitulo)
-    serie.agregar_capitulo(numero_temporada, capitulo)
-    @catalogo.validar_capitulos_disponibles([capitulo.identificador])
-    @series.guardar(serie)
-    capitulo
+    @catalogo.agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
   end
 
   def registrar_visualizacion(email, identificador)
@@ -99,11 +80,11 @@ class Sistema
   end
 
   def buscar_pelicula_por_identificador(identificador_pelicula)
-    @peliculas.pelicula_con_identificador(identificador_pelicula)
+    @catalogo.pelicula_con_identificador(identificador_pelicula)
   end
 
   def buscar_serie_por_identificador(identificador_serie)
-    @series.serie_con_identificador(identificador_serie) || raise(SerieInexistente)
+    @catalogo.serie_con_identificador(identificador_serie)
   end
 
   def usuarios
@@ -111,11 +92,11 @@ class Sistema
   end
 
   def peliculas
-    @peliculas.todas
+    @catalogo.todas_las_peliculas
   end
 
   def series
-    @series.todas
+    @catalogo.todas_las_series
   end
 
   private

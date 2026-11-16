@@ -1,15 +1,15 @@
 require 'spec_helper'
-require_relative '../../../dominio/contenidos/catalogo_de_visualizables'
+require_relative '../../../dominio/contenidos/catalogo'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
 require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
 
-describe CatalogoDeVisualizables do
+describe Catalogo do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_series) { instance_double(RepositorioSeries) }
-  let(:catalogo) { described_class.new(repositorio_peliculas, repositorio_series) }
+  let(:catalogo) { described_class.desde_repositorios(repositorio_peliculas, repositorio_series) }
 
   it 'deberia indicar que un identificador de pelicula esta en uso' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
