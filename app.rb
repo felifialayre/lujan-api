@@ -86,11 +86,14 @@ def serie_a_json(serie)
     anio: serie.anio, genero: serie.genero }
 end
 
+def visualizable_a_json(visualizable)
+  { identificador: visualizable.identificador, titulo: visualizable.titulo }
+end
+
 def visualizacion_a_json(visualizacion)
-  { id: visualizacion.id, usuario_id: visualizacion.usuario.id,
-    pelicula_id: visualizacion.visualizable.id,
+  { id: visualizacion.id,
     usuario: usuario_a_json(visualizacion.usuario),
-    pelicula: pelicula_a_json(visualizacion.visualizable) }
+    visualizable: visualizable_a_json(visualizacion.visualizable) }
 end
 
 options '*' do

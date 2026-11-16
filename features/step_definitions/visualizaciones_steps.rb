@@ -24,12 +24,9 @@ Entonces('la operación es exitosa') do
 
   visualizacion = JSON.parse(last_response.body)
   expect(visualizacion['id']).not_to be_nil
-  expect(visualizacion['usuario_id']).not_to be_nil
-  expect(visualizacion['pelicula_id']).not_to be_nil
+  expect(visualizacion.keys).to contain_exactly('id', 'usuario', 'visualizable')
   expect(visualizacion['usuario']).to include('id', 'email', 'chat_id')
-  expect(visualizacion['pelicula']).to include('id', 'identificador', 'titulo', 'anio', 'genero')
-  expect(visualizacion['usuario']['id']).to eq visualizacion['usuario_id']
-  expect(visualizacion['pelicula']['id']).to eq visualizacion['pelicula_id']
+  expect(visualizacion['visualizable'].keys).to contain_exactly('identificador', 'titulo')
 end
 
 Entonces('la operación falla por visualizable inexistente') do
