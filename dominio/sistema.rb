@@ -1,3 +1,4 @@
+require_relative 'contenidos/peliculas/peliculas'
 require_relative 'contenidos/peliculas/resultado_lote'
 require_relative 'contenidos/series/serie'
 require_relative 'contenidos/catalogo_de_visualizables'
@@ -10,7 +11,7 @@ class Sistema
   def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_series,
                  repositorio_visualizaciones, notificador)
     @clientes = Clientes.new(repositorio_usuarios)
-    @repositorio_peliculas = repositorio_peliculas
+    @peliculas = Peliculas.new(repositorio_peliculas)
     @repositorio_series = repositorio_series
     @repositorio_visualizaciones = repositorio_visualizaciones
     @notificador = notificador
@@ -23,7 +24,7 @@ class Sistema
 
   def registrar_lote_peliculas(datos)
     resultado = ResultadoLote.new(datos, @catalogo)
-    resultado.aceptadas.each { |pelicula| @repositorio_peliculas.save(pelicula) }
+    @peliculas.guardar_todas(resultado.aceptadas)
     resultado
   end
 
@@ -97,7 +98,7 @@ class Sistema
   end
 
   def buscar_pelicula_por_identificador(identificador_pelicula)
-    @repositorio_peliculas.buscar_con_identificador(identificador_pelicula)
+    @peliculas.pelicula_con_identificador(identificador_pelicula)
   end
 
   def buscar_serie_por_identificador(identificador_serie)
@@ -109,7 +110,7 @@ class Sistema
   end
 
   def peliculas
-    @repositorio_peliculas.all
+    @peliculas.todas
   end
 
   def series
