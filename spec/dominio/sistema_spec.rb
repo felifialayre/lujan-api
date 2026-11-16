@@ -466,4 +466,16 @@ describe Sistema do
 
     expect { sistema.buscar_visualizacion(999) }.to raise_error(VisualizacionInexistente)
   end
+
+  it 'deberia devolver las visualizaciones de un usuario buscandolo por su mail normalizado' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    visualizacion = Visualizacion.new(usuario,
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 42)
+    allow(repositorio_usuarios).to receive(:buscar_con_email).with('juan@test.com')
+                                                             .and_return(usuario)
+    allow(repositorio_visualizaciones).to receive(:de_usuario).with(usuario)
+                                                              .and_return([visualizacion])
+
+    expect(sistema.visualizaciones_de('  Juan@Test.com  ')).to eq [visualizacion]
+  end
 end

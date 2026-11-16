@@ -90,6 +90,11 @@ class Sistema
     raise VisualizacionInexistente, 'Visualizacion inexistente'
   end
 
+  def visualizaciones_de(email)
+    usuario = @repositorio_usuarios.buscar_con_email(email.to_s.strip.downcase)
+    @repositorio_visualizaciones.de_usuario(usuario)
+  end
+
   def buscar_usuario_por_chat_id(chat_id)
     @repositorio_usuarios.buscar_con_chat_id(chat_id)
   end
