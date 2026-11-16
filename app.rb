@@ -217,6 +217,12 @@ post '/series' do
   end
 end
 
+get '/series' do
+  logger.debug('GET /series')
+  status 200
+  json(sistema.series.map { |serie| serie_a_json(serie) })
+end
+
 get '/series/:identificador' do
   logger.debug("GET #{request.path_info}")
   begin
