@@ -32,4 +32,20 @@ describe CatalogoDeVisualizables do
 
     expect(catalogo.buscar_con_identificador('nf-0001')).to eq pelicula
   end
+
+  it 'deberia encontrar un capitulo por su identificador' do
+    capitulo = Capitulo.new('cap-012-01', 'Capitulo 1')
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
+      .with('cap-012-01').and_return(capitulo)
+
+    expect(catalogo.buscar_con_identificador('cap-012-01')).to eq capitulo
+  end
+
+  it 'no deberia encontrar nada si el identificador no es de una pelicula ni de un capitulo' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+
+    expect(catalogo.buscar_con_identificador('no-existe')).to be_nil
+  end
 end
