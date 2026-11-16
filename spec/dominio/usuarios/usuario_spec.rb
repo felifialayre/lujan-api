@@ -14,6 +14,11 @@ describe Usuario do
     expect { described_class.new('', 123) }.to raise_error(ArgumentError)
   end
 
+  it 'no permite crear un usuario sin chat_id' do
+    expect { described_class.new('juan@test.com', nil) }
+      .to raise_error(ArgumentError, 'El chat_id es obligatorio')
+  end
+
   it 'no permite crear un usuario con un mail de formato invalido' do
     expect { described_class.new('juan@com', 123) }
       .to raise_error(EmailInvalido, "El mail debe tener formato 'usuario@dominio.com'")
