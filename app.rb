@@ -235,7 +235,7 @@ post '/series/:identificador_serie/temporadas/:numero/capitulos' do
     capitulo = sistema.agregar_capitulo(params[:identificador_serie], params[:numero].to_i,
                                         DatosDeCapitulo.desde_hash(@params))
     status 201
-    json({ identificador: capitulo.identificador, titulo: capitulo.titulo })
+    json(capitulo_a_json(capitulo))
   rescue SerieInexistente => e
     status 404
     json({ motivo: e.motivo })
