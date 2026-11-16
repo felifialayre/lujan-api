@@ -23,7 +23,21 @@
 #    Te va a llegar "¿Qué te pareció lo que viste? 🎬 <titulo>" con botones del
 #    1 al 5 y "No calificar". Elegi una opcion.
 #
+# 5. Verificar la calificacion
+#    Correr el paso 11. Vas a ver tus visualizaciones, cada una con:
+#    - calificacion: el puntaje elegido, o null si no calificaste.
+#    - estado: "pendiente" (todavia no respondiste), "calificada" (elegiste un
+#      puntaje) o "descartada" (elegiste "No calificar").
+#    Si tocas otra opcion del mismo menu y volves a correr el paso 11, vas a
+#    ver la calificacion actualizada.
+#    Para ver una sola visualizacion, completa visualizacionId y corre el paso
+#    12. El paso 13 muestra que una visualizacion inexistente devuelve 404.
+#
 # Opcional: probar directo contra la API, sin Telegram
+#    Si no te registraste en el bot, podes crear el usuario a mano: completa
+#    emailRegistrado y chatId con valores inventados (que no esten registrados)
+#    y corre el paso 14 antes del paso 1. Con ese usuario no te llega nada por
+#    Telegram, pero podes calificar y verificar con los pasos de abajo.
 #    5. Ver tu calificacion pendiente: completa chatId con tu chat_id (lo
 #       encontras en el paso 10, buscando tu mail). Esperado: 200 con el id de
 #       la visualizacion mas reciente que todavia no respondiste, o 404 si no
@@ -31,10 +45,11 @@
 #    6. Calificar con 4. Esperado: 200 con calificacion: 4.
 #    7. Decidir no calificar. Esperado: 200 con calificacion: null.
 #    8. Calificar con 6. Esperado: 400, y te vuelve a llegar el menu por
-#       Telegram.
+#       Telegram (si el usuario se registro en el bot).
 #    9. Calificar una visualizacion inexistente. Esperado: 404.
-#    ! Para los pasos 6 a 8, completa visualizacionId con el id que devuelve el
+#    ! Para los pasos 6 a 8, completa visualizacionId (el valor default se dejo en 1) con el id que devuelve el
 #    paso 2 (o el paso 4, para calificar el capitulo).
+#    Despues de cada paso podes correr el 11 o el 12 para ver como quedo.
 #
 # A tener en cuenta
 #    - Una vez que respondiste el pedido de un contenido, aunque vuelvas a
@@ -147,3 +162,25 @@ Content-Type: application/json
 ###
 # 10. Listar usuarios (para encontrar tu chat_id)
 GET {{urlBase}}/usuarios
+
+###
+# 11. Ver tus visualizaciones con su calificacion
+GET {{urlBase}}/visualizaciones?email={{emailRegistrado}}
+
+###
+# 12. Ver una visualizacion con su calificacion
+GET {{urlBase}}/visualizaciones/{{visualizacionId}}
+
+###
+# 13. Ver una visualizacion inexistente
+GET {{urlBase}}/visualizaciones/999999999
+
+###
+# 14. Registrar el usuario sin el bot (opcional)
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{emailRegistrado}}",
+  "chat_id": {{chatId}}
+}
