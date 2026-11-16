@@ -2,13 +2,14 @@ require_relative 'contenidos/peliculas/resultado_lote'
 require_relative 'contenidos/series/serie'
 require_relative 'contenidos/catalogo_de_visualizables'
 require_relative 'errores'
+require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizacion'
 require_relative 'calificaciones/pedido_de_calificacion'
 
 class Sistema
   def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_series,
                  repositorio_visualizaciones, notificador)
-    @repositorio_usuarios = repositorio_usuarios
+    @clientes = Clientes.new(repositorio_usuarios)
     @repositorio_peliculas = repositorio_peliculas
     @repositorio_series = repositorio_series
     @repositorio_visualizaciones = repositorio_visualizaciones
@@ -17,9 +18,7 @@ class Sistema
   end
 
   def crear_usuario(email, chat_id)
-    usuario = Usuario.new(email, chat_id)
-    @repositorio_usuarios.save(usuario)
-    usuario
+    @clientes.registrar(email, chat_id)
   end
 
   def registrar_lote_peliculas(datos)
@@ -48,7 +47,7 @@ class Sistema
   end
 
   def registrar_visualizacion(email, identificador)
-    usuario = @repositorio_usuarios.buscar_con_email(email.to_s.strip.downcase)
+    usuario = @clientes.con_mail(email)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
 
     visualizable = @catalogo.buscar_con_identificador(identificador)
@@ -72,7 +71,7 @@ class Sistema
   end
 
   def calificacion_pendiente(chat_id)
-    usuario = @repositorio_usuarios.buscar_con_chat_id(chat_id)
+    usuario = @clientes.cliente_con_chat_id(chat_id)
     return if usuario.nil?
 
     @repositorio_visualizaciones.pendientes_de(usuario).find do |visualizacion|
@@ -87,14 +86,14 @@ class Sistema
   end
 
   def visualizaciones_de(email)
-    usuario = @repositorio_usuarios.buscar_con_email(email.to_s.strip.downcase)
+    usuario = @clientes.con_mail(email)
     return [] if usuario.nil?
 
     @repositorio_visualizaciones.de_usuario(usuario)
   end
 
   def buscar_usuario_por_chat_id(chat_id)
-    @repositorio_usuarios.buscar_con_chat_id(chat_id)
+    @clientes.cliente_con_chat_id(chat_id)
   end
 
   def buscar_pelicula_por_identificador(identificador_pelicula)
@@ -106,7 +105,7 @@ class Sistema
   end
 
   def usuarios
-    @repositorio_usuarios.all
+    @clientes.todos
   end
 
   def peliculas

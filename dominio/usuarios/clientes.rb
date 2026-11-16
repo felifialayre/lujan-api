@@ -1,0 +1,25 @@
+require_relative 'usuario'
+
+class Clientes
+  def initialize(repositorio_usuarios)
+    @repositorio_usuarios = repositorio_usuarios
+  end
+
+  def registrar(email, chat_id)
+    usuario = Usuario.new(email, chat_id)
+    @repositorio_usuarios.save(usuario)
+    usuario
+  end
+
+  def cliente_con_chat_id(chat_id)
+    @repositorio_usuarios.buscar_con_chat_id(chat_id)
+  end
+
+  def con_mail(mail)
+    @repositorio_usuarios.buscar_con_email(mail.to_s.strip.downcase)
+  end
+
+  def todos
+    @repositorio_usuarios.all
+  end
+end
