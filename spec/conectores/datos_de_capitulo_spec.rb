@@ -1,5 +1,5 @@
 require 'spec_helper'
-require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
+require_relative '../../conectores/datos_de_capitulo'
 
 describe DatosDeCapitulo do
   it 'deberia exponer identificador y titulo' do

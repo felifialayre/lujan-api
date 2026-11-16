@@ -1,6 +1,6 @@
 require 'spec_helper'
-require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
-require_relative '../../../../dominio/contenidos/series/datos_de_temporada'
+require_relative '../../conectores/datos_de_capitulo'
+require_relative '../../conectores/datos_de_temporada'
 
 describe DatosDeTemporada do
   it 'deberia exponer numero y datos de capitulos' do

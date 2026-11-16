@@ -8,7 +8,7 @@ require_relative './config/middleware'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
-require_relative 'conectores/notificador_telegram'
+Dir[File.join(__dir__, 'conectores', '*.rb')].each { |file| require file }
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze

@@ -1,6 +1,6 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/capitulo'
-require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
+require_relative '../../../../conectores/datos_de_capitulo'
 require_relative '../../../../dominio/contenidos/contenido_visualizable'
 require_relative '../../../../dominio/errores'
 

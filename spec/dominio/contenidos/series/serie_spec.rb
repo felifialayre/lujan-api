@@ -2,9 +2,9 @@ require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/serie'
 require_relative '../../../../dominio/contenidos/series/temporada'
 require_relative '../../../../dominio/contenidos/series/capitulo'
-require_relative '../../../../dominio/contenidos/series/datos_de_serie'
-require_relative '../../../../dominio/contenidos/series/datos_de_temporada'
-require_relative '../../../../dominio/contenidos/series/datos_de_capitulo'
+require_relative '../../../../conectores/datos_de_serie'
+require_relative '../../../../conectores/datos_de_temporada'
+require_relative '../../../../conectores/datos_de_capitulo'
 require_relative '../../../../dominio/errores'
 
 describe Serie do

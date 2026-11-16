@@ -1,6 +1,6 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/peliculas/resultado_lote'
-require_relative '../../../../dominio/contenidos/peliculas/datos_de_pelicula'
+require_relative '../../../../conectores/datos_de_pelicula'
 require_relative '../../../../dominio/contenidos/catalogo_de_visualizables'
 require_relative '../../../../dominio/contenidos/series/capitulo'
 require_relative '../../../../persistencia/repositorio_peliculas'

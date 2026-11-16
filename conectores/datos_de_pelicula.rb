@@ -1,4 +1,4 @@
-require_relative '../../errores'
+require_relative '../dominio/errores'
 
 class DatosDePelicula
   MENSAJE_LOTE_INVALIDO =
