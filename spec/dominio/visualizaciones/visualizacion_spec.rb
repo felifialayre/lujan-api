@@ -13,6 +13,20 @@ describe Visualizacion do
     expect(visualizacion.visualizable).to eq pelicula
   end
 
+  it 'no permite crear una visualizacion sin usuario' do
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
+
+    expect { described_class.new(nil, pelicula) }
+      .to raise_error(ArgumentError, 'El usuario es obligatorio')
+  end
+
+  it 'no permite crear una visualizacion sin visualizable' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+
+    expect { described_class.new(usuario, nil) }
+      .to raise_error(ArgumentError, 'El visualizable es obligatorio')
+  end
+
   it 'deberia nacer pendiente de calificacion' do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
