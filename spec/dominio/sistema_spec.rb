@@ -459,4 +459,11 @@ describe Sistema do
 
     expect(sistema.buscar_visualizacion(42)).to eq visualizacion
   end
+
+  it 'deberia rechazar la busqueda de una visualizacion inexistente' do
+    error = ObjectNotFound.new('Visualizacion', 999)
+    allow(repositorio_visualizaciones).to receive(:find).with(999).and_raise(error)
+
+    expect { sistema.buscar_visualizacion(999) }.to raise_error(VisualizacionInexistente)
+  end
 end

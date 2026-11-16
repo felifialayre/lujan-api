@@ -86,6 +86,8 @@ class Sistema
 
   def buscar_visualizacion(id)
     @repositorio_visualizaciones.find(id)
+  rescue ObjectNotFound
+    raise VisualizacionInexistente, 'Visualizacion inexistente'
   end
 
   def buscar_usuario_por_chat_id(chat_id)

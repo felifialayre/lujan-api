@@ -54,6 +54,7 @@ end
 
 class UsuarioNoRegistrado < StandardError; end
 class VisualizableInexistente < StandardError; end
+class VisualizacionInexistente < StandardError; end
 
 #  ------ Errores de calificación ------
 
