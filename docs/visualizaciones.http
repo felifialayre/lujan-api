@@ -1,92 +1,151 @@
-@urlBase = https://api.9521.com.ar/lujan-test
-@emailRegistrado = registrado.visualizacion@test.com
-@emailNoRegistrado = no-registrado.visualizacion@test.com
-@chatId = 987654321
+# Como probar el registro de visualizaciones
+#
+# Este archivo simula lo que hace la plataforma cuando un usuario termina de
+# ver un contenido: le informa a la API el mail del usuario y el identificador
+# del contenido visto, que puede ser una pelicula o un capitulo de una serie.
+#
+# Los pasos 1 a 3 preparan los datos: una pelicula, una serie con un capitulo
+# y un usuario. El usuario tiene un chat_id inventado, asi que no le llega
+# ningun mensaje por Telegram. Para probar el pedido de calificacion, usar
+# calificaciones.http.
+#
+# 1. Completar las variables de abajo
+#    - @sufijo: se agrega a los identificadores y al mail. Usa uno que no
+#      hayas usado antes (por ejemplo la fecha y un numero).
+#    - @chatId: un chat_id que no este registrado (cualquier numero sirve).
+#
+# 2. Correr t0do el archivo
+#    * RubyMine: boton "Run All Requests in File".
+#
+# 3. Que deberias ver en cada paso
+#    1. 201 con procesadas: 1.
+#    2. 201 con la serie creada.
+#    3. 201 con el usuario creado.
+#    4. 201 con la visualizacion: el usuario y la pelicula vista.
+#    5. 201 con la visualizacion: el usuario y el capitulo visto.
+#    6. 201: el mail con mayusculas se reconoce como el del usuario.
+#    7. 201: el mail con espacios al inicio y al final se reconoce como el
+#       del usuario.
+#    8. 404 con "Visualizable inexistente".
+#    9. 404 con "El usuario no está registrado".
+#    10. 404 con "El usuario no está registrado" (si fallan el usuario y el
+#        contenido, se informa el usuario).
+#
+# A tener en cuenta
+#    - Los identificadores, el mail y el chat_id no se pueden repetir. Para
+#      correr el archivo de nuevo, cambia @sufijo y @chatId.
 
-@identificador = demo-visualizacion-2026-11-11
-@identificadorInexistente = pelicula-inexistente-2026-11-11
+@urlBase = https://api.9521.com.ar/lujan-test
+@sufijo = 2026-11-16-1
+@chatId = 333333333
 
 ###
-# 1. Alta de pelicula
-# Esperado: 201 en la primera ejecucion
-# Si se repite devuelve 409 porque el identificador ya existe
+# 1. Alta de una pelicula
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 2. Alta de una serie con un capitulo
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Breaking Bad",
+  "identificador": "bb-{{sufijo}}",
+  "anio": 2008,
+  "genero": "Drama",
+  "temporadas": [
     {
-      "titulo": "El Señor de los Anillos: la Comunidad del Anillo",
-      "identificador": "{{identificador}}",
-      "anio": 2001,
-      "genero": "fantasía"
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" }
+      ]
     }
   ]
 }
 
 ###
-# 2. Registrar usuario
-# Esperado: 201
+# 3. Registrar usuario
 POST {{urlBase}}/usuarios
 Content-Type: application/json
 
 {
-  "email": "{{emailRegistrado}}",
+  "email": "visualizacion-{{sufijo}}@test.com",
   "chat_id": {{chatId}}
 }
 
 ###
-# 3. Visualizacion de un usuario registrado en una pelicula existente
-# Esperado: 201
+# 4. Visualizacion de una pelicula
 POST {{urlBase}}/visualizaciones
 Content-Type: application/json
 
 {
-  "email": "{{emailRegistrado}}",
-  "identificador": "{{identificador}}"
+  "email": "visualizacion-{{sufijo}}@test.com",
+  "identificador": "matrix-{{sufijo}}"
 }
 
 ###
-# 4. Visualizacion de un usuario registrado en una pelicula inexistente
-# Esperado: 404 con {"error":"Pelicula inexistente"}
+# 5. Visualizacion de un capitulo
 POST {{urlBase}}/visualizaciones
 Content-Type: application/json
 
 {
-  "email": "{{emailRegistrado}}",
-  "identificador": "{{identificadorInexistente}}"
+  "email": "visualizacion-{{sufijo}}@test.com",
+  "identificador": "bb-s01e01-{{sufijo}}"
 }
 
 ###
-# 5. Visualizacion de un usuario no registrado en una pelicula existente
-# Esperado: 404 con {"error":"El usuario no está registrado"}
-# La visualización debe descartarse
+# 6. Visualizacion informada con el mail con mayusculas
 POST {{urlBase}}/visualizaciones
 Content-Type: application/json
 
 {
-  "email": "{{emailNoRegistrado}}",
-  "identificador": "{{identificador}}"
+  "email": "VISUALIZACION-{{sufijo}}@Test.com",
+  "identificador": "matrix-{{sufijo}}"
 }
 
 ###
-# 6. Visualizacion de un usuario no registrado en una pelicula inexistente
-# Esperado: 404 con {"error":"El usuario no está registrado"}
-# La visualización debe descartarse
+# 7. Visualizacion informada con el mail con espacios al inicio y al final
 POST {{urlBase}}/visualizaciones
 Content-Type: application/json
 
 {
-  "email": "{{emailNoRegistrado}}",
-  "identificador": "{{identificadorInexistente}}"
+  "email": "  visualizacion-{{sufijo}}@test.com  ",
+  "identificador": "matrix-{{sufijo}}"
 }
 
 ###
-# 7. Verificar el usuario registrado
-# Esperado: 200
-GET {{urlBase}}/usuarios?chat_id={{chatId}}
+# 8. Visualizacion de un contenido inexistente
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "visualizacion-{{sufijo}}@test.com",
+  "identificador": "inexistente-{{sufijo}}"
+}
 
 ###
-# 8. Verificar la pelicula
-# Esperado: 200
-GET {{urlBase}}/peliculas?identificador={{identificador}}
+# 9. Visualizacion de un usuario no registrado
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "no-registrado-{{sufijo}}@test.com",
+  "identificador": "matrix-{{sufijo}}"
+}
+
+###
+# 10. Visualizacion de un usuario no registrado y un contenido inexistente
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "no-registrado-{{sufijo}}@test.com",
+  "identificador": "inexistente-{{sufijo}}"
+}
