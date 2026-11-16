@@ -11,7 +11,8 @@ Y('existe la película con identificador {string}') do |identificador|
 end
 
 Y('no existe un visualizable con identificador {string}') do |identificador|
-  expect(RepositorioPeliculas.new.buscar_con_identificador(identificador)).to be_nil
+  catalogo = CatalogoDeVisualizables.new(RepositorioPeliculas.new, RepositorioSeries.new)
+  expect(catalogo.buscar_con_identificador(identificador)).to be_nil
 end
 
 Cuando('la plataforma informa que el usuario con mail {string} visualizó el contenido {string}') do |email, identificador|
