@@ -99,6 +99,11 @@ def visualizacion_a_json(visualizacion)
     visualizable: visualizable_a_json(visualizacion.visualizable) }
 end
 
+def visualizacion_con_calificacion_a_json(visualizacion)
+  visualizacion_a_json(visualizacion).merge(calificacion: visualizacion.calificacion,
+                                            estado: visualizacion.estado)
+end
+
 options '*' do
   habilitar_cors(response)
   200
@@ -249,4 +254,16 @@ get '/visualizaciones/pendiente' do
 
   status 200
   json({ id: visualizacion.id })
+end
+
+get '/visualizaciones/:id' do
+  logger.debug("GET /visualizaciones/#{params[:id]}")
+  begin
+    visualizacion = sistema.buscar_visualizacion(params[:id].to_i)
+    status 200
+    json(visualizacion_con_calificacion_a_json(visualizacion))
+  rescue VisualizacionInexistente => e
+    status 404
+    json({ error: e.message })
+  end
 end
