@@ -138,6 +138,14 @@ describe Sistema do
     expect { sistema.buscar_serie_por_identificador('ser-999') }.to raise_error(SerieInexistente)
   end
 
+  it 'deberia devolver todas las series' do
+    series = [Serie.new('Dark', 'ser-001', 2017, 'Misterio', []),
+              Serie.new('1899', 'ser-002', 2022, 'Misterio', [])]
+    allow(repositorio_series).to receive(:all).and_return(series)
+
+    expect(sistema.series).to eq(series)
+  end
+
   it 'deberia devolver todas las peliculas' do
     peliculas = [Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
                  Pelicula.new('Inception', 'nf-0002', 2010, 'Acción')]

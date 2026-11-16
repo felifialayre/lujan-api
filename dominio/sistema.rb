@@ -115,6 +115,10 @@ class Sistema
     @repositorio_peliculas.all
   end
 
+  def series
+    @repositorio_series.all
+  end
+
   private
 
   def ya_respondio?(usuario, visualizable)
