@@ -31,7 +31,6 @@ Característica: Registro de visualizaciones
       Cuando la plataforma informa que el usuario con mail "desconocido@hotmail.com" visualizó el contenido "pel-999"
       Entonces la operación falla por usuario no registrado
 
-  @wip
   Regla: Se registra la visualización de un capítulo existente de un usuario registrado en el bot
     Escenario: RV5 - Se informa que un usuario registrado visualizó un capítulo existente
       Dado que el usuario con mail "juan@gmail.com" está registrado en el bot
