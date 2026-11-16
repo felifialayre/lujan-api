@@ -38,7 +38,6 @@ Característica: Registro de visualizaciones
       Cuando la plataforma informa que el usuario con mail "juan@gmail.com" visualizó el contenido "cap-001-01"
       Entonces la operación es exitosa
 
-  @wip
   Regla: No se registra la visualización de un usuario no registrado en el bot
     Escenario: RV6 - Se informa que un usuario no registrado visualizó un capítulo existente
       Dado que no existe un usuario registrado con el mail "desconocido@hotmail.com"
