@@ -297,6 +297,24 @@ describe Sistema do
     expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
   end
 
+  it 'deberia registrar la visualizacion de un capitulo' do
+    usuario = Usuario.new('juan@test.com', 123, 1)
+    capitulo = Capitulo.new('cap-001-01', 'Capitulo 1')
+    allow(repositorio_usuarios).to receive(:buscar_con_email)
+      .with('juan@test.com').and_return(usuario)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('cap-001-01').and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
+      .with('cap-001-01').and_return(capitulo)
+    preparar_guardado_de_visualizacion
+    allow(notificador).to receive(:pedir_calificacion)
+
+    visualizacion = sistema.registrar_visualizacion('juan@test.com', 'cap-001-01')
+
+    expect(visualizacion.visualizable).to eq capitulo
+    expect(repositorio_visualizaciones).to have_received(:save).with(visualizacion)
+  end
+
   it 'deberia pedir la calificacion de la visualizacion ya persistida' do
     preparar_visualizacion
     pedido_recibido = nil
