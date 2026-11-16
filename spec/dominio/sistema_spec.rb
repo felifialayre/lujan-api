@@ -478,4 +478,11 @@ describe Sistema do
 
     expect(sistema.visualizaciones_de('  Juan@Test.com  ')).to eq [visualizacion]
   end
+
+  it 'deberia devolver una lista vacia de visualizaciones para un mail no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_email).with('nadie@test.com')
+                                                             .and_return(nil)
+
+    expect(sistema.visualizaciones_de('nadie@test.com')).to eq []
+  end
 end

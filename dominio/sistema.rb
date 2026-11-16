@@ -92,6 +92,8 @@ class Sistema
 
   def visualizaciones_de(email)
     usuario = @repositorio_usuarios.buscar_con_email(email.to_s.strip.downcase)
+    return [] if usuario.nil?
+
     @repositorio_visualizaciones.de_usuario(usuario)
   end
 
