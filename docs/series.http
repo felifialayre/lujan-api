@@ -28,6 +28,10 @@
 #    9. 201 con el capitulo agregado a la temporada 2, que se crea.
 #    10. 409 con motivo "capitulo_repetido".
 #    11. 404 con motivo "serie_inexistente".
+#    12. 200 con la lista de series, incluida la del paso 2 (sin temporadas).
+#    13. 200 con la serie del paso 2 y sus temporadas: la 1 con 3 capitulos
+#        (los 2 del alta y el del paso 8) y la 2 con 1 capitulo (el del paso 9).
+#    14. 404 con motivo "serie_inexistente".
 #
 # A tener en cuenta
 #    - Los identificadores de los capitulos no se pueden repetir ni coincidir
@@ -216,3 +220,15 @@ Content-Type: application/json
   "identificador": "inexistente-s01e01-{{sufijo}}",
   "titulo": "Capitulo 1"
 }
+
+###
+# 12. Listar todas las series
+GET {{urlBase}}/series
+
+###
+# 13. Ver una serie con sus temporadas y capitulos
+GET {{urlBase}}/series/bb-{{sufijo}}
+
+###
+# 14. Ver una serie inexistente
+GET {{urlBase}}/series/inexistente-{{sufijo}}
