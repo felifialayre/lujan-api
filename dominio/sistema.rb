@@ -1,6 +1,7 @@
 require_relative 'contenidos/peliculas/peliculas'
 require_relative 'contenidos/peliculas/resultado_lote'
 require_relative 'contenidos/series/serie'
+require_relative 'contenidos/series/series'
 require_relative 'contenidos/catalogo_de_visualizables'
 require_relative 'errores'
 require_relative 'usuarios/clientes'
@@ -12,7 +13,7 @@ class Sistema
                  repositorio_visualizaciones, notificador)
     @clientes = Clientes.new(repositorio_usuarios)
     @peliculas = Peliculas.new(repositorio_peliculas)
-    @repositorio_series = repositorio_series
+    @series = Series.new(repositorio_series)
     @repositorio_visualizaciones = repositorio_visualizaciones
     @notificador = notificador
     @catalogo = CatalogoDeVisualizables.new(repositorio_peliculas, repositorio_series)
@@ -30,11 +31,11 @@ class Sistema
 
   def registrar_serie(datos)
     serie = Serie.desde_datos(datos)
-    existente = @repositorio_series.buscar_con_identificador(serie.identificador)
+    existente = @series.serie_con_identificador(serie.identificador)
     raise IdentificadorExistente unless existente.nil?
 
     @catalogo.validar_capitulos_disponibles(serie.identificadores_de_capitulos)
-    @repositorio_series.save(serie)
+    @series.guardar(serie)
     serie
   end
 
@@ -43,7 +44,7 @@ class Sistema
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     serie.agregar_capitulo(numero_temporada, capitulo)
     @catalogo.validar_capitulos_disponibles([capitulo.identificador])
-    @repositorio_series.save(serie)
+    @series.guardar(serie)
     capitulo
   end
 
@@ -102,7 +103,7 @@ class Sistema
   end
 
   def buscar_serie_por_identificador(identificador_serie)
-    @repositorio_series.buscar_con_identificador(identificador_serie) || raise(SerieInexistente)
+    @series.serie_con_identificador(identificador_serie) || raise(SerieInexistente)
   end
 
   def usuarios
@@ -114,7 +115,7 @@ class Sistema
   end
 
   def series
-    @repositorio_series.all
+    @series.todas
   end
 
   private

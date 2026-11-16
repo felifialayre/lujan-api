@@ -1,0 +1,17 @@
+class Series
+  def initialize(repositorio_series)
+    @repositorio_series = repositorio_series
+  end
+
+  def guardar(serie)
+    @repositorio_series.save(serie)
+  end
+
+  def serie_con_identificador(identificador)
+    @repositorio_series.buscar_con_identificador(identificador)
+  end
+
+  def todas
+    @repositorio_series.all
+  end
+end
