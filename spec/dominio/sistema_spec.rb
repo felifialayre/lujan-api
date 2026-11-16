@@ -451,4 +451,12 @@ describe Sistema do
 
     expect(visualizacion.usuario.email).to eq 'juan@test.com'
   end
+
+  it 'deberia buscar una visualizacion por su id' do
+    visualizacion = Visualizacion.new(Usuario.new('juan@test.com', 123, 1),
+                                      Pelicula.new('Matrix', 'pel-001', 1999, 'Accion', 2), 42)
+    allow(repositorio_visualizaciones).to receive(:find).with(42).and_return(visualizacion)
+
+    expect(sistema.buscar_visualizacion(42)).to eq visualizacion
+  end
 end

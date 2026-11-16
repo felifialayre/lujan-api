@@ -84,6 +84,10 @@ class Sistema
     end
   end
 
+  def buscar_visualizacion(id)
+    @repositorio_visualizaciones.find(id)
+  end
+
   def buscar_usuario_por_chat_id(chat_id)
     @repositorio_usuarios.buscar_con_chat_id(chat_id)
   end
