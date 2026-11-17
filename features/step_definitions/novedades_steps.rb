@@ -5,12 +5,6 @@ def fijar_fecha(fecha)
   @proveedor_de_fecha.hoy = Date.parse(fecha)
 end
 
-def cargar_el(fecha)
-  fijar_fecha(fecha)
-  yield
-  fijar_fecha(@hoy)
-end
-
 def identificador_de(titulo)
   titulo.downcase.gsub(/[^a-z0-9]+/, '-')
 end
@@ -36,7 +30,7 @@ def capitulos_de(identificador, numero, cantidad)
   end
 end
 
-def alta_de_serie(titulo, genero, cantidad_de_temporadas, capitulos_por_temporada)
+def alta_de_serie(titulo, genero, fecha, cantidad_de_temporadas, capitulos_por_temporada)
   identificador = identificador_de(titulo)
   temporadas = (1..cantidad_de_temporadas).map do |numero|
     { numero: numero, capitulos: capitulos_de(identificador, numero, capitulos_por_temporada) }
@@ -44,12 +38,30 @@ def alta_de_serie(titulo, genero, cantidad_de_temporadas, capitulos_por_temporad
   post_json '/series', { identificador: identificador, titulo: titulo, anio: '2017',
                          genero: genero, temporadas: temporadas }
   expect(last_response.status).to eq 201
+  fechar_serie(identificador, fecha)
 end
 
-def agregar_capitulo_a(titulo, identificador_capitulo, numero_de_temporada)
+def fechar_serie(identificador, fecha)
+  repositorio = RepositorioSeries.new
+  serie = repositorio.buscar_con_identificador(identificador)
+  serie.created_on = Date.parse(fecha)
+  serie.capitulos.each { |capitulo| capitulo.created_on = Date.parse(fecha) }
+  repositorio.save(serie)
+end
+
+def agregar_capitulo_a(titulo, identificador_capitulo, numero_de_temporada, fecha)
   ruta = "/series/#{identificador_de(titulo)}/temporadas/#{numero_de_temporada}/capitulos"
   post_json ruta, { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
   expect(last_response.status).to eq 201
+  fechar_capitulo(identificador_de(titulo), identificador_capitulo, fecha)
+end
+
+def fechar_capitulo(identificador_serie, identificador_capitulo, fecha)
+  repositorio = RepositorioSeries.new
+  serie = repositorio.buscar_con_identificador(identificador_serie)
+  capitulo = serie.capitulos.find { |uno| uno.identificador == identificador_capitulo }
+  capitulo.created_on = Date.parse(fecha)
+  repositorio.save(serie)
 end
 
 def novedades
@@ -61,7 +73,6 @@ def novedad(titulo)
 end
 
 Dado('que hoy es {string}') do |fecha|
-  @hoy = fecha
   fijar_fecha(fecha)
 end
 
@@ -70,11 +81,11 @@ Dado('existe la película {string} de género {string} cargada el {string}') do 
 end
 
 Dado('existe la serie {string} de género {string} cargada el {string} con {int} temporada/temporadas de {int} capítulos') do |titulo, genero, fecha, temporadas, capitulos|
-  cargar_el(fecha) { alta_de_serie(titulo, genero, temporadas, capitulos) }
+  alta_de_serie(titulo, genero, fecha, temporadas, capitulos)
 end
 
 Dado('se le agregó a la serie {string} el capítulo {string} en la temporada {int} el {string}') do |titulo, identificador, temporada, fecha|
-  cargar_el(fecha) { agregar_capitulo_a(titulo, identificador, temporada) }
+  agregar_capitulo_a(titulo, identificador, temporada, fecha)
 end
 
 Dado('no hay contenidos cargados') do
