@@ -1,0 +1,32 @@
+class Calificacion
+  PENDIENTE = 'pendiente'.freeze
+  CALIFICADA = 'calificada'.freeze
+  DESCARTADA = 'descartada'.freeze
+  SIN_CALIFICAR = 'no'.freeze
+
+  def self.desde_respuesta(respuesta)
+    return Descartada.new if respuesta == SIN_CALIFICAR
+
+    Calificada.new(respuesta)
+  end
+
+  def self.desde(nombre, puntaje)
+    case nombre
+    when CALIFICADA then Calificada.new(puntaje)
+    when DESCARTADA then Descartada.new
+    else Pendiente.new
+    end
+  end
+
+  def nombre
+    raise 'Subclass must implement'
+  end
+
+  def respondida?
+    raise 'Subclass must implement'
+  end
+
+  def puntaje
+    nil
+  end
+end
