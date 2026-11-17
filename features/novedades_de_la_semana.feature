@@ -104,7 +104,7 @@ Característica: US07 - Novedades de la semana
       Y no se le muestran novedades
 
   Regla: Cada novedad se le ofrece al cliente como una opción que puede elegir para ver más detalles
-    @wip
+
     Escenario: NS12 - Cada novedad se puede elegir para ver sus detalles
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Matrix" de género "Ciencia ficción" cargada el "2026-11-12"
