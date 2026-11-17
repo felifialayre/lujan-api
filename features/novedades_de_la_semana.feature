@@ -46,7 +46,7 @@ Característica: US07 - Novedades de la semana
       Cuando el cliente consulta las novedades
       Entonces se le muestra 1 novedad
       Y se le muestra la novedad "Dark" de tipo "Serie" y género "Misterio"
-    @wip
+
     Escenario: NS6 - Se muestra una miniserie cargada en los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la serie "Gambito de dama" de género "Drama" cargada el "2026-11-12" con 1 temporada de 7 capítulos
