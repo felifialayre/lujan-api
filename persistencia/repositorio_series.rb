@@ -56,8 +56,10 @@ class RepositorioSeries < AbstractRepository
     end
   end
 
-  def cargar_capitulo(capitulo)
-    Capitulo.new(capitulo[:identificador], capitulo[:titulo])
+  def cargar_capitulo(registro)
+    capitulo = Capitulo.new(registro[:identificador], registro[:titulo])
+    capitulo.created_on = registro[:created_on]
+    capitulo
   end
 
   def guardar_capitulos(serie)
@@ -68,7 +70,7 @@ class RepositorioSeries < AbstractRepository
                               numero_temporada: temporada.numero,
                               identificador: capitulo.identificador,
                               titulo: capitulo.titulo,
-                              created_on: Date.today)
+                              created_on: capitulo.created_on || Date.today)
       end
     end
   end

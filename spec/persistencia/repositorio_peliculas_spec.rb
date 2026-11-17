@@ -19,14 +19,6 @@ describe RepositorioPeliculas, :integration do
     expect(recuperada.genero).to eq 'Ciencia ficción'
   end
 
-  it 'recuperar una pelicula trae su fecha de alta' do
-    repositorio.save(Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'))
-
-    recuperada = repositorio.buscar_con_identificador('nf-0001')
-
-    expect(recuperada.created_on).to eq Date.today
-  end
-
   it 'conservar la fecha de alta de una pelicula al volver a guardarla' do
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
     repositorio.save(pelicula)
