@@ -14,6 +14,7 @@ require_relative '../../conectores/datos_de_capitulo'
 require_relative '../../persistencia/repositorio_series'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../persistencia/repositorio_visualizaciones'
+require_relative '../../persistencia/repositorios'
 require_relative '../../dominio/calificaciones/notificador'
 
 describe Sistema do
@@ -22,10 +23,11 @@ describe Sistema do
   let(:repositorio_series) { instance_double(RepositorioSeries) }
   let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
   let(:notificador) { instance_double(Notificador) }
-  let(:sistema) do
-    described_class.new(repositorio_usuarios, repositorio_peliculas, repositorio_series,
-                        repositorio_visualizaciones, notificador)
+  let(:repositorios) do
+    Repositorios.new(repositorio_usuarios, repositorio_peliculas,
+                     repositorio_series, repositorio_visualizaciones)
   end
+  let(:sistema) { described_class.new(repositorios, notificador) }
 
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)

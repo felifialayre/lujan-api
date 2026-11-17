@@ -3,11 +3,10 @@ require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizaciones'
 
 class Sistema
-  def initialize(repositorio_usuarios, repositorio_peliculas, repositorio_series,
-                 repositorio_visualizaciones, notificador)
-    @clientes = Clientes.new(repositorio_usuarios)
-    @catalogo = Catalogo.desde_repositorios(repositorio_peliculas, repositorio_series)
-    @visualizaciones = Visualizaciones.new(repositorio_visualizaciones, @clientes,
+  def initialize(repositorios, notificador)
+    @clientes = Clientes.new(repositorios.usuarios)
+    @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series)
+    @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador)
   end
 

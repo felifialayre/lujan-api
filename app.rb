@@ -23,8 +23,9 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                            RepositorioSeries.new, RepositorioVisualizaciones.new,
+  repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
+                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
+  set :sistema, Sistema.new(repositorios,
                             NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)))
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')

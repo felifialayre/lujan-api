@@ -27,9 +27,9 @@ Before do
   RepositorioPeliculas.new.delete_all
 
   @notificador = NotificadorEnMemoria.new
-  Sinatra::Application.set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                                                 RepositorioSeries.new,
-                                                 RepositorioVisualizaciones.new, @notificador)
+  repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
+                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
+  Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador)
 end
 
 After do |_scenario|
