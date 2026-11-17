@@ -102,7 +102,9 @@ def temporada_a_json(temporada)
 end
 
 def serie_con_temporadas_a_json(serie)
-  serie_con_tipo_a_json(serie).merge(temporadas: serie.temporadas.map { |temp| temporada_a_json(temp) })
+  serie_con_tipo_a_json(serie).merge(temporadas: serie.temporadas.map do |temp|
+    temporada_a_json(temp)
+  end)
 end
 
 def visualizable_a_json(visualizable)
