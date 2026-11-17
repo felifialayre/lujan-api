@@ -75,7 +75,7 @@ Característica: US07 - Novedades de la semana
       Y no se le muestra la novedad "Dark"
 
   Regla: Si no hay contenidos cargados en los últimos 7 días, se le muestra el contenido más reciente del catálogo
-    @wip
+
     Escenario: NS9 - Solo hay contenidos cargados hace más de 7 días y se muestra el más reciente
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Alien" de género "Terror" cargada el "2026-11-01"
