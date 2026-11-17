@@ -1,13 +1,19 @@
 require_relative 'contenidos/catalogo'
 require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizaciones'
+require_relative 'novedades/novedades'
 
 class Sistema
-  def initialize(repositorios, notificador)
+  def initialize(repositorios, notificador, proveedor_de_fecha)
     @clientes = Clientes.new(repositorios.usuarios)
     @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series)
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador)
+    @novedades = Novedades.new(@catalogo, proveedor_de_fecha)
+  end
+
+  def novedades
+    @novedades.de_la_semana
   end
 
   def crear_usuario(email, chat_id)

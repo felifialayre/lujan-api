@@ -26,7 +26,8 @@ configure do
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
                                   RepositorioSeries.new, RepositorioVisualizaciones.new)
   set :sistema, Sistema.new(repositorios,
-                            NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)))
+                            NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)),
+                            ProveedorDeFechaDelSistema.new)
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end

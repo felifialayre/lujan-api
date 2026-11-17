@@ -16,6 +16,7 @@ require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorios'
 require_relative '../../dominio/calificaciones/notificador'
+require_relative '../../doubles/proveedor_de_fecha_fijo'
 
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
@@ -23,11 +24,21 @@ describe Sistema do
   let(:repositorio_series) { instance_double(RepositorioSeries) }
   let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
   let(:notificador) { instance_double(Notificador) }
+  let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 15)) }
   let(:repositorios) do
     Repositorios.new(repositorio_usuarios, repositorio_peliculas,
                      repositorio_series, repositorio_visualizaciones)
   end
-  let(:sistema) { described_class.new(repositorios, notificador) }
+  let(:sistema) { described_class.new(repositorios, notificador, proveedor_de_fecha) }
+
+  it 'deberia devolver las novedades de la semana' do
+    pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    pelicula.created_on = Date.new(2026, 11, 12)
+    allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
+    allow(repositorio_series).to receive(:all).and_return([])
+
+    expect(sistema.novedades).to eq [pelicula]
+  end
 
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)

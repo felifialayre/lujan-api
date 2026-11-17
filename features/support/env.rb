@@ -5,6 +5,7 @@ require 'rspec/expectations'
 require_relative '../../app.rb'
 require 'faraday'
 require_relative '../../doubles/notificador_en_memoria'
+require_relative '../../doubles/proveedor_de_fecha_fijo'
 
 DB = Configuration.db
 Sequel.extension :migration
@@ -27,9 +28,10 @@ Before do
   RepositorioPeliculas.new.delete_all
 
   @notificador = NotificadorEnMemoria.new
+  @proveedor_de_fecha = ProveedorDeFechaFijo.new(Date.today)
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
                                   RepositorioSeries.new, RepositorioVisualizaciones.new)
-  Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador)
+  Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador, @proveedor_de_fecha)
 end
 
 After do |_scenario|
