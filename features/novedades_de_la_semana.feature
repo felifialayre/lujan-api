@@ -39,7 +39,7 @@ Característica: US07 - Novedades de la semana
       Y se le muestra la novedad "Matrix" de tipo "Película" y género "Ciencia ficción"
       Y se le muestra la novedad "Dark" de tipo "Serie" y género "Misterio"
       Y se le muestra la novedad "Up" de tipo "Película" y género "Animación"
-    @wip
+
     Escenario: NS5 - Se muestra una serie cargada en los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la serie "Dark" de género "Misterio" cargada el "2026-11-12" con 2 temporadas de 5 capítulos
