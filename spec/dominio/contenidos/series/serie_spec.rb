@@ -30,6 +30,14 @@ describe Serie do
     expect(serie.cantidad_de_capitulos).to eq 3
   end
 
+  it 'su novedad es de la fecha en que se cargo' do
+    temporada = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
+    serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio', [temporada])
+    serie.created_on = Date.new(2026, 10, 20)
+
+    expect(serie.fecha_de_novedad).to eq Date.new(2026, 10, 20)
+  end
+
   it 'deberia agregar un capitulo a una de sus temporadas' do
     primero = Capitulo.new('ser-001-t1-c1', 'Capitulo 1')
     segundo = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')

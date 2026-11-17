@@ -44,6 +44,10 @@ class Serie
     temporadas.sum(&:cant_capitulos)
   end
 
+  def fecha_de_novedad
+    created_on
+  end
+
   def miniserie?
     temporadas.size == 1 && cantidad_de_capitulos <= MAXIMO_CAPITULOS_MINISERIE
   end
