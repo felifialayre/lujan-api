@@ -28,7 +28,7 @@ Característica: US07 - Novedades de la semana
       Y existe la película "Up" de género "Animación" cargada el "2026-11-08"
       Cuando el cliente consulta las novedades
       Entonces se le muestra la novedad "Up" de tipo "Película" y género "Animación"
-    @wip
+
     Escenario: NS4 - Se muestran todas las novedades de los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Matrix" de género "Ciencia ficción" cargada el "2026-11-12"
