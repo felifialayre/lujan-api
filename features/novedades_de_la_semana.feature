@@ -86,7 +86,7 @@ Característica: US07 - Novedades de la semana
       Y no se le muestra la novedad "Dark"
 
   Regla: Si el catálogo está vacío no hay nada para mostrar y se le informa al cliente
-    @wip
+
     Escenario: NS10 - No hay ningún contenido cargado y se informa que no hay novedades
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y no hay contenidos cargados
