@@ -19,6 +19,15 @@ describe RepositorioPeliculas, :integration do
     expect(recuperada.genero).to eq 'Ciencia ficción'
   end
 
+  it 'guardar una pelicula nueva con la fecha de carga que trae' do
+    pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    pelicula.cargada_el(Date.new(2026, 11, 1))
+
+    repositorio.save(pelicula)
+
+    expect(repositorio.find(pelicula.id).created_on).to eq Date.new(2026, 11, 1)
+  end
+
   it 'conservar la fecha de alta de una pelicula al volver a guardarla' do
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
     repositorio.save(pelicula)
