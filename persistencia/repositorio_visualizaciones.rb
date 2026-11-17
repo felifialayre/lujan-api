@@ -27,7 +27,7 @@ class RepositorioVisualizaciones < AbstractRepository
 
   def pendientes_de(usuario)
     pendientes = dataset.where(usuario_id: usuario.id,
-                               estado_calificacion: Visualizacion::PENDIENTE)
+                               estado_calificacion: Calificacion::PENDIENTE)
     load_collection pendientes.reverse(:id).all
   end
 
@@ -36,8 +36,8 @@ class RepositorioVisualizaciones < AbstractRepository
   def load_object(a_hash)
     usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
     visualizable = buscar_visualizable(a_hash[:identificador_visualizable])
-    Visualizacion.new(usuario, visualizable, a_hash[:id], a_hash[:calificacion],
-                      estado: a_hash[:estado_calificacion])
+    calificacion = Calificacion.desde(a_hash[:estado_calificacion], a_hash[:calificacion])
+    Visualizacion.new(usuario, visualizable, a_hash[:id], calificacion)
   end
 
   def buscar_visualizable(identificador)

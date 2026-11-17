@@ -90,9 +90,10 @@ describe Visualizacion do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
 
-    visualizacion = described_class.new(usuario, pelicula, 10, 4, estado: 'calificada')
+    visualizacion = described_class.new(usuario, pelicula, 10, Calificada.new(4))
 
     expect(visualizacion.estado).to eq 'calificada'
+    expect(visualizacion.calificacion).to eq 4
   end
 
   it 'deberia rechazar una respuesta mayor a 5' do

@@ -68,7 +68,7 @@ Entonces('la calificación se registra de forma exitosa') do
   expect(last_response.status).to eq 200
   visualizacion = buscar_visualizacion
 
-  expect(visualizacion.estado).to eq Visualizacion::CALIFICADA
+  expect(visualizacion.estado).to eq Calificacion::CALIFICADA
   expect(visualizacion.calificacion).to eq @valor_elegido
 end
 
@@ -76,7 +76,7 @@ Entonces('la calificación se descarta') do
   expect(last_response.status).to eq 200
   visualizacion = buscar_visualizacion
 
-  expect(visualizacion.estado).to eq Visualizacion::DESCARTADA
+  expect(visualizacion.estado).to eq Calificacion::DESCARTADA
   expect(visualizacion.calificacion).to be_nil
 end
 
@@ -88,10 +88,10 @@ Y('queda registrada la opción {string}') do |etiqueta|
   visualizacion = buscar_visualizacion
 
   if etiqueta == 'No calificar'
-    expect(visualizacion.estado).to eq Visualizacion::DESCARTADA
+    expect(visualizacion.estado).to eq Calificacion::DESCARTADA
     expect(visualizacion.calificacion).to be_nil
   else
-    expect(visualizacion.estado).to eq Visualizacion::CALIFICADA
+    expect(visualizacion.estado).to eq Calificacion::CALIFICADA
     expect(visualizacion.calificacion).to eq PedidoDeCalificacion::OPCIONES.fetch(etiqueta)
   end
 end
@@ -103,6 +103,6 @@ end
 Y('el contenido sigue pendiente de calificación') do
   visualizacion = buscar_visualizacion
 
-  expect(visualizacion.estado).to eq Visualizacion::PENDIENTE
+  expect(visualizacion.estado).to eq Calificacion::PENDIENTE
   expect(visualizacion.calificacion).to be_nil
 end

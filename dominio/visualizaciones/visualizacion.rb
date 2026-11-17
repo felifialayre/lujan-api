@@ -1,45 +1,47 @@
 require_relative '../errores'
+require_relative '../calificaciones/calificacion'
+require_relative '../calificaciones/pendiente'
+require_relative '../calificaciones/calificada'
+require_relative '../calificaciones/descartada'
 
 class Visualizacion
-  PENDIENTE = 'pendiente'.freeze
-  CALIFICADA = 'calificada'.freeze
-  DESCARTADA = 'descartada'.freeze
-  SIN_CALIFICAR = 'no'.freeze
   MENSAJE_USUARIO_OBLIGATORIO = 'El usuario es obligatorio'.freeze
   MENSAJE_VISUALIZABLE_OBLIGATORIO = 'El visualizable es obligatorio'.freeze
 
-  attr_reader :usuario, :visualizable, :calificacion, :estado, :created_on, :updated_on
+  attr_reader :usuario, :visualizable, :created_on, :updated_on
   attr_accessor :id
 
-  def initialize(usuario, visualizable, id = nil, calificacion = nil, estado: PENDIENTE)
+  def initialize(usuario, visualizable, id = nil, calificacion = Pendiente.new)
     validar_presencia(usuario, MENSAJE_USUARIO_OBLIGATORIO)
     validar_presencia(visualizable, MENSAJE_VISUALIZABLE_OBLIGATORIO)
     @usuario = usuario
     @visualizable = visualizable
     @id = id
     @calificacion = calificacion
-    @estado = estado
   end
 
   def calificar(puntaje)
-    @calificacion = puntaje
-    @estado = CALIFICADA
+    @calificacion = Calificada.new(puntaje)
   end
 
   def descartar_calificacion
-    @calificacion = nil
-    @estado = DESCARTADA
+    @calificacion = Descartada.new
   end
 
   def registrar_calificacion(respuesta)
-    return descartar_calificacion if respuesta == SIN_CALIFICAR
-    raise ErrorDeCalificacion unless (1..5).cover?(respuesta)
+    @calificacion = Calificacion.desde_respuesta(respuesta)
+  end
 
-    calificar(respuesta)
+  def calificacion
+    @calificacion.puntaje
+  end
+
+  def estado
+    @calificacion.nombre
   end
 
   def respondida?
-    estado != PENDIENTE
+    @calificacion.respondida?
   end
 
   private
