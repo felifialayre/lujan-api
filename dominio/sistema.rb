@@ -9,11 +9,11 @@ class Sistema
     @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series)
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador)
-    @novedades = Novedades.new(@catalogo, proveedor_de_fecha)
+    @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
   end
 
-  def novedades
-    @novedades.recientes
+  def novedades(chat_id)
+    @novedades.recientes(chat_id)
   end
 
   def crear_usuario(email, chat_id)

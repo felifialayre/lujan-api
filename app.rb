@@ -268,8 +268,12 @@ end
 
 get '/novedades' do
   logger.debug("GET /novedades: #{params}")
+  novedades = sistema.novedades(params[:chat_id].to_i)
   status 200
-  json({ novedades: sistema.novedades.map { |novedad| novedad_a_json(novedad) } })
+  json({ novedades: novedades.map { |novedad| novedad_a_json(novedad) } })
+rescue UsuarioNoRegistrado => e
+  status 404
+  json({ error: e.message })
 end
 
 post '/visualizaciones' do

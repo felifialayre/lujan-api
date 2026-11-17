@@ -31,13 +31,15 @@ describe Sistema do
   end
   let(:sistema) { described_class.new(repositorios, notificador, proveedor_de_fecha) }
 
-  it 'deberia devolver las novedades de la semana' do
+  it 'deberia devolver las novedades de la semana a un cliente registrado' do
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
     pelicula.created_on = Date.new(2026, 11, 12)
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id)
+      .with(123).and_return(Usuario.new('juan@test.com', 123))
     allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
     allow(repositorio_series).to receive(:all).and_return([])
 
-    expect(sistema.novedades).to eq [pelicula]
+    expect(sistema.novedades(123)).to eq [pelicula]
   end
 
   it 'deberia buscar un usuario por chat_id' do
