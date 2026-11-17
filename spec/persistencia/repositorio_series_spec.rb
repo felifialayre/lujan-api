@@ -54,15 +54,17 @@ describe RepositorioSeries, :integration do
   it 'conserva la fecha de alta de los capitulos viejos al agregar uno nuevo' do
     repositorio.save(crear_serie)
     serie = repositorio.buscar_con_identificador('ser-001')
-    serie.temporadas.first.capitulos.first.created_on = Date.new(2020, 1, 15)
+    serie.temporadas.first.capitulos.first.cargado_el(Date.new(2020, 1, 15))
     repositorio.save(serie)
 
-    serie.agregar_capitulo(1, Capitulo.new('ser-001-t1-c2', 'Capitulo 2'))
+    capitulo_nuevo = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
+    capitulo_nuevo.cargado_el(Date.new(2026, 11, 10))
+    serie.agregar_capitulo(1, capitulo_nuevo)
     repositorio.save(serie)
 
     capitulos = repositorio.buscar_con_identificador('ser-001').temporadas.first.capitulos
     expect(capitulos.first.created_on).to eq Date.new(2020, 1, 15)
-    expect(capitulos.last.created_on).not_to be_nil
+    expect(capitulos.last.created_on).to eq Date.new(2026, 11, 10)
   end
 
   it 'guarda un capitulo agregado a una serie ya guardada' do

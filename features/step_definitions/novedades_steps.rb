@@ -5,6 +5,13 @@ def fijar_fecha(fecha)
   @proveedor_de_fecha.hoy = Date.parse(fecha)
 end
 
+def cargado_el(fecha)
+  hoy = @proveedor_de_fecha.hoy
+  fijar_fecha(fecha)
+  yield
+  @proveedor_de_fecha.hoy = hoy
+end
+
 def identificador_de(titulo)
   titulo.downcase.gsub(/[^a-z0-9]+/, '-')
 end
@@ -12,16 +19,10 @@ end
 def alta_de_pelicula(titulo, genero, fecha)
   pelicula = { titulo: titulo, identificador: identificador_de(titulo),
                anio: 1999, genero: genero }
-  post_json '/peliculas', { peliculas: [pelicula] }
-  expect(last_response.status).to eq 201
-  fechar_pelicula(identificador_de(titulo), fecha)
-end
-
-def fechar_pelicula(identificador, fecha)
-  repositorio = RepositorioPeliculas.new
-  pelicula = repositorio.buscar_con_identificador(identificador)
-  pelicula.created_on = Date.parse(fecha)
-  repositorio.save(pelicula)
+  cargado_el(fecha) do
+    post_json '/peliculas', { peliculas: [pelicula] }
+    expect(last_response.status).to eq 201
+  end
 end
 
 def capitulos_de(identificador, numero, cantidad)
@@ -35,33 +36,19 @@ def alta_de_serie(titulo, genero, fecha, cantidad_de_temporadas, capitulos_por_t
   temporadas = (1..cantidad_de_temporadas).map do |numero|
     { numero: numero, capitulos: capitulos_de(identificador, numero, capitulos_por_temporada) }
   end
-  post_json '/series', { identificador: identificador, titulo: titulo, anio: '2017',
-                         genero: genero, temporadas: temporadas }
-  expect(last_response.status).to eq 201
-  fechar_serie(identificador, fecha)
-end
-
-def fechar_serie(identificador, fecha)
-  repositorio = RepositorioSeries.new
-  serie = repositorio.buscar_con_identificador(identificador)
-  serie.created_on = Date.parse(fecha)
-  serie.capitulos.each { |capitulo| capitulo.created_on = Date.parse(fecha) }
-  repositorio.save(serie)
+  cargado_el(fecha) do
+    post_json '/series', { identificador: identificador, titulo: titulo, anio: '2017',
+                           genero: genero, temporadas: temporadas }
+    expect(last_response.status).to eq 201
+  end
 end
 
 def agregar_capitulo_a(titulo, identificador_capitulo, numero_de_temporada, fecha)
   ruta = "/series/#{identificador_de(titulo)}/temporadas/#{numero_de_temporada}/capitulos"
-  post_json ruta, { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
-  expect(last_response.status).to eq 201
-  fechar_capitulo(identificador_de(titulo), identificador_capitulo, fecha)
-end
-
-def fechar_capitulo(identificador_serie, identificador_capitulo, fecha)
-  repositorio = RepositorioSeries.new
-  serie = repositorio.buscar_con_identificador(identificador_serie)
-  capitulo = serie.capitulos.find { |uno| uno.identificador == identificador_capitulo }
-  capitulo.created_on = Date.parse(fecha)
-  repositorio.save(serie)
+  cargado_el(fecha) do
+    post_json ruta, { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
+    expect(last_response.status).to eq 201
+  end
 end
 
 def novedades

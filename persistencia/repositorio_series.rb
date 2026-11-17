@@ -74,7 +74,7 @@ class RepositorioSeries < AbstractRepository
                               numero_temporada: temporada.numero,
                               identificador: capitulo.identificador,
                               titulo: capitulo.titulo,
-                              created_on: capitulo.created_on || Date.today)
+                              created_on: capitulo.created_on)
       end
     end
   end
