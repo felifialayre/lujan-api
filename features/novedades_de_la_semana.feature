@@ -55,7 +55,7 @@ Característica: US07 - Novedades de la semana
       Y se le muestra la novedad "Gambito de dama" de tipo "Miniserie" y género "Drama"
 
   Regla: Un capítulo agregado en los últimos 7 días a una serie o miniserie cuenta como novedad de la (mini)serie
-    @wip
+
     Escenario: NS7 - Se muestra como novedad una serie a la que se le agregó un capítulo en los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la serie "Dark" de género "Misterio" cargada el "2026-10-20" con 2 temporadas de 5 capítulos
