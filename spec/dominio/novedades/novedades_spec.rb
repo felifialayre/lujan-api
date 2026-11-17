@@ -36,7 +36,7 @@ describe Novedades do
     serie = serie_cargada_el(Date.new(2026, 11, 14))
     catalogo_con(peliculas: [pelicula], series: [serie])
 
-    expect(novedades.de_la_semana).to eq [pelicula, serie]
+    expect(novedades.recientes).to eq [pelicula, serie]
   end
 
   it 'deja afuera el contenido cargado hace mas de 7 dias' do
@@ -44,13 +44,21 @@ describe Novedades do
     alien = pelicula_cargada_el(Date.new(2026, 11, 1))
     catalogo_con(peliculas: [matrix, alien])
 
-    expect(novedades.de_la_semana).to eq [matrix]
+    expect(novedades.recientes).to eq [matrix]
   end
 
   it 'incluye el contenido cargado hace exactamente 7 dias' do
     up = pelicula_cargada_el(Date.new(2026, 11, 8))
     catalogo_con(peliculas: [up])
 
-    expect(novedades.de_la_semana).to eq [up]
+    expect(novedades.recientes).to eq [up]
+  end
+
+  it 'si no hay contenido de la semana devuelve el mas reciente del catalogo' do
+    alien = pelicula_cargada_el(Date.new(2026, 11, 1))
+    dark = serie_cargada_el(Date.new(2026, 10, 20))
+    catalogo_con(peliculas: [alien], series: [dark])
+
+    expect(novedades.recientes).to eq [alien]
   end
 end

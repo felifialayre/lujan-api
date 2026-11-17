@@ -13,7 +13,7 @@ class Sistema
   end
 
   def novedades
-    @novedades.de_la_semana
+    @novedades.recientes
   end
 
   def crear_usuario(email, chat_id)
