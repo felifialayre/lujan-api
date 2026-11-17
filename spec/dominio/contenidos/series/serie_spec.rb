@@ -95,6 +95,12 @@ describe Serie do
 
       expect(serie.miniserie?).to be false
     end
+
+    it 'deberia tener tipo miniserie si es una miniserie' do
+      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 8)])
+
+      expect(serie.tipo).to eq :miniserie
+    end
   end
 
   describe 'validaciones de campos' do

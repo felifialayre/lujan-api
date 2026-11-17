@@ -48,6 +48,10 @@ class Serie
     temporadas.size == 1 && cantidad_de_capitulos <= MAXIMO_CAPITULOS_MINISERIE
   end
 
+  def tipo
+    miniserie? ? :miniserie : :serie
+  end
+
   private
 
   def validar_presencia(*campos)
