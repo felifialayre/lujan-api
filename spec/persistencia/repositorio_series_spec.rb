@@ -32,6 +32,15 @@ describe RepositorioSeries, :integration do
     expect(recuperada.temporadas.last.numero).to eq 2
   end
 
+  it 'guarda una serie nueva con la fecha de carga que trae' do
+    serie = crear_serie
+    serie.cargada_el(Date.new(2026, 11, 1))
+
+    repositorio.save(serie)
+
+    expect(repositorio.find(serie.id).created_on).to eq Date.new(2026, 11, 1)
+  end
+
   it 'busca una serie por su identificador' do
     repositorio.save(crear_serie)
 
