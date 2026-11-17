@@ -3,6 +3,7 @@ require_relative '../../errores'
 
 class Pelicula < ContenidoVisualizable
   ANIO_MINIMO = 1800
+  TIPO = 'Película'.freeze
   ANIO_MAXIMO = Time.now.year
 
   attr_reader :titulo, :identificador, :anio, :genero
@@ -24,6 +25,10 @@ class Pelicula < ContenidoVisualizable
 
   def fecha_de_novedad
     created_on
+  end
+
+  def tipo
+    TIPO
   end
 
   private

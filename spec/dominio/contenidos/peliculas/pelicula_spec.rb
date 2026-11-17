@@ -19,6 +19,12 @@ describe Pelicula do
     expect(pelicula.genero).to eq 'Ciencia ficción'
   end
 
+  it 'deberia informar que es una pelicula' do
+    pelicula = described_class.new('Matrix', identificador, 1999, 'Ciencia ficción')
+
+    expect(pelicula.tipo).to eq 'Película'
+  end
+
   it 'su novedad es de la fecha en que se cargo' do
     pelicula = described_class.new('Matrix', identificador, 1999, 'Ciencia ficción')
     pelicula.created_on = Date.new(2026, 11, 12)

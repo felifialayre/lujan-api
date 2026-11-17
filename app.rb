@@ -113,6 +113,11 @@ def visualizable_a_json(visualizable)
   { identificador: visualizable.identificador, titulo: visualizable.titulo }
 end
 
+def novedad_a_json(novedad)
+  { identificador: novedad.identificador, titulo: novedad.titulo,
+    tipo: novedad.tipo.to_s, genero: novedad.genero }
+end
+
 def visualizacion_a_json(visualizacion)
   { id: visualizacion.id,
     usuario: usuario_a_json(visualizacion.usuario),
@@ -257,6 +262,12 @@ post '/series/:identificador_serie/temporadas/:numero/capitulos' do
     status 409
     json({ motivo: e.motivo })
   end
+end
+
+get '/novedades' do
+  logger.debug("GET /novedades: #{params}")
+  status 200
+  json({ novedades: sistema.novedades.map { |novedad| novedad_a_json(novedad) } })
 end
 
 post '/visualizaciones' do
