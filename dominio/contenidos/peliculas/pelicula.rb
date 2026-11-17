@@ -5,8 +5,8 @@ class Pelicula < ContenidoVisualizable
   ANIO_MINIMO = 1800
   ANIO_MAXIMO = Time.now.year
 
-  attr_reader :titulo, :identificador, :anio, :genero, :created_on, :updated_on
-  attr_accessor :id
+  attr_reader :titulo, :identificador, :anio, :genero
+  attr_accessor :id, :created_on, :updated_on
 
   def self.desde_datos(datos)
     new(datos.titulo, datos.identificador, datos.anio, datos.genero)
