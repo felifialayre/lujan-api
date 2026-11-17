@@ -52,6 +52,26 @@ describe Catalogo do
     expect(fechas_guardadas).to eq [Date.new(2026, 11, 10)] * 3
   end
 
+  it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
+    capitulo_viejo = Capitulo.new('dark-t1-c1', 'Capitulo 1')
+    serie = Serie.new('Dark', 'dark', '2017', 'Misterio', [Temporada.new(1, [capitulo_viejo])])
+    serie.cargada_el(Date.new(2026, 10, 1))
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive_messages(buscar_con_identificador: serie,
+                                                  buscar_capitulo_con_identificador: nil)
+    fechas_guardadas = {}
+    allow(repositorio_series).to receive(:save) do |serie_guardada|
+      fechas_guardadas['dark'] = serie_guardada.created_on
+      serie_guardada.capitulos.each { |uno| fechas_guardadas[uno.identificador] = uno.created_on }
+    end
+
+    catalogo.agregar_capitulo('dark', 1, DatosDeCapitulo.new('dark-t1-c2', 'Capitulo 2'))
+
+    expect(fechas_guardadas).to eq('dark' => Date.new(2026, 10, 1),
+                                   'dark-t1-c1' => Date.new(2026, 10, 1),
+                                   'dark-t1-c2' => Date.new(2026, 11, 10))
+  end
+
   it 'deberia indicar que un identificador de pelicula esta en uso' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
       .with('nf-0001').and_return(Pelicula.new('Matrix', 'nf-0001', 1999, 'Accion'))
