@@ -6,7 +6,8 @@ require_relative 'novedades/novedades'
 class Sistema
   def initialize(repositorios, notificador, proveedor_de_fecha)
     @clientes = Clientes.new(repositorios.usuarios)
-    @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series)
+    @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series,
+                                            proveedor_de_fecha)
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador)
     @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)

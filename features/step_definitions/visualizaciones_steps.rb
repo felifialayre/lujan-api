@@ -11,7 +11,8 @@ Y('existe la película con identificador {string}') do |identificador|
 end
 
 Y('no existe un visualizable con identificador {string}') do |identificador|
-  catalogo = Catalogo.desde_repositorios(RepositorioPeliculas.new, RepositorioSeries.new)
+  catalogo = Catalogo.desde_repositorios(RepositorioPeliculas.new, RepositorioSeries.new,
+                                         @proveedor_de_fecha)
   expect(catalogo.buscar_con_identificador(identificador)).to be_nil
 end
 

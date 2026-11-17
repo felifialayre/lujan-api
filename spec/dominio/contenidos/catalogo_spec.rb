@@ -5,11 +5,32 @@ require_relative '../../../dominio/contenidos/series/capitulo'
 require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
+require_relative '../../../conectores/datos_de_pelicula'
+require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Catalogo do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_series) { instance_double(RepositorioSeries) }
-  let(:catalogo) { described_class.desde_repositorios(repositorio_peliculas, repositorio_series) }
+  let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 10)) }
+  let(:catalogo) do
+    described_class.desde_repositorios(repositorio_peliculas, repositorio_series,
+                                       proveedor_de_fecha)
+  end
+
+  it 'deberia guardar las peliculas del lote con la fecha de carga de hoy' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    fechas_guardadas = []
+    allow(repositorio_peliculas).to receive(:save) do |pelicula|
+      fechas_guardadas << pelicula.created_on
+    end
+    datos = [DatosDePelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
+             DatosDePelicula.new('Up', 'nf-0002', 2009, 'Animación')]
+
+    catalogo.registrar_lote_peliculas(datos)
+
+    expect(fechas_guardadas).to eq [Date.new(2026, 11, 10), Date.new(2026, 11, 10)]
+  end
 
   it 'deberia indicar que un identificador de pelicula esta en uso' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)

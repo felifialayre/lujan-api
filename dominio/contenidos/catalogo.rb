@@ -6,17 +6,20 @@ require_relative 'series/serie'
 require_relative 'series/capitulo'
 
 class Catalogo
-  def self.desde_repositorios(repositorio_peliculas, repositorio_series)
-    new(Peliculas.new(repositorio_peliculas), Series.new(repositorio_series))
+  def self.desde_repositorios(repositorio_peliculas, repositorio_series, proveedor_de_fecha)
+    new(Peliculas.new(repositorio_peliculas), Series.new(repositorio_series), proveedor_de_fecha)
   end
 
-  def initialize(peliculas, series)
+  def initialize(peliculas, series, proveedor_de_fecha)
     @peliculas = peliculas
     @series = series
+    @proveedor_de_fecha = proveedor_de_fecha
   end
 
   def registrar_lote_peliculas(datos)
     resultado = ResultadoLote.new(datos, self)
+    hoy = @proveedor_de_fecha.hoy
+    resultado.aceptadas.each { |pelicula| pelicula.cargada_el(hoy) }
     @peliculas.guardar_todas(resultado.aceptadas)
     resultado
   end

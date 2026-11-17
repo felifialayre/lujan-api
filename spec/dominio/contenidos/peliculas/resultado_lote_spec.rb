@@ -5,11 +5,15 @@ require_relative '../../../../dominio/contenidos/catalogo'
 require_relative '../../../../dominio/contenidos/series/capitulo'
 require_relative '../../../../persistencia/repositorio_peliculas'
 require_relative '../../../../persistencia/repositorio_series'
+require_relative '../../../../doubles/proveedor_de_fecha_fijo'
 
 describe ResultadoLote do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_series) { instance_double(RepositorioSeries) }
-  let(:catalogo) { Catalogo.desde_repositorios(repositorio_peliculas, repositorio_series) }
+  let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 10)) }
+  let(:catalogo) do
+    Catalogo.desde_repositorios(repositorio_peliculas, repositorio_series, proveedor_de_fecha)
+  end
 
   before do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)

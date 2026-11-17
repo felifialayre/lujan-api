@@ -22,6 +22,10 @@ class Pelicula < ContenidoVisualizable
     @id = id
   end
 
+  def cargada_el(fecha)
+    @created_on = fecha
+  end
+
   def fecha_de_novedad
     created_on
   end
