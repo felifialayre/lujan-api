@@ -45,7 +45,9 @@ class Serie
   end
 
   def fecha_de_novedad
-    created_on
+    # compact para que si hay fechas en nil (recién creados)
+    # no rompa comparando con dates con nil
+    ([created_on] + capitulos.map(&:created_on)).compact.max
   end
 
   def miniserie?
