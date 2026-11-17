@@ -15,11 +15,19 @@ def identificador_de(titulo)
   titulo.downcase.gsub(/[^a-z0-9]+/, '-')
 end
 
-def alta_de_pelicula(titulo, genero)
+def alta_de_pelicula(titulo, genero, fecha)
   pelicula = { titulo: titulo, identificador: identificador_de(titulo),
                anio: 1999, genero: genero }
   post_json '/peliculas', { peliculas: [pelicula] }
   expect(last_response.status).to eq 201
+  fechar_pelicula(identificador_de(titulo), fecha)
+end
+
+def fechar_pelicula(identificador, fecha)
+  repositorio = RepositorioPeliculas.new
+  pelicula = repositorio.buscar_con_identificador(identificador)
+  pelicula.created_on = Date.parse(fecha)
+  repositorio.save(pelicula)
 end
 
 def capitulos_de(identificador, numero, cantidad)
@@ -58,7 +66,7 @@ Dado('que hoy es {string}') do |fecha|
 end
 
 Dado('existe la película {string} de género {string} cargada el {string}') do |titulo, genero, fecha|
-  cargar_el(fecha) { alta_de_pelicula(titulo, genero) }
+  alta_de_pelicula(titulo, genero, fecha)
 end
 
 Dado('existe la serie {string} de género {string} cargada el {string} con {int} temporada/temporadas de {int} capítulos') do |titulo, genero, fecha, temporadas, capitulos|

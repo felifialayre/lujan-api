@@ -8,13 +8,13 @@ Característica: US07 - Novedades de la semana
     Dado que hoy es "2026-11-15"
 
   Regla: Si hay contenidos cargados en los últimos 7 días, se le muestran al cliente con su título, tipo y género
-    @wip
+
     Escenario: NS1 - Se muestra una película cargada en los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Matrix" de género "Ciencia ficción" cargada el "2026-11-12"
       Cuando el cliente consulta las novedades
       Entonces se le muestra la novedad "Matrix" de tipo "Película" y género "Ciencia ficción"
-    @wip
+
     Escenario: NS2 - No se muestra una película cargada hace más de 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Matrix" de género "Ciencia ficción" cargada el "2026-11-12"
@@ -22,7 +22,7 @@ Característica: US07 - Novedades de la semana
       Cuando el cliente consulta las novedades
       Entonces se le muestra la novedad "Matrix" de tipo "Película" y género "Ciencia ficción"
       Y no se le muestra la novedad "Alien"
-    @wip
+
     Escenario: NS3 - Se muestra una película cargada hace exactamente 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la película "Up" de género "Animación" cargada el "2026-11-08"
