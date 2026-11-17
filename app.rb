@@ -15,6 +15,8 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 MENSAJE_JSON_INVALIDO = 'El body del request debe ser un JSON válido'.freeze
 MENSAJE_BODY_INVALIDO = 'El body del request debe ser un objeto JSON'.freeze
 
+NOMBRES_DE_TIPO = { pelicula: 'Película', serie: 'Serie', miniserie: 'Miniserie' }.freeze
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -115,7 +117,7 @@ end
 
 def novedad_a_json(novedad)
   { identificador: novedad.identificador, titulo: novedad.titulo,
-    tipo: novedad.tipo.to_s, genero: novedad.genero }
+    tipo: NOMBRES_DE_TIPO.fetch(novedad.tipo), genero: novedad.genero }
 end
 
 def visualizacion_a_json(visualizacion)

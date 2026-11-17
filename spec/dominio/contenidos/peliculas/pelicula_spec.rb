@@ -22,7 +22,7 @@ describe Pelicula do
   it 'deberia informar que es una pelicula' do
     pelicula = described_class.new('Matrix', identificador, 1999, 'Ciencia ficción')
 
-    expect(pelicula.tipo).to eq 'Película'
+    expect(pelicula.tipo).to eq :pelicula
   end
 
   it 'su novedad es de la fecha en que se cargo' do
