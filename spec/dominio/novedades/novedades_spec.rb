@@ -6,10 +6,12 @@ require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/serie'
 require_relative '../../../dominio/contenidos/series/temporada'
 require_relative '../../../dominio/contenidos/series/capitulo'
+require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Novedades do
   let(:catalogo) { instance_double(Catalogo) }
-  let(:novedades) { described_class.new(catalogo) }
+  let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 15)) }
+  let(:novedades) { described_class.new(catalogo, proveedor_de_fecha) }
 
   def pelicula_cargada_el(fecha)
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
@@ -35,5 +37,13 @@ describe Novedades do
     catalogo_con(peliculas: [pelicula], series: [serie])
 
     expect(novedades.de_la_semana).to eq [pelicula, serie]
+  end
+
+  it 'deja afuera el contenido cargado hace mas de 7 dias' do
+    matrix = pelicula_cargada_el(Date.new(2026, 11, 12))
+    alien = pelicula_cargada_el(Date.new(2026, 11, 1))
+    catalogo_con(peliculas: [matrix, alien])
+
+    expect(novedades.de_la_semana).to eq [matrix]
   end
 end
