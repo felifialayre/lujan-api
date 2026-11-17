@@ -1,0 +1,39 @@
+require 'spec_helper'
+require 'date'
+require_relative '../../../dominio/novedades/novedades'
+require_relative '../../../dominio/contenidos/catalogo'
+require_relative '../../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../../dominio/contenidos/series/serie'
+require_relative '../../../dominio/contenidos/series/temporada'
+require_relative '../../../dominio/contenidos/series/capitulo'
+
+describe Novedades do
+  let(:catalogo) { instance_double(Catalogo) }
+  let(:novedades) { described_class.new(catalogo) }
+
+  def pelicula_cargada_el(fecha)
+    pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    pelicula.created_on = fecha
+    pelicula
+  end
+
+  def serie_cargada_el(fecha)
+    temporada = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
+    serie = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [temporada])
+    serie.created_on = fecha
+    serie
+  end
+
+  def catalogo_con(peliculas: [], series: [])
+    allow(catalogo).to receive(:todas_las_peliculas).and_return(peliculas)
+    allow(catalogo).to receive(:todas_las_series).and_return(series)
+  end
+
+  it 'reune las peliculas y las series del catalogo' do
+    pelicula = pelicula_cargada_el(Date.new(2026, 11, 12))
+    serie = serie_cargada_el(Date.new(2026, 11, 14))
+    catalogo_con(peliculas: [pelicula], series: [serie])
+
+    expect(novedades.de_la_semana).to eq [pelicula, serie]
+  end
+end
