@@ -95,7 +95,7 @@ Característica: US07 - Novedades de la semana
       Y no se le muestran novedades
 
   Regla: Un cliente no registrado no puede consultar novedades: se le pide que se registre primero
-    @wip
+
     Escenario: NS11 - Un cliente no registrado consulta las novedades y se le pide que se registre
       Dado que el usuario no está registrado en el sistema
       Y existe la película "Matrix" de género "Ciencia ficción" cargada el "2026-11-12"
