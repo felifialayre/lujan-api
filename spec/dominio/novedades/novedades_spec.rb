@@ -46,4 +46,11 @@ describe Novedades do
 
     expect(novedades.de_la_semana).to eq [matrix]
   end
+
+  it 'incluye el contenido cargado hace exactamente 7 dias' do
+    up = pelicula_cargada_el(Date.new(2026, 11, 8))
+    catalogo_con(peliculas: [up])
+
+    expect(novedades.de_la_semana).to eq [up]
+  end
 end
