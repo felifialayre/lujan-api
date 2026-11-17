@@ -43,6 +43,10 @@
         {
             "name": "calificaciones",
             "description": "Operaciones sobre las calificaciones de las visualizaciones"
+        },
+        {
+            "name": "novedades",
+            "description": "Contenido nuevo para los usuarios"
         }
     ],
     "paths": {
@@ -694,6 +698,51 @@
                     }
                 }
             }
+        },
+        "/novedades": {
+            "get": {
+                "summary": "Obtener las novedades de la semana",
+                "description": "Devuelve las películas y las series cargadas en los últimos 7 días, contando hoy y el día de hace exactamente 7 días. Una serie o miniserie cuenta como novedad si se cargó o si se le agregó un capítulo en ese período. Si no hay contenido de los últimos 7 días, devuelve el contenido más reciente del catálogo. Si el catálogo está vacío, devuelve una lista vacía. El usuario debe estar registrado, si no, se devuelve 404.",
+                "operationId": "Obtener novedades",
+                "tags": [
+                    "novedades"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Chat ID del usuario que consulta",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Novedades para el usuario (puede ser una lista vacía si el catálogo está vacío)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200Novedades"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El usuario no está registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404UsuarioNoRegistrado"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1267,6 +1316,45 @@
                 "type": "array",
                 "items": {
                     "$ref": "#/components/schemas/Serie"
+                }
+            },
+            "Novedad": {
+                "type": "object",
+                "description": "Película, serie o miniserie que se le muestra al usuario como novedad",
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador del contenido, para pedir sus detalles",
+                        "example": "nf-0001"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Matrix"
+                    },
+                    "tipo": {
+                        "type": "string",
+                        "enum": [
+                            "Película",
+                            "Serie",
+                            "Miniserie"
+                        ],
+                        "example": "Película"
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Ciencia ficción"
+                    }
+                }
+            },
+            "Response200Novedades": {
+                "type": "object",
+                "properties": {
+                    "novedades": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Novedad"
+                        }
+                    }
                 }
             }
         },
