@@ -55,8 +55,10 @@ describe Catalogo do
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
       .with('cap-001').and_return(Capitulo.new('cap-001', 'Capitulo 1'))
+    disponible = Capitulo.new('cap-002', 'Capitulo 2')
+    ocupado = Capitulo.new('cap-001', 'Capitulo 1')
 
-    expect { catalogo.validar_capitulos_disponibles(%w[cap-002 cap-001]) }
+    expect { catalogo.validar_disponibilidad_de([disponible, ocupado]) }
       .to raise_error CapituloRepetido
   end
 end

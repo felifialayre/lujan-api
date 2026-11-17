@@ -25,10 +25,6 @@ class Temporada
     @capitulos.size
   end
 
-  def identificadores_de_capitulos
-    @capitulos.map(&:identificador)
-  end
-
   private
 
   def validar_presencia(*campos)

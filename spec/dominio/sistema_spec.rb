@@ -194,7 +194,8 @@ describe Sistema do
 
     sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-012-02', 'Capitulo 2'))
 
-    expect(serie.temporadas.first.identificadores_de_capitulos).to eq %w[cap-012-01 cap-012-02]
+    expect(serie.temporadas.first.capitulos.map(&:identificador))
+      .to eq %w[cap-012-01 cap-012-02]
     expect(repositorio_series).to have_received(:save).with(serie)
   end
 

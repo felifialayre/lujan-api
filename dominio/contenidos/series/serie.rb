@@ -26,7 +26,7 @@ class Serie
   end
 
   def agregar_capitulo(numero_temporada, capitulo)
-    raise CapituloRepetido if identificadores_de_capitulos.include?(capitulo.identificador)
+    raise CapituloRepetido if capitulos.any? { |uno| uno.identificador == capitulo.identificador }
 
     temporada = temporadas.find { |una_temporada| una_temporada.numero == numero_temporada }
     if temporada.nil?
@@ -36,8 +36,8 @@ class Serie
     temporada.agregar_capitulo(capitulo)
   end
 
-  def identificadores_de_capitulos
-    temporadas.flat_map(&:identificadores_de_capitulos)
+  def capitulos
+    temporadas.flat_map(&:capitulos)
   end
 
   def cantidad_de_capitulos
@@ -60,7 +60,7 @@ class Serie
   end
 
   def validar_capitulos(temporadas)
-    identificadores = temporadas.flat_map(&:identificadores_de_capitulos)
+    identificadores = temporadas.flat_map(&:capitulos).map(&:identificador)
     raise CapituloRepetido if identificadores.uniq.size != identificadores.size
   end
 end

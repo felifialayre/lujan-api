@@ -38,13 +38,6 @@ describe Temporada do
     expect(temp_2_caps.cant_capitulos).to eq 2
   end
 
-  it 'deberia exponer los identificadores de sus capitulos' do
-    cap2 = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
-    temporada = described_class.new(1, [cap1, cap2])
-
-    expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
-  end
-
   it 'deberia agregar un capitulo' do
     cap2 = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
 
@@ -61,6 +54,6 @@ describe Temporada do
     temporada = described_class.desde_datos(datos)
 
     expect(temporada.numero).to eq 1
-    expect(temporada.identificadores_de_capitulos).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
+    expect(temporada.capitulos.map(&:identificador)).to eq %w[ser-001-t1-c1 ser-001-t1-c2]
   end
 end

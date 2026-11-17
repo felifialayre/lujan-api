@@ -50,7 +50,7 @@ describe RepositorioSeries, :integration do
     repositorio.save(serie)
 
     recuperada = repositorio.buscar_con_identificador('ser-001')
-    expect(recuperada.temporadas.first.identificadores_de_capitulos)
+    expect(recuperada.temporadas.first.capitulos.map(&:identificador))
       .to eq %w[ser-001-t1-c1 ser-001-t1-c2]
   end
 

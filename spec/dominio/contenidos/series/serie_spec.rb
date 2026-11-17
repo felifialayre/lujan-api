@@ -65,7 +65,7 @@ describe Serie do
     expect(serie.anio).to eq 2017
     expect(serie.genero).to eq 'Misterio'
     expect(serie.temporadas.first.numero).to eq 1
-    expect(serie.temporadas.first.identificadores_de_capitulos).to eq ['ser-001-t1-c1']
+    expect(serie.temporadas.first.capitulos.map(&:identificador)).to eq ['ser-001-t1-c1']
   end
 
   describe 'clasificacion' do

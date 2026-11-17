@@ -25,7 +25,7 @@ class Catalogo
     serie = Serie.desde_datos(datos)
     raise IdentificadorExistente unless @series.serie_con_identificador(serie.identificador).nil?
 
-    validar_capitulos_disponibles(serie.identificadores_de_capitulos)
+    validar_disponibilidad_de(serie.capitulos)
     @series.guardar(serie)
     serie
   end
@@ -34,7 +34,7 @@ class Catalogo
     serie = serie_con_identificador(identificador_serie)
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     serie.agregar_capitulo(numero_temporada, capitulo)
-    validar_capitulos_disponibles([capitulo.identificador])
+    validar_disponibilidad_de([capitulo])
     @series.guardar(serie)
     capitulo
   end
@@ -56,9 +56,9 @@ class Catalogo
     !buscar_con_identificador(identificador).nil?
   end
 
-  def validar_capitulos_disponibles(identificadores)
-    identificadores.each do |identificador|
-      raise CapituloRepetido if identificador_en_uso?(identificador)
+  def validar_disponibilidad_de(capitulos)
+    capitulos.each do |capitulo|
+      raise CapituloRepetido if identificador_en_uso?(capitulo.identificador)
     end
   end
 
