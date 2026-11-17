@@ -19,6 +19,13 @@ describe Pelicula do
     expect(pelicula.genero).to eq 'Ciencia ficción'
   end
 
+  it 'su novedad es de la fecha en que se cargo' do
+    pelicula = described_class.new('Matrix', identificador, 1999, 'Ciencia ficción')
+    pelicula.created_on = Date.new(2026, 11, 12)
+
+    expect(pelicula.fecha_de_novedad).to eq Date.new(2026, 11, 12)
+  end
+
   describe 'validaciones de anio' do
     it 'no permite crear una pelicula con un anio menor a 1800' do
       expect { described_class.new('Matrix', 'nf-0001', 1799, 'Ciencia ficción') }

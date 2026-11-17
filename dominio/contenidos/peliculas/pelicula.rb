@@ -22,6 +22,10 @@ class Pelicula < ContenidoVisualizable
     @id = id
   end
 
+  def fecha_de_novedad
+    created_on
+  end
+
   private
 
   def validar_presencia(*campos)
