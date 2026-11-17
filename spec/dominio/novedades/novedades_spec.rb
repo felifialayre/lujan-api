@@ -61,4 +61,10 @@ describe Novedades do
 
     expect(novedades.recientes).to eq [alien]
   end
+
+  it 'si el catalogo esta vacio no devuelve nada' do
+    catalogo_con(peliculas: [], series: [])
+
+    expect(novedades.recientes).to eq []
+  end
 end
