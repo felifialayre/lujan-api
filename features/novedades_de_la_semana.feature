@@ -64,7 +64,7 @@ Característica: US07 - Novedades de la semana
       Entonces se le muestra 1 novedad
       Y se le muestra la novedad "Dark" de tipo "Serie" y género "Misterio"
       Y no se le muestra la novedad "cap-nuevo"
-    @wip
+
     Escenario: NS8 - No se muestra una serie sin capítulos nuevos en los últimos 7 días
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y existe la serie "Dark" de género "Misterio" cargada el "2026-10-20" con 2 temporadas de 5 capítulos
