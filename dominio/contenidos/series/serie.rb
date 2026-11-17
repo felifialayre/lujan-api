@@ -25,6 +25,11 @@ class Serie
     @temporadas = temporadas
   end
 
+  def cargada_el(fecha)
+    @created_on = fecha
+    capitulos.each { |capitulo| capitulo.cargado_el(fecha) }
+  end
+
   def agregar_capitulo(numero_temporada, capitulo)
     raise CapituloRepetido if capitulos.any? { |uno| uno.identificador == capitulo.identificador }
 

@@ -29,6 +29,7 @@ class Catalogo
     raise IdentificadorExistente unless @series.serie_con_identificador(serie.identificador).nil?
 
     validar_disponibilidad_de(serie.capitulos)
+    serie.cargada_el(@proveedor_de_fecha.hoy)
     @series.guardar(serie)
     serie
   end

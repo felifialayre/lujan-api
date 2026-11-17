@@ -6,6 +6,7 @@ require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
 require_relative '../../../conectores/datos_de_pelicula'
+require_relative '../../../conectores/datos_de_serie'
 require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Catalogo do
@@ -30,6 +31,25 @@ describe Catalogo do
     catalogo.registrar_lote_peliculas(datos)
 
     expect(fechas_guardadas).to eq [Date.new(2026, 11, 10), Date.new(2026, 11, 10)]
+  end
+
+  it 'deberia guardar la serie registrada y sus capitulos con la fecha de carga de hoy' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive_messages(buscar_con_identificador: nil,
+                                                  buscar_capitulo_con_identificador: nil)
+    fechas_guardadas = []
+    allow(repositorio_series).to receive(:save) do |serie|
+      fechas_guardadas << serie.created_on
+      fechas_guardadas.concat(serie.capitulos.map(&:created_on))
+    end
+    capitulos = [DatosDeCapitulo.new('dark-t1-c1', 'Capitulo 1'),
+                 DatosDeCapitulo.new('dark-t1-c2', 'Capitulo 2')]
+    temporadas = [DatosDeTemporada.new(1, capitulos)]
+    datos = DatosDeSerie.new('Dark', 'dark', '2017', 'Misterio', temporadas)
+
+    catalogo.registrar_serie(datos)
+
+    expect(fechas_guardadas).to eq [Date.new(2026, 11, 10)] * 3
   end
 
   it 'deberia indicar que un identificador de pelicula esta en uso' do

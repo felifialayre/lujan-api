@@ -16,6 +16,10 @@ class Capitulo < ContenidoVisualizable
     @titulo = titulo
   end
 
+  def cargado_el(fecha)
+    @created_on = fecha
+  end
+
   private
 
   def validar_presencia(*campos)
