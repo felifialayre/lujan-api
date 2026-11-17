@@ -89,6 +89,10 @@ def serie_a_json(serie)
     anio: serie.anio, genero: serie.genero }
 end
 
+def serie_con_tipo_a_json(serie)
+  serie_a_json(serie).merge(tipo: serie.tipo.to_s)
+end
+
 def capitulo_a_json(capitulo)
   { identificador: capitulo.identificador, titulo: capitulo.titulo }
 end
@@ -98,7 +102,7 @@ def temporada_a_json(temporada)
 end
 
 def serie_con_temporadas_a_json(serie)
-  serie_a_json(serie).merge(temporadas: serie.temporadas.map { |temp| temporada_a_json(temp) })
+  serie_con_tipo_a_json(serie).merge(temporadas: serie.temporadas.map { |temp| temporada_a_json(temp) })
 end
 
 def visualizable_a_json(visualizable)
@@ -220,7 +224,7 @@ end
 get '/series' do
   logger.debug('GET /series')
   status 200
-  json(sistema.series.map { |serie| serie_a_json(serie) })
+  json(sistema.series.map { |serie| serie_con_tipo_a_json(serie) })
 end
 
 get '/series/:identificador' do
