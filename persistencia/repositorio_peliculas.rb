@@ -24,10 +24,6 @@ class RepositorioPeliculas < AbstractRepository
     pelicula
   end
 
-  def insert_changeset(pelicula)
-    changeset_with_timestamps(pelicula)
-  end
-
   def changeset(pelicula)
     {
       titulo: pelicula.titulo,

@@ -38,10 +38,6 @@ class RepositorioSeries < AbstractRepository
     serie
   end
 
-  def insert_changeset(serie)
-    changeset_with_timestamps(serie)
-  end
-
   def changeset(serie)
     {
       titulo: serie.titulo,
