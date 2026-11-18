@@ -1,4 +1,6 @@
 class CalificacionesDelCliente
+  PORCENTAJE_MINIMO_DE_CAPITULOS = 30
+
   def initialize(visualizaciones, semana)
     @visualizaciones = visualizaciones
     @semana = semana
@@ -16,8 +18,8 @@ class CalificacionesDelCliente
     true
   end
 
-  def alcanzan_serie?(_serie)
-    false
+  def alcanzan_serie?(serie)
+    @visualizaciones.size * 100 >= serie.cantidad_de_capitulos * PORCENTAJE_MINIMO_DE_CAPITULOS
   end
 
   private
