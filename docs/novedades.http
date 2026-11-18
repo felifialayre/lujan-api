@@ -1,0 +1,297 @@
+# Como probar US07 - Novedades de la semana
+#
+# Novedades son los contenidos cargados en los ultimos 7 dias. El cliente
+# pregunta que hay de nuevo y se le muestra cada uno con su titulo, tipo
+# ("Pelicula", "Serie" o "Miniserie") y genero.
+#
+# La API carga todo con la fecha del dia, asi que para probar la regla de los
+# 7 dias hace falta poder mover el "hoy". Para eso esta POST /fecha, que solo
+# existe en el ambiente de test (ver test.http). Este archivo va moviendo el
+# "hoy" hacia adelante y pidiendo las novedades, de a un caso por vez.
+#
+# ------------------------------------------------------------------
+# PARA VER LOS MENSAJES EN TU CHAT DE TELEGRAM
+#
+# El chat_id de abajo tiene que ser EL TUYO, si no las novedades que pedis por
+# HTTP son las de otro cliente y el bot no te va a reconocer.
+# Para saber cual es: registrate por el bot y preguntaselo a
+# la API.
+#    1. Mandale cualquier mensaje al bot en Telegram. Te va a pedir tu mail.
+#    2. Dale tu mail. El bot crea el usuario con tu chat_id.
+#    3. Corre GET {{urlBase}}/usuarios (esta al final, paso 19) y copia el
+#       chat_id que aparece en la variable chatId de abajo.
+#
+# OJO: el paso 1 de este archivo BORRA los usuarios. Por eso el paso 3 vuelve
+# a crear el tuyo con ese mismo chat_id, asi el bot te sigue reconociendo sin
+# tener que registrarte de nuevo. Si alguna vez el bot te vuelve a pedir el
+# mail, es porque se borro el usuario: dale el mail y listo.
+# ------------------------------------------------------------------
+#
+# 1. Completar las variables de abajo
+#    - chatId: tu chat_id de Telegram (ver arriba).
+#    - email: tu mail, el mismo que le diste al bot.
+#    Los identificadores no hace falta cambiarlos: el paso 1 vacia la base,
+#    asi que el archivo se puede correr tantas veces como quieras.
+#
+# 2. Correr los pasos de a uno, en orden (no todo el archivo de una)
+#    La idea es ir viendo como cambian las novedades en cada paso.
+#
+#    OJO: las novedades NO se mandan solas al chat. GET /novedades es el
+#    endpoint que consume el bot; si lo corres desde aca, el que pregunto
+#    fuiste vos y la respuesta termina en RubyMine. Para verlo en Telegram hay
+#    que hacer lo que haria un cliente: ESCRIBIRLE AL BOT "¿que hay de nuevo?".
+#    Recien ahi el bot llama a este mismo endpoint con tu chat_id y te manda un
+#    mensaje por cada novedad. Los pasos marcados con >>> son los que conviene
+#    probar tambien desde el chat.
+#
+# 3. Que deberias ver en cada paso
+#
+#    Preparar
+#    1. 200: la base queda vacia.
+#    2. 200 con fecha: "2026-11-01". Desde aca, el sistema cree que hoy es ese
+#       dia y todo lo que se cargue queda con esa fecha.
+#    3. 201 con tu usuario creado.
+#
+#    Caso 1: el catalogo esta vacio
+#    4. 200 con novedades: []. No hay nada para mostrar.
+#       En el bot: "No hay nada cargado".
+#
+#    Caso 2: una sola novedad (y una vieja que no se muestra)
+#    5. 201: se carga la miniserie "Succession", con fecha 2026-11-01.
+#    6. 200 con fecha: "2026-11-14". Pasaron 13 dias: "Succession" ya quedo
+#       vieja.
+#    7. 201: se carga la pelicula "Matrix", con fecha 2026-11-14.
+#    8. 200 con 1 sola novedad: "Matrix", tipo "Pelicula", genero "Ciencia
+#       ficción". "Succession" NO aparece: es de hace mas de 7 dias.
+#
+#    Caso 3: dos novedades
+#    9. 200 con fecha: "2026-11-15".
+#    10. 201: se carga la serie "Dark", con fecha 2026-11-15.
+#    11. 200 con 2 novedades: "Matrix" (tipo "Pelicula") y "Dark" (tipo
+#        "Serie", porque tiene 2 temporadas). "Succession" sigue sin aparecer.
+#
+#    Caso 4: un capitulo nuevo hace novedad a una (mini)serie vieja
+#    12. 200 con fecha: "2026-11-16".
+#    13. 201: se le agrega un capitulo a "Succession", con fecha 2026-11-16.
+#    14. 200 con 3 novedades: "Matrix", "Dark" y ahora tambien "Succession",
+#        tipo "Miniserie". "Succession" volvio a ser novedad por el capitulo
+#        nuevo, aunque la miniserie sea del 1 de noviembre. Y el capitulo NO
+#        aparece como una novedad aparte: la novedad es la miniserie.
+#
+#    Caso 5: no hay nada de los ultimos 7 dias
+#    15. 200 con fecha: "2026-11-30". Ahora no hay NINGUN contenido cargado en
+#        los ultimos 7 dias.
+#    16. 200 con 1 sola novedad: "Succession". Cuando no hay nada de la
+#        semana se muestra lo mas reciente del catalogo (el capitulo de
+#        "Succession" es del 16 de noviembre), y NO se avisa que no es de esta
+#        semana. Fijate que la respuesta no es una lista vacia.
+#
+#    Caso 6: un cliente que no esta registrado
+#    17. 404 con "El usuario no está registrado". El bot le pide que se
+#        registre primero.
+#
+#    Cerrar
+#    18. 200 con la fecha de hoy: el sistema vuelve al reloj real. Correr
+#        siempre este paso al terminar, si no el ambiente queda congelado.
+#    19. 200 con la lista de usuarios (para copiar tu chat_id).
+#
+# A tener en cuenta
+#    - La fecha fijada vale para todo el ambiente. Si cortas a mitad de camino,
+#      corre el paso 18 para devolverlo al reloj real.
+#    - Una serie es "Miniserie" si tiene 1 sola temporada y hasta 8 capitulos;
+#      si no, es "Serie".
+#    - La ventana son 8 dias: desde hoy - 7 hasta hoy, los dos incluidos. El
+#      borde exacto y los chat_id invalidos estan cubiertos en los escenarios
+#      de la feature, no hacen falta a mano.
+
+# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
+# @urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000
+@chatId = 44444444
+@email = felipe@gmail.com
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Fijar el "hoy" en el 1 de noviembre
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-01"
+}
+
+###
+# 3. Registrar tu usuario
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "chat_id": {{chatId}}
+}
+
+###
+# 4. Pedir las novedades con el catalogo vacio
+#
+# >>> Preguntale al bot "¿que hay de nuevo?". Te responde:
+#     "No hay nada cargado"
+GET {{urlBase}}/novedades?chat_id={{chatId}}
+
+###
+# 5. Cargar una miniserie (va a quedar con fecha 2026-11-01)
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Succession",
+  "identificador": "succession",
+  "anio": 2018,
+  "genero": "Drama",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "succession-c1", "titulo": "Celebration" },
+        { "identificador": "succession-c2", "titulo": "Shit Show at the Fuck Factory" }
+      ]
+    }
+  ]
+}
+
+###
+# 6. Adelantar el "hoy" 13 dias: "Succession" queda vieja
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-14"
+}
+
+###
+# 7. Cargar una pelicula (va a quedar con fecha 2026-11-14)
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 8. Pedir las novedades: solo "Matrix"
+#
+# >>> Preguntale al bot "¿que hay de nuevo?". Te manda 2 mensajes: el
+#     encabezado "Esto es lo que hay de nuevo esta semana 🍿" y la novedad,
+#     con un boton + abajo:
+#         🎬 Matrix
+#         Película - Ciencia ficción
+GET {{urlBase}}/novedades?chat_id={{chatId}}
+
+###
+# 9. Adelantar el "hoy" un dia
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-15"
+}
+
+###
+# 10. Cargar una serie (va a quedar con fecha 2026-11-15)
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Dark",
+  "identificador": "dark",
+  "anio": 2017,
+  "genero": "Misterio",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "dark-s01e01", "titulo": "Secretos" },
+        { "identificador": "dark-s01e02", "titulo": "Mentiras" }
+      ]
+    },
+    {
+      "numero": 2,
+      "capitulos": [
+        { "identificador": "dark-s02e01", "titulo": "Principio y final" }
+      ]
+    }
+  ]
+}
+
+###
+# 11. Pedir las novedades: "Matrix" y "Dark"
+#
+# >>> Preguntale al bot "¿que hay de nuevo?". Ahora son 3 mensajes: el
+#     encabezado, "🎬 Matrix" y la serie, cada uno con su boton +:
+#         📺 Dark
+#         Serie - Misterio
+#         ✨ Nuevos capítulos
+GET {{urlBase}}/novedades?chat_id={{chatId}}
+
+###
+# 12. Adelantar el "hoy" un dia
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-16"
+}
+
+###
+# 13. Agregarle un capitulo a la miniserie vieja
+POST {{urlBase}}/series/succession/temporadas/1/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "succession-c3",
+  "titulo": "Lifeboats"
+}
+
+###
+# 14. Pedir las novedades: "Succession" volvio a ser novedad
+#
+# >>> Preguntale al bot "¿que hay de nuevo?". Ahora son 4 mensajes: el
+#     encabezado y las 3 novedades. La que se sumo es la miniserie, por el
+#     capitulo nuevo:
+#         📺 Succession
+#         Miniserie - Drama
+#         ✨ Nuevos capítulos
+GET {{urlBase}}/novedades?chat_id={{chatId}}
+
+###
+# 15. Adelantar el "hoy" dos semanas: ya no hay nada reciente
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-30"
+}
+
+###
+# 16. Pedir las novedades: se muestra lo mas reciente del catalogo
+#
+# >>> Preguntale al bot "¿que hay de nuevo?". Vuelve a mandarte 2 mensajes: el
+#     encabezado y una sola novedad, "📺 Succession". No te avisa que no es
+#     de esta semana.
+GET {{urlBase}}/novedades?chat_id={{chatId}}
+
+###
+# 17. Pedir las novedades de un cliente no registrado
+GET {{urlBase}}/novedades?chat_id=999999999
+
+###
+# 18. Volver al reloj real
+DELETE {{urlBase}}/fecha
+
+###
+# 19. Listar los usuarios (para copiar tu chat_id)
+GET {{urlBase}}/usuarios

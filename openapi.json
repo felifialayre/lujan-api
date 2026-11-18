@@ -47,6 +47,10 @@
         {
             "name": "novedades",
             "description": "Contenido nuevo para los usuarios"
+        },
+        {
+            "name": "test",
+            "description": "Endpoints de infraestructura para probar el sistema a mano. Sólo existen si la variable de entorno TEST_ENDPOINTS vale 'true', que es el caso del ambiente de test. En producción no están definidos y cualquier llamada devuelve 404."
         }
     ],
     "paths": {
@@ -753,6 +757,122 @@
                     }
                 }
             }
+        },
+        "/reset": {
+            "post": {
+                "summary": "Vaciar la base de datos",
+                "description": "Borra todas las visualizaciones, los usuarios, las series con sus capítulos y las películas. Sirve para arrancar una prueba desde cero. Atención: también borra los usuarios, así que un cliente que ya se había registrado por el bot deja de estar registrado.",
+                "operationId": "Vaciar la base",
+                "tags": [
+                    "test"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fecha que el sistema considera 'hoy' después de la operación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseFecha"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No disponible: el endpoint no está definido en este ambiente (TEST_ENDPOINTS distinto de 'true'). La respuesta es la de Sinatra para una ruta inexistente, en HTML."
+                    }
+                }
+            }
+        },
+        "/fecha": {
+            "get": {
+                "summary": "Consultar la fecha del sistema",
+                "description": "Devuelve la fecha que el sistema considera 'hoy'. Es la fecha real, salvo que se haya congelado con POST /fecha.",
+                "operationId": "Consultar fecha",
+                "tags": [
+                    "test"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fecha que el sistema considera 'hoy' después de la operación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseFecha"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No disponible: el endpoint no está definido en este ambiente (TEST_ENDPOINTS distinto de 'true'). La respuesta es la de Sinatra para una ruta inexistente, en HTML."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Congelar la fecha del sistema",
+                "description": "Fija el 'hoy' del sistema en la fecha indicada. Desde ese momento, todo el contenido que se cargue queda con esa fecha de alta, y lo que dependa de la fecha (por ejemplo las novedades de la semana) se calcula contra ella. Es la única forma de cargar contenido con fecha pasada, porque la API siempre carga con la fecha del día. La fecha queda fija para todo el ambiente hasta que se llame a DELETE /fecha.",
+                "operationId": "Congelar fecha",
+                "tags": [
+                    "test"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestFijarFecha"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Fecha que el sistema considera 'hoy' después de la operación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseFecha"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "La fecha falta o no tiene formato AAAA-MM-DD",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No disponible: el endpoint no está definido en este ambiente (TEST_ENDPOINTS distinto de 'true'). La respuesta es la de Sinatra para una ruta inexistente, en HTML."
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Volver al reloj real",
+                "description": "Descongela la fecha: el sistema vuelve a usar la fecha real del día.",
+                "operationId": "Descongelar fecha",
+                "tags": [
+                    "test"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fecha que el sistema considera 'hoy' después de la operación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseFecha"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No disponible: el endpoint no está definido en este ambiente (TEST_ENDPOINTS distinto de 'true'). La respuesta es la de Sinatra para una ruta inexistente, en HTML."
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1364,6 +1484,29 @@
                         "items": {
                             "$ref": "#/components/schemas/Novedad"
                         }
+                    }
+                }
+            },
+            "RequestFijarFecha": {
+                "type": "object",
+                "properties": {
+                    "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-11-15"
+                    }
+                },
+                "required": [
+                    "fecha"
+                ]
+            },
+            "ResponseFecha": {
+                "type": "object",
+                "properties": {
+                    "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-11-15"
                     }
                 }
             }
