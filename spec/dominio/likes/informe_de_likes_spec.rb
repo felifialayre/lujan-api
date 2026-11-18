@@ -31,4 +31,15 @@ describe InformeDeLikes do
 
     expect(informe.registros).to be_empty
   end
+
+  it 'le pasa a cada registro solo las calificaciones de su contenido' do
+    alien = Pelicula.new('Alien', 'pel-002', 1979, 'Terror')
+    calificadas = [calificada(juan, matrix, 5), calificada(juan, alien, 1)]
+
+    informe = described_class.new(semana, [matrix, alien], calificadas)
+
+    expect(informe.registros.map(&:contenido)).to eq [matrix, alien]
+    expect(informe.registros.map(&:likes)).to eq [1, 0]
+    expect(informe.registros.map(&:dislikes)).to eq [0, 1]
+  end
 end

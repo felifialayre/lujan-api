@@ -20,8 +20,12 @@ class InformeDeLikes
   private
 
   def registro_de(contenido, calificadas)
-    RegistroDeLikes.new(contenido, calificadas, @semana)
+    RegistroDeLikes.new(contenido, del_contenido(contenido, calificadas), @semana)
   rescue RegistroDeLikesVacio
     nil
+  end
+
+  def del_contenido(contenido, calificadas)
+    calificadas.select { |visualizacion| contenido.incluye?(visualizacion.visualizable) }
   end
 end
