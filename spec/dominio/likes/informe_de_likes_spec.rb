@@ -25,4 +25,10 @@ describe InformeDeLikes do
     expect(informe.registros.map(&:contenido)).to eq [matrix]
     expect(informe.registros.first.likes).to eq 1
   end
+
+  it 'no informa los contenidos sin calificaciones' do
+    informe = described_class.new(semana, [matrix], [])
+
+    expect(informe.registros).to be_empty
+  end
 end
