@@ -49,6 +49,10 @@ class Visualizaciones
     raise VisualizacionInexistente, 'Visualizacion inexistente'
   end
 
+  def calificadas
+    @repositorio_visualizaciones.calificadas
+  end
+
   def de_cliente(email)
     usuario = @clientes.con_mail(email)
     return [] if usuario.nil?

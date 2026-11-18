@@ -222,4 +222,12 @@ describe Visualizaciones do
 
     expect(visualizaciones.de_cliente('nadie@test.com')).to eq []
   end
+
+  it 'deberia devolver las visualizaciones calificadas' do
+    calificada = visualizacion_calificable
+    calificada.calificar(4)
+    allow(repositorio).to receive(:calificadas).and_return([calificada])
+
+    expect(visualizaciones.calificadas).to eq [calificada]
+  end
 end
