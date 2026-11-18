@@ -32,4 +32,8 @@ describe RegistroDeLikes do
 
     expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [0, 1, 0]
   end
+
+  it 'no puede crearse sin opiniones' do
+    expect { described_class.new(matrix, []) }.to raise_error(RegistroDeLikesVacio)
+  end
 end

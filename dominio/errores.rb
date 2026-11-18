@@ -63,3 +63,7 @@ class ErrorDeCalificacion < StandardError; end
 # ------  Errores de notificación ------
 
 class ErrorAlNotificar < StandardError; end
+
+# ------  Errores de likes ------
+
+class RegistroDeLikesVacio < StandardError; end
