@@ -27,7 +27,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "pel-001" con 0 likes, 0 dislikes y 1 neutral
 
-    @wip
     Escenario: LD3 - Una película calificada con 2 cuenta como dislike
       Dado que hoy es "2026-11-17"
       Y que el cliente "juan@gmail.com" calificó con 2 el contenido "pel-001"
