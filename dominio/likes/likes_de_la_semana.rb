@@ -9,13 +9,7 @@ class LikesDeLaSemana
   end
 
   def informe
-    InformeDeLikes.new(Semana.terminada_el(@proveedor_de_fecha.hoy), contenidos,
-                       @visualizaciones.calificadas)
-  end
-
-  private
-
-  def contenidos
-    @catalogo.todas_las_peliculas + @catalogo.todas_las_series
+    InformeDeLikes.new(Semana.terminada_el(@proveedor_de_fecha.hoy),
+                       @catalogo.todos_los_contenidos, @visualizaciones.calificadas)
   end
 end
