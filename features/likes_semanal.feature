@@ -223,7 +223,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "pel-001" con 1 like, 1 dislike y 0 neutrales
 
-    @wip
     Escenario: LD22 - Dos usuarios que califican parecido el mismo contenido suman en el mismo contador
       Dado que el cliente con mail "ana@gmail.com" está registrado
       Y que hoy es "2026-11-17"
