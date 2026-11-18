@@ -27,9 +27,15 @@ def expect_pedido_de_la_visualizacion(pedido)
   expect(pedido.visualizacion.id).to eq @visualizacion['id']
 end
 
+# chat_id es único: el primer cliente usa CHAT_ID_DE_PRUEBA y los siguientes, otros
+def siguiente_chat_id
+  @clientes_registrados = (@clientes_registrados || 0) + 1
+  CHAT_ID_DE_PRUEBA + @clientes_registrados - 1
+end
+
 Dado('que el cliente con mail {string} está registrado') do |email|
   @email = email
-  registrar_usuario(email)
+  registrar_usuario(email, siguiente_chat_id)
 end
 
 Dado('que el cliente finalizó la visualización del contenido {string}') do |identificador|

@@ -78,7 +78,7 @@ Dado('que existe la serie con identificador {string} que tiene {int} capítulos 
   expect(last_response.status).to eq 201
 end
 
-Dado('que existe la serie con identificador {string} que tiene {int} capítulos en la temporada {int}') do
+Dado('que existe la serie/miniserie con identificador {string} que tiene {int} capítulos en la temporada {int}') do
 |identificador, cantidad, numero|
   @identificador_serie = identificador
   @serie = { identificador: identificador, titulo: 'Serie existente', anio: '2017',
