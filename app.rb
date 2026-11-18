@@ -131,6 +131,16 @@ def novedad_a_json(novedad)
     tipo: NOMBRES_DE_TIPO.fetch(novedad.tipo), genero: novedad.genero }
 end
 
+def registro_de_likes_a_json(registro)
+  { contenido: registro.contenido.identificador, likes: registro.likes,
+    dislikes: registro.dislikes, neutral: registro.neutrales }
+end
+
+def informe_de_likes_a_json(informe)
+  { desde: informe.desde.iso8601, hasta: informe.hasta.iso8601,
+    registros: informe.registros.map { |registro| registro_de_likes_a_json(registro) } }
+end
+
 def visualizacion_a_json(visualizacion)
   { id: visualizacion.id,
     usuario: usuario_a_json(visualizacion.usuario),
@@ -329,6 +339,13 @@ get '/novedades' do
 rescue UsuarioNoRegistrado => e
   status 404
   json({ error: e.message })
+end
+
+get '/likes-semanales' do
+  logger.debug('GET /likes-semanales')
+  informe = sistema.likes_semanales
+  status 200
+  json(informe_de_likes_a_json(informe))
 end
 
 post '/visualizaciones' do
