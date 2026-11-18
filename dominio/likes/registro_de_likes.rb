@@ -19,6 +19,8 @@ class RegistroDeLikes
       @likes += 1
     elsif nota >= NOTA_MINIMA_DE_NEUTRAL
       @neutrales += 1
+    else
+      @dislikes += 1
     end
   end
 end
