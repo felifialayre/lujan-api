@@ -193,7 +193,6 @@ Característica: US17 - Likes y dislikes semanales
     Antecedentes:
       Dado que existe la película con identificador "pel-001"
 
-    @wip
     Escenario: LD18 - Un solo usuario con varios contenidos calificados: un registro por contenido
       Dado que existe la película con identificador "pel-002"
       Y que hoy es "2026-11-17"
