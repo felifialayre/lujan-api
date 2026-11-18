@@ -5,7 +5,7 @@ class CalificacionesDelCliente
   end
 
   def aportan_a?(_contenido)
-    true
+    de_la_semana.any?
   end
 
   def promedio
