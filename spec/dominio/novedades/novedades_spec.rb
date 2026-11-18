@@ -36,8 +36,7 @@ describe Novedades do
   end
 
   def catalogo_con(peliculas: [], series: [])
-    allow(catalogo).to receive(:todas_las_peliculas).and_return(peliculas)
-    allow(catalogo).to receive(:todas_las_series).and_return(series)
+    allow(catalogo).to receive(:todos_los_contenidos).and_return(peliculas + series)
   end
 
   it 'reune las peliculas y las series del catalogo' do

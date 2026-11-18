@@ -10,7 +10,7 @@ class Novedades
 
   def recientes(chat_id)
     validar_cliente(chat_id)
-    contenidos = todos_los_contenidos
+    contenidos = @catalogo.todos_los_contenidos
     de_la_semana = de_la_semana(contenidos)
     return de_la_semana unless de_la_semana.empty?
 
@@ -23,10 +23,6 @@ class Novedades
     return unless @clientes.cliente_con_chat_id(chat_id).nil?
 
     raise UsuarioNoRegistrado, 'El usuario no está registrado'
-  end
-
-  def todos_los_contenidos
-    @catalogo.todas_las_peliculas + @catalogo.todas_las_series
   end
 
   def de_la_semana(contenidos)
