@@ -55,7 +55,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "ser-001" con 1 like, 0 dislikes y 0 neutrales
 
-
     Escenario: LD6 - Una serie con el 30% de los capítulos calificados (histórico) y ninguna calificación en los últimos 7 días no se informa
       Dado que hoy es "2026-10-18"
       Y que el cliente "juan@gmail.com" calificó con 5 el capítulo 1 de "ser-001"
@@ -64,7 +63,6 @@ Característica: US17 - Likes y dislikes semanales
       Y que hoy es "2026-11-17"
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe está vacío
-
 
     Escenario: LD7 - Una serie con el 30% de los capítulos calificados (histórico) y promedio 3 cuenta como neutral
       Dado que hoy es "2026-10-18"
@@ -76,7 +74,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "ser-001" con 0 likes, 0 dislikes y 1 neutral
 
-
     Escenario: LD8 - Una serie con el 30% de los capítulos calificados (histórico) y promedio 2 cuenta como dislike
       Dado que hoy es "2026-10-18"
       Y que el cliente "juan@gmail.com" calificó con 5 el capítulo 1 de "ser-001"
@@ -86,7 +83,6 @@ Característica: US17 - Likes y dislikes semanales
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "ser-001" con 0 likes, 1 dislike y 0 neutrales
-
 
     Escenario: LD9 - Una serie con el 30% de los capítulos calificados (histórico) y promedio 3,5 cuenta como neutral
       Dado que hoy es "2026-10-18"
@@ -98,7 +94,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "ser-001" con 0 likes, 0 dislikes y 1 neutral
 
-
     Escenario: LD10 - Una serie con el 30% de los capítulos calificados (histórico) y promedio 2,5 cuenta como dislike
       Dado que hoy es "2026-10-18"
       Y que el cliente "juan@gmail.com" calificó con 5 el capítulo 1 de "ser-001"
@@ -109,14 +104,12 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "ser-001" con 0 likes, 1 dislike y 0 neutrales
 
-
     Escenario: LD11 - Una serie con menos del 30% de los capítulos calificados no se informa
       Dado que hoy es "2026-11-17"
       Y que el cliente "juan@gmail.com" calificó con 5 el capítulo 1 de "ser-001"
       Y que el cliente "juan@gmail.com" calificó con 5 el capítulo 2 de "ser-001"
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe está vacío
-
 
     Escenario: LD12 - Una serie con el 30% de los capítulos calificados (histórico) y un capítulo calificado hace exactamente 7 días se informa
       Dado que hoy es "2026-10-18"
@@ -130,7 +123,6 @@ Característica: US17 - Likes y dislikes semanales
       Y el informe contiene un registro para el contenido "ser-001" con 1 like, 0 dislikes y 0 neutrales
 
   Regla: Una miniserie sigue la misma regla que una serie
-
 
     Escenario: LD13 - Una miniserie sigue la misma regla que una serie
       Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1

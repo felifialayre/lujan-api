@@ -1,0 +1,242 @@
+# Como probar US17 - Likes y dislikes semanales
+#
+# Netflix pide los likes y dislikes de la semana (hoy y los 7 dias anteriores).
+# Hay un registro por contenido (pelicula o serie, nunca por capitulo) con
+# cuantos likes, dislikes y neutrales recibio.
+#    - Pelicula: nota >= 4 like, 3 neutral, < 3 dislike.
+#    - Serie / miniserie: el cliente aporta si califico al menos el 30% de los
+#      capitulos (historico) y al menos uno en la semana. Se valora con el
+#      promedio de sus notas de la semana, con los mismos umbrales.
+#
+# Para calificar en fechas distintas se usa POST /fecha (solo en el ambiente
+# de test, ver test.http). Calificar son dos pasos: registrar la visualizacion
+# y responder la calificacion con el id que devuelve. Antes de cada paso que
+# califica, completar la variable de esa visualizacion (abajo) con el "id" que
+# devolvio el paso anterior. Los ids no se reinician con /reset.
+#
+# Correr los pasos de a uno, en orden. El paso 1 vacia la base, asi que el
+# archivo se puede correr tantas veces como quieras.
+#
+# Que deberias ver
+#    1-6. Preparar: base vacia, hoy = 2026-10-18, dos clientes, "Matrix" y
+#         "Dark" (1 temporada de 10 capitulos).
+#    7-8. Juan califica con 1 el capitulo 1 de "Dark" hace un mes.
+#    9.   hoy = 2026-11-17.
+#    10-13. Juan le pone 4 a "Matrix" y Ana le pone 2.
+#    14-17. Juan califica con 4 los capitulos 2 y 3 de "Dark".
+#    18.  200 con desde "2026-11-10", hasta "2026-11-17" y 2 registros:
+#           matrix: 1 like, 1 dislike, 0 neutral
+#           dark:   1 like (3 de 10 capitulos = 30%; promedio de la semana 4,
+#                   la nota 1 de hace un mes no cuenta para el promedio)
+#    19.  hoy = 2026-11-26: todo lo calificado quedo a mas de 7 dias.
+#    20.  200 con registros: [] (no es un error).
+#    21.  Volver al reloj real. Correr siempre al terminar.
+
+# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
+# @urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000
+
+# Completar con el "id" que devuelve el paso indicado
+@visualizacionDarkC1 = 1
+@visualizacionMatrixJuan = 2
+@visualizacionMatrixAna = 3
+@visualizacionDarkC2 = 4
+@visualizacionDarkC3 = 5
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Fijar el "hoy" hace un mes
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-10-18"
+}
+
+###
+# 3. Registrar a Juan
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "chat_id": 1717001
+}
+
+###
+# 4. Registrar a Ana
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "ana@gmail.com",
+  "chat_id": 1717002
+}
+
+###
+# 5. Cargar la pelicula "Matrix"
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 6. Cargar la serie "Dark" con 10 capitulos en la temporada 1
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Dark",
+  "identificador": "dark",
+  "anio": 2017,
+  "genero": "Misterio",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "dark-c1", "titulo": "Secretos" },
+        { "identificador": "dark-c2", "titulo": "Mentiras" },
+        { "identificador": "dark-c3", "titulo": "Pasado y presente" },
+        { "identificador": "dark-c4", "titulo": "Vidas dobles" },
+        { "identificador": "dark-c5", "titulo": "Verdades" },
+        { "identificador": "dark-c6", "titulo": "Sic mundus creatus est" },
+        { "identificador": "dark-c7", "titulo": "Encrucijadas" },
+        { "identificador": "dark-c8", "titulo": "Lo que se siembra" },
+        { "identificador": "dark-c9", "titulo": "Todo es ahora" },
+        { "identificador": "dark-c10", "titulo": "Alfa y omega" }
+      ]
+    }
+  ]
+}
+
+###
+# 7. Juan ve el capitulo 1 de "Dark" (hace un mes)
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "dark-c1"
+}
+
+###
+# 8. Juan lo califica con 1 (usa visualizacionDarkC1, el id del paso 7)
+POST {{urlBase}}/visualizaciones/{{visualizacionDarkC1}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 1
+}
+
+###
+# 9. Fijar el "hoy" en 2026-11-17
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-17"
+}
+
+###
+# 10. Juan ve "Matrix"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "matrix"
+}
+
+###
+# 11. Juan la califica con 4 (like) (usa visualizacionMatrixJuan, el id del paso 10)
+POST {{urlBase}}/visualizaciones/{{visualizacionMatrixJuan}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 12. Ana ve "Matrix"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "ana@gmail.com",
+  "identificador": "matrix"
+}
+
+###
+# 13. Ana la califica con 2 (dislike) (usa visualizacionMatrixAna, el id del paso 12)
+POST {{urlBase}}/visualizaciones/{{visualizacionMatrixAna}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 2
+}
+
+###
+# 14. Juan ve el capitulo 2 de "Dark"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "dark-c2"
+}
+
+###
+# 15. Juan lo califica con 4 (usa visualizacionDarkC2, el id del paso 14)
+POST {{urlBase}}/visualizaciones/{{visualizacionDarkC2}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 16. Juan ve el capitulo 3 de "Dark"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "dark-c3"
+}
+
+###
+# 17. Juan lo califica con 4 (usa visualizacionDarkC3, el id del paso 16)
+POST {{urlBase}}/visualizaciones/{{visualizacionDarkC3}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 18. Pedir los likes de la semana: "matrix" (1 like, 1 dislike) y "dark" (1 like)
+GET {{urlBase}}/likes-semanales
+
+###
+# 19. Adelantar el "hoy" a 2026-11-26
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-26"
+}
+
+###
+# 20. Pedir los likes de la semana: registros vacio
+GET {{urlBase}}/likes-semanales
+
+###
+# 21. Volver al reloj real
+DELETE {{urlBase}}/fecha
