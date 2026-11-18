@@ -1,14 +1,24 @@
 class RegistroDeLikes
   NOTA_MINIMA_DE_LIKE = 4
+  NOTA_MINIMA_DE_NEUTRAL = 3
 
   attr_reader :contenido, :likes, :dislikes, :neutrales
 
   def initialize(contenido, visualizaciones)
     @contenido = contenido
-    @likes = visualizaciones.count do |visualizacion|
-      visualizacion.calificacion >= NOTA_MINIMA_DE_LIKE
-    end
+    @likes = 0
     @dislikes = 0
     @neutrales = 0
+    visualizaciones.each { |visualizacion| contar(visualizacion.calificacion) }
+  end
+
+  private
+
+  def contar(nota)
+    if nota >= NOTA_MINIMA_DE_LIKE
+      @likes += 1
+    elsif nota >= NOTA_MINIMA_DE_NEUTRAL
+      @neutrales += 1
+    end
   end
 end

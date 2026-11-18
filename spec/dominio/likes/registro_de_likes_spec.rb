@@ -20,4 +20,10 @@ describe RegistroDeLikes do
     expect(registro.contenido).to eq matrix
     expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [1, 0, 0]
   end
+
+  it 'cuenta como neutral una pelicula calificada con 3' do
+    registro = described_class.new(matrix, [calificada(juan, matrix, 3)])
+
+    expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [0, 0, 1]
+  end
 end
