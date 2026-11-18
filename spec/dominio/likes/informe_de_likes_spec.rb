@@ -5,6 +5,9 @@ require_relative '../../../dominio/tiempo/semana'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../../dominio/contenidos/series/serie'
+require_relative '../../../dominio/contenidos/series/temporada'
+require_relative '../../../dominio/contenidos/series/capitulo'
 
 describe InformeDeLikes do
   let(:semana) { Semana.terminada_el(Date.new(2026, 11, 17)) }
@@ -41,5 +44,16 @@ describe InformeDeLikes do
     expect(informe.registros.map(&:contenido)).to eq [matrix, alien]
     expect(informe.registros.map(&:likes)).to eq [1, 0]
     expect(informe.registros.map(&:dislikes)).to eq [0, 1]
+  end
+
+  it 'junta los capitulos de una serie en un unico registro' do
+    capitulos = (1..10).map { |numero| Capitulo.new("ser-001-t1-c#{numero}", "Capitulo #{numero}") }
+    dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, capitulos)])
+    calificadas = capitulos.first(3).map { |capitulo| calificada(juan, capitulo, 4) }
+
+    informe = described_class.new(semana, [matrix, dark], calificadas)
+
+    expect(informe.registros.map(&:contenido)).to eq [dark]
+    expect(informe.registros.first.likes).to eq 1
   end
 end
