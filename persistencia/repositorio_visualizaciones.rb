@@ -31,6 +31,10 @@ class RepositorioVisualizaciones < AbstractRepository
     load_collection pendientes.reverse(:id).all
   end
 
+  def calificadas
+    load_collection dataset.where(estado_calificacion: Calificacion::CALIFICADA).all
+  end
+
   protected
 
   def load_object(a_hash)

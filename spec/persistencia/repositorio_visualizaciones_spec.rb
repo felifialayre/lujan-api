@@ -114,4 +114,17 @@ describe RepositorioVisualizaciones, :integration do
 
     expect(visualizaciones.map(&:id)).to contain_exactly(primera.id, segunda.id)
   end
+
+  it 'deberia buscar solo las visualizaciones calificadas' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    repositorio.save(Visualizacion.new(usuario, pelicula))
+    calificada = Visualizacion.new(usuario, pelicula)
+    calificada.calificar(4)
+    repositorio.save(calificada)
+
+    expect(repositorio.calificadas.map(&:id)).to eq [calificada.id]
+  end
 end
