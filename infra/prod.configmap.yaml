@@ -4,5 +4,6 @@ metadata:
   name: apiconfig
 data:
   APP_MODE: production
+  TEST_ENDPOINTS: "false"
   LOG_LEVEL: info
   PORT: "3000"

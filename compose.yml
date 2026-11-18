@@ -12,6 +12,7 @@ services:
         - .:/app
     environment:
         APP_MODE: "test"
+        TEST_ENDPOINTS: "true"
         PORT: 3000
         TEST_DB_URL: "postgres://postgres:example@test_db:5432/postgres"
         DEV_DB_URL: "postgres://postgres:example@dev_db:5432/postgres"

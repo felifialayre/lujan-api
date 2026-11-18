@@ -1,5 +1,6 @@
 # rubocop:disable all
 ENV['APP_MODE'] = 'test'
+ENV['TEST_ENDPOINTS'] = 'true'
 require 'rack/test'
 require 'rspec/expectations'
 require_relative '../../app.rb'

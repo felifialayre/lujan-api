@@ -17,6 +17,16 @@ MENSAJE_BODY_INVALIDO = 'El body del request debe ser un objeto JSON'.freeze
 
 NOMBRES_DE_TIPO = { pelicula: 'Película', serie: 'Serie', miniserie: 'Miniserie' }.freeze
 
+MENSAJE_FECHA_INVALIDA = "La fecha debe tener formato 'AAAA-MM-DD'".freeze
+
+def construir_sistema(proveedor_de_fecha)
+  repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
+                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
+  notificador = NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil))
+  Sinatra::Application.set :proveedor_de_fecha, proveedor_de_fecha
+  Sinatra::Application.set :sistema, Sistema.new(repositorios, notificador, proveedor_de_fecha)
+end
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -25,11 +35,7 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
-  set :sistema, Sistema.new(repositorios,
-                            NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil)),
-                            ProveedorDeFechaDelSistema.new)
+  construir_sistema(ProveedorDeFechaDelSistema.new)
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
@@ -161,8 +167,52 @@ get '/swagger' do
   servir_swagger
 end
 
-post '/reset' do
-  status 200
+def fecha_parseada(fecha)
+  Date.parse(fecha.to_s)
+rescue Date::Error
+  halt 400, json({ error: MENSAJE_FECHA_INVALIDA })
+end
+
+def vaciar_la_base
+  RepositorioVisualizaciones.new.delete_all
+  RepositorioUsuarios.new.delete_all
+  RepositorioSeries.new.delete_all
+  RepositorioPeliculas.new.delete_all
+end
+
+# Endpoints de infraestructura para probar el sistema a mano: vaciar la base y
+# congelar la fecha, para poder cargar contenido con fecha pasada.
+# Se habilitan con TEST_ENDPOINTS=true, que esta prendido en el ambiente de test
+# y apagado en produccion. No se guardan por APP_MODE porque esa variable elige
+# la base de datos y en los dos ambientes desplegados vale 'production'.
+if ENV['TEST_ENDPOINTS'] == 'true'
+  require_relative './doubles/proveedor_de_fecha_fijo'
+
+  post '/reset' do
+    logger.debug('POST /reset')
+    vaciar_la_base
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.hoy.to_s })
+  end
+
+  get '/fecha' do
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.hoy.to_s })
+  end
+
+  post '/fecha' do
+    logger.debug("POST /fecha: #{@params}")
+    construir_sistema(ProveedorDeFechaFijo.new(fecha_parseada(@params[:fecha])))
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.hoy.to_s })
+  end
+
+  delete '/fecha' do
+    logger.debug('DELETE /fecha')
+    construir_sistema(ProveedorDeFechaDelSistema.new)
+    status 200
+    json({ fecha: settings.proveedor_de_fecha.hoy.to_s })
+  end
 end
 
 get '/usuarios' do
