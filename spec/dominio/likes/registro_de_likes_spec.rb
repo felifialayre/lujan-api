@@ -5,6 +5,9 @@ require_relative '../../../dominio/tiempo/semana'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../../dominio/contenidos/series/serie'
+require_relative '../../../dominio/contenidos/series/temporada'
+require_relative '../../../dominio/contenidos/series/capitulo'
 
 describe RegistroDeLikes do
   let(:hoy) { Date.new(2026, 11, 17) }
@@ -48,5 +51,16 @@ describe RegistroDeLikes do
     registro = described_class.new(matrix, calificadas, semana)
 
     expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [0, 1, 0]
+  end
+
+  it 'cuenta una sola opinion por cliente en una serie, con el promedio de la semana' do
+    capitulos = (1..10).map { |numero| Capitulo.new("ser-001-t1-c#{numero}", "Capitulo #{numero}") }
+    dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, capitulos)])
+    calificadas = [calificada(juan, capitulos[0], 1, Date.new(2026, 10, 18)),
+                   calificada(juan, capitulos[1], 4), calificada(juan, capitulos[2], 3)]
+
+    registro = described_class.new(dark, calificadas, semana)
+
+    expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [0, 0, 1]
   end
 end

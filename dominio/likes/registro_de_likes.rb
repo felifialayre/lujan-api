@@ -1,3 +1,4 @@
+require_relative 'calificaciones_del_cliente'
 require_relative '../errores'
 
 class RegistroDeLikes
@@ -11,16 +12,20 @@ class RegistroDeLikes
     @likes = 0
     @dislikes = 0
     @neutrales = 0
-    de_la_semana(visualizaciones, semana).each do |visualizacion|
-      contar(visualizacion.calificacion)
+    por_cliente(visualizaciones).each do |del_cliente|
+      considerar(CalificacionesDelCliente.new(del_cliente, semana))
     end
     raise RegistroDeLikesVacio if (likes + dislikes + neutrales).zero?
   end
 
   private
 
-  def de_la_semana(visualizaciones, semana)
-    visualizaciones.select { |visualizacion| semana.incluye?(visualizacion.fecha_de_calificacion) }
+  def por_cliente(visualizaciones)
+    visualizaciones.group_by { |visualizacion| visualizacion.usuario.id }.values
+  end
+
+  def considerar(calificaciones)
+    contar(calificaciones.promedio) if calificaciones.aportan_a?(contenido)
   end
 
   def contar(nota)
