@@ -702,7 +702,7 @@
         "/novedades": {
             "get": {
                 "summary": "Obtener las novedades de la semana",
-                "description": "Devuelve las películas y las series cargadas en los últimos 7 días, contando hoy y el día de hace exactamente 7 días. Una serie o miniserie cuenta como novedad si se cargó o si se le agregó un capítulo en ese período. Si no hay contenido de los últimos 7 días, devuelve el contenido más reciente del catálogo. Si el catálogo está vacío, devuelve una lista vacía. El usuario debe estar registrado, si no, se devuelve 404.",
+                "description": "Devuelve las películas y las series cargadas en los últimos 7 días, contando hoy y el día de hace exactamente 7 días. Una serie o miniserie cuenta como novedad si se cargó o si se le agregó un capítulo en ese período. Si no hay contenido de los últimos 7 días, devuelve el contenido más reciente del catálogo. Si el catálogo está vacío, devuelve una lista vacía. El chat_id es obligatorio y debe ser un número entero, si no, se devuelve 400. El usuario debe estar registrado, si no, se devuelve 404.",
                 "operationId": "Obtener novedades",
                 "tags": [
                     "novedades"
@@ -727,6 +727,16 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Response200Novedades"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Falta el chat_id o no es un número entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Error"
                                 }
                             }
                         }

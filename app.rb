@@ -40,6 +40,11 @@ def habilitar_cors(response)
   response.headers['Access-Control-Allow-Headers'] = 'Origin, Content-Type, Accept, Authorization'
 end
 
+def entero(params, nombre)
+  Integer(params[nombre], 10, exception: false) ||
+    halt(400, json({ error: "El #{nombre} debe ser un número entero" }))
+end
+
 def body_parseado(body)
   JSON.parse(body, symbolize_names: true)
 rescue JSON::ParserError
@@ -268,7 +273,7 @@ end
 
 get '/novedades' do
   logger.debug("GET /novedades: #{params}")
-  novedades = sistema.novedades(params[:chat_id].to_i)
+  novedades = sistema.novedades(entero(params, :chat_id))
   status 200
   json({ novedades: novedades.map { |novedad| novedad_a_json(novedad) } })
 rescue UsuarioNoRegistrado => e
