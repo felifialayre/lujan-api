@@ -33,6 +33,14 @@ describe CalificacionesDelCliente do
     expect(resultado.aportan_a?(dark)).to be false
   end
 
+  it 'no cuentan dos veces el mismo capitulo para el 30%' do
+    resultado = calificaciones(calificada(juan, capitulo(dark, 1), 5),
+                               calificada(juan, capitulo(dark, 1), 5),
+                               calificada(juan, capitulo(dark, 2), 5))
+
+    expect(resultado.aportan_a?(dark)).to be false
+  end
+
   it 'promedian solo las notas de la semana' do
     resultado = calificaciones(calificada(juan, capitulo(dark, 1), 1, hace_un_mes),
                                calificada(juan, capitulo(dark, 2), 4),

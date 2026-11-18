@@ -19,7 +19,7 @@ class CalificacionesDelCliente
   end
 
   def alcanzan_serie?(serie)
-    @visualizaciones.size * 100 >= serie.cantidad_de_capitulos * PORCENTAJE_MINIMO_DE_CAPITULOS
+    capitulos_calificados * 100 >= serie.cantidad_de_capitulos * PORCENTAJE_MINIMO_DE_CAPITULOS
   end
 
   private
@@ -28,5 +28,9 @@ class CalificacionesDelCliente
     @visualizaciones.select do |visualizacion|
       @semana.incluye?(visualizacion.fecha_de_calificacion)
     end
+  end
+
+  def capitulos_calificados
+    @visualizaciones.map { |visualizacion| visualizacion.visualizable.identificador }.uniq.size
   end
 end
