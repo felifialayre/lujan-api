@@ -203,7 +203,6 @@ Característica: US17 - Likes y dislikes semanales
       Y el informe contiene un registro para el contenido "pel-001" con 1 like, 0 dislikes y 0 neutrales
       Y el informe contiene un registro para el contenido "pel-002" con 0 likes, 1 dislike y 0 neutrales
 
-    @wip
     Escenario: LD19 - Varios usuarios con contenidos distintos: un registro por contenido
       Dado que existe la película con identificador "pel-002"
       Y que el cliente con mail "ana@gmail.com" está registrado
