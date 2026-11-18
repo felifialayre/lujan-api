@@ -20,7 +20,6 @@ Característica: US17 - Likes y dislikes semanales
       Y el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "pel-001" con 1 like, 0 dislikes y 0 neutrales
 
-    @wip
     Escenario: LD2 - Una película calificada con 3 cuenta como neutral
       Dado que hoy es "2026-11-17"
       Y que el cliente "juan@gmail.com" calificó con 3 el contenido "pel-001"
