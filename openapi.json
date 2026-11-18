@@ -49,6 +49,10 @@
             "description": "Contenido nuevo para los usuarios"
         },
         {
+            "name": "likes",
+            "description": "Opinión de los usuarios sobre los contenidos"
+        },
+        {
             "name": "test",
             "description": "Endpoints de infraestructura para probar el sistema a mano. Sólo existen si la variable de entorno TEST_ENDPOINTS vale 'true', que es el caso del ambiente de test. En producción no están definidos y cualquier llamada devuelve 404."
         }
@@ -873,6 +877,28 @@
                     }
                 }
             }
+        },
+        "/likes-semanales": {
+            "get": {
+                "summary": "Obtener los likes y dislikes de la semana",
+                "description": "Devuelve cuántos likes, dislikes y neutrales recibió cada contenido calificado en los últimos 7 días.",
+                "operationId": "Obtener likes semanales",
+                "tags": [
+                    "likes"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Informe de likes de la semana (registros puede estar vacío)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200LikesSemanales"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1507,6 +1533,49 @@
                         "type": "string",
                         "format": "date",
                         "example": "2026-11-15"
+                    }
+                }
+            },
+            "RegistroDeLikes": {
+                "type": "object",
+                "properties": {
+                    "contenido": {
+                        "type": "string",
+                        "description": "Identificador de la película o de la serie",
+                        "example": "pel-001"
+                    },
+                    "likes": {
+                        "type": "integer",
+                        "example": 12
+                    },
+                    "dislikes": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "neutral": {
+                        "type": "integer",
+                        "example": 9
+                    }
+                }
+            },
+            "Response200LikesSemanales": {
+                "type": "object",
+                "properties": {
+                    "desde": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-11-10"
+                    },
+                    "hasta": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-11-17"
+                    },
+                    "registros": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RegistroDeLikes"
+                        }
                     }
                 }
             }
