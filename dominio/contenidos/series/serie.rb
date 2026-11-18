@@ -63,6 +63,10 @@ class Serie
     miniserie? ? :miniserie : :serie
   end
 
+  def incluye?(visualizable)
+    capitulos.any? { |capitulo| capitulo.identificador == visualizable.identificador }
+  end
+
   private
 
   def validar_presencia(*campos)

@@ -164,4 +164,16 @@ describe Serie do
         .to raise_error(CapituloRepetido)
     end
   end
+
+  describe 'como contenido de los likes' do
+    let(:capitulo) { Capitulo.new('ser-001-t1-c1', 'Capitulo 1') }
+    let(:dark) do
+      described_class.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, [capitulo])])
+    end
+
+    it 'incluye a sus capitulos y no a otros' do
+      expect(dark.incluye?(capitulo)).to be true
+      expect(dark.incluye?(Capitulo.new('ser-002-t1-c1', 'Otro'))).to be false
+    end
+  end
 end
