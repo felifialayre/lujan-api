@@ -34,7 +34,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "pel-001" con 0 likes, 1 dislike y 0 neutrales
 
-    @wip
     Escenario: LD4 - Una película sin calificar no se informa
       Dado que el cliente "juan@gmail.com" no calificó el contenido "pel-001"
       Y que hoy es "2026-11-17"
