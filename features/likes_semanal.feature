@@ -171,7 +171,6 @@ Característica: US17 - Likes y dislikes semanales
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe está vacío
 
-    @wip
     Escenario: LD17 - Sin calificaciones en los últimos 7 días el informe está vacío
       Dado que hoy es "2026-10-18"
       Y que el cliente "juan@gmail.com" calificó con 4 el contenido "pel-001"
