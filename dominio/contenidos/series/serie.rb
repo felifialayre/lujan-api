@@ -67,6 +67,10 @@ class Serie
     capitulos.any? { |capitulo| capitulo.identificador == visualizable.identificador }
   end
 
+  def alcanzado_por?(calificaciones)
+    calificaciones.alcanzan_serie?(self)
+  end
+
   private
 
   def validar_presencia(*campos)

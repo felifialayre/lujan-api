@@ -175,5 +175,12 @@ describe Serie do
       expect(dark.incluye?(capitulo)).to be true
       expect(dark.incluye?(Capitulo.new('ser-002-t1-c1', 'Otro'))).to be false
     end
+
+    it 'le pide a las calificaciones que decidan como serie' do
+      calificaciones = double('calificaciones')
+      allow(calificaciones).to receive(:alcanzan_serie?).with(dark).and_return(false)
+
+      expect(dark.alcanzado_por?(calificaciones)).to be false
+    end
   end
 end
