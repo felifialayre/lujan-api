@@ -11,4 +11,8 @@ class Semana
     @desde = desde
     @hasta = hasta
   end
+
+  def incluye?(fecha)
+    fecha.between?(desde, hasta)
+  end
 end
