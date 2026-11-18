@@ -34,6 +34,10 @@ class Pelicula < ContenidoVisualizable
     :pelicula
   end
 
+  def incluye?(visualizable)
+    identificador == visualizable.identificador
+  end
+
   private
 
   def validar_presencia(*campos)

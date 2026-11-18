@@ -72,4 +72,13 @@ describe Pelicula do
         .to raise_error(CamposFaltantes) { |error| expect(error.motivo).to eq 'campos_faltantes' }
     end
   end
+
+  describe 'como contenido de los likes' do
+    let(:matrix) { Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción') }
+
+    it 'se incluye a si misma' do
+      expect(matrix.incluye?(Pelicula.new('Matrix', 'pel-001', 1999, 'Drama'))).to be true
+      expect(matrix.incluye?(Pelicula.new('Alien', 'pel-002', 1979, 'Terror'))).to be false
+    end
+  end
 end
