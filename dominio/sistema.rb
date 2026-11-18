@@ -10,7 +10,7 @@ class Sistema
     @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series,
                                             proveedor_de_fecha)
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
-                                           @catalogo, notificador)
+                                           @catalogo, notificador, proveedor_de_fecha)
     @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
   end

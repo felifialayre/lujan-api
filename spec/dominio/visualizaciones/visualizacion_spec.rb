@@ -1,9 +1,12 @@
 require 'spec_helper'
+require 'date'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 
 describe Visualizacion do
+  let(:hoy) { Date.new(2026, 11, 17) }
+
   it 'deberia exponer el usuario y el visualizable' do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
@@ -71,7 +74,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion('no')
+    visualizacion.registrar_calificacion('no', hoy)
 
     expect(visualizacion.estado).to eq 'descartada'
   end
@@ -81,7 +84,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4)
+    visualizacion.registrar_calificacion(4, hoy)
 
     expect(visualizacion.calificacion).to eq 4
   end
@@ -90,7 +93,7 @@ describe Visualizacion do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
 
-    visualizacion = described_class.new(usuario, pelicula, 10, Calificada.new(4))
+    visualizacion = described_class.new(usuario, pelicula, 10, Calificada.new(4, hoy))
 
     expect(visualizacion.estado).to eq 'calificada'
     expect(visualizacion.calificacion).to eq 4
@@ -101,7 +104,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(6) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion(6, hoy) }.to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia rechazar una respuesta menor a 1' do
@@ -109,7 +112,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(0) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion(0, hoy) }.to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia rechazar una respuesta de texto' do
@@ -117,7 +120,8 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion('excelente') }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion('excelente', hoy) }
+      .to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia seguir pendiente despues de una respuesta invalida' do
@@ -125,7 +129,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(6) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.registrar_calificacion(6, hoy) }.to raise_error(ErrorDeCalificacion)
 
     expect(visualizacion.estado).to eq 'pendiente'
     expect(visualizacion.calificacion).to be_nil
@@ -136,8 +140,8 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4)
-    visualizacion.registrar_calificacion('no')
+    visualizacion.registrar_calificacion(4, hoy)
+    visualizacion.registrar_calificacion('no', hoy)
 
     expect(visualizacion.estado).to eq 'descartada'
     expect(visualizacion.calificacion).to be_nil
@@ -148,8 +152,8 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4)
-    visualizacion.registrar_calificacion(2)
+    visualizacion.registrar_calificacion(4, hoy)
+    visualizacion.registrar_calificacion(2, hoy)
 
     expect(visualizacion.estado).to eq 'calificada'
     expect(visualizacion.calificacion).to eq 2
@@ -160,8 +164,8 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion('no')
-    visualizacion.registrar_calificacion(5)
+    visualizacion.registrar_calificacion('no', hoy)
+    visualizacion.registrar_calificacion(5, hoy)
 
     expect(visualizacion.estado).to eq 'calificada'
     expect(visualizacion.calificacion).to eq 5
@@ -172,7 +176,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4)
+    visualizacion.registrar_calificacion(4, hoy)
 
     expect(visualizacion.respondida?).to be true
   end
@@ -182,7 +186,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion('no')
+    visualizacion.registrar_calificacion('no', hoy)
 
     expect(visualizacion.respondida?).to be true
   end

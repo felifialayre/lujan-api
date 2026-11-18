@@ -1,4 +1,5 @@
 require 'spec_helper'
+require 'date'
 require_relative '../../../dominio/visualizaciones/visualizaciones'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
@@ -8,13 +9,17 @@ require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
 require_relative '../../../dominio/calificaciones/notificador'
 require_relative '../../../persistencia/repositorio_visualizaciones'
+require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Visualizaciones do
   let(:repositorio) { instance_double(RepositorioVisualizaciones) }
   let(:clientes) { instance_double(Clientes) }
   let(:catalogo) { instance_double(Catalogo) }
   let(:notificador) { instance_double(Notificador) }
-  let(:visualizaciones) { described_class.new(repositorio, clientes, catalogo, notificador) }
+  let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 17)) }
+  let(:visualizaciones) do
+    described_class.new(repositorio, clientes, catalogo, notificador, proveedor_de_fecha)
+  end
 
   let(:usuario) { Usuario.new('juan@test.com', 123, 1) }
   let(:pelicula) { Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2) }
@@ -114,7 +119,7 @@ describe Visualizaciones do
   it 'no deberia pedir la calificacion si el usuario ya respondio esa pelicula' do
     preparar_visualizacion
     anterior = Visualizacion.new(usuario, pelicula, 9)
-    anterior.registrar_calificacion(4)
+    anterior.registrar_calificacion(4, Date.new(2026, 11, 17))
     allow(repositorio).to receive(:buscar_de).and_return([anterior])
     allow(notificador).to receive(:pedir_calificacion)
 
@@ -178,7 +183,7 @@ describe Visualizaciones do
 
   it 'no deberia devolver como pendiente una visualizacion de un contenido ya respondido' do
     respondida = Visualizacion.new(usuario, pelicula, 10)
-    respondida.registrar_calificacion(4)
+    respondida.registrar_calificacion(4, Date.new(2026, 11, 17))
     sin_pedido = Visualizacion.new(usuario, pelicula, 11)
     allow(clientes).to receive(:cliente_con_chat_id).with(123).and_return(usuario)
     allow(repositorio).to receive(:pendientes_de).with(usuario).and_return([sin_pedido])
@@ -229,5 +234,15 @@ describe Visualizaciones do
     allow(repositorio).to receive(:calificadas).and_return([calificada])
 
     expect(visualizaciones.calificadas).to eq [calificada]
+  end
+
+  it 'deberia guardar la fecha de hoy al calificar' do
+    visualizacion = visualizacion_calificable
+    allow(repositorio).to receive(:find).with(10).and_return(visualizacion)
+    allow(repositorio).to receive(:save)
+
+    visualizaciones.calificar(10, 4)
+
+    expect(visualizacion.fecha_de_calificacion).to eq Date.new(2026, 11, 17)
   end
 end

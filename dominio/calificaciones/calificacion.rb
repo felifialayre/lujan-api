@@ -4,15 +4,15 @@ class Calificacion
   DESCARTADA = 'descartada'.freeze
   SIN_CALIFICAR = 'no'.freeze
 
-  def self.desde_respuesta(respuesta)
+  def self.desde_respuesta(respuesta, fecha)
     return Descartada.new if respuesta == SIN_CALIFICAR
 
-    Calificada.new(respuesta)
+    Calificada.new(respuesta, fecha)
   end
 
   def self.desde(nombre, puntaje)
     case nombre
-    when CALIFICADA then Calificada.new(puntaje)
+    when CALIFICADA then Calificada.new(puntaje, nil)
     when DESCARTADA then Descartada.new
     else Pendiente.new
     end
@@ -27,6 +27,10 @@ class Calificacion
   end
 
   def puntaje
+    nil
+  end
+
+  def fecha
     nil
   end
 end

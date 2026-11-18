@@ -21,19 +21,23 @@ class Visualizacion
   end
 
   def calificar(puntaje)
-    @calificacion = Calificada.new(puntaje)
+    @calificacion = Calificada.new(puntaje, nil)
   end
 
   def descartar_calificacion
     @calificacion = Descartada.new
   end
 
-  def registrar_calificacion(respuesta)
-    @calificacion = Calificacion.desde_respuesta(respuesta)
+  def registrar_calificacion(respuesta, fecha)
+    @calificacion = Calificacion.desde_respuesta(respuesta, fecha)
   end
 
   def calificacion
     @calificacion.puntaje
+  end
+
+  def fecha_de_calificacion
+    @calificacion.fecha
   end
 
   def estado

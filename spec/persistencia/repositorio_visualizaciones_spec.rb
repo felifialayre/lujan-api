@@ -1,4 +1,5 @@
 require 'integration_helper'
+require 'date'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../dominio/usuarios/usuario'
 require_relative '../../dominio/contenidos/peliculas/pelicula'
@@ -74,7 +75,7 @@ describe RepositorioVisualizaciones, :integration do
     RepositorioPeliculas.new.save(pelicula)
     primera = repositorio.save(Visualizacion.new(usuario, pelicula))
     calificada = Visualizacion.new(usuario, pelicula)
-    calificada.registrar_calificacion(4)
+    calificada.registrar_calificacion(4, Date.new(2026, 11, 17))
     repositorio.save(calificada)
     ultima = repositorio.save(Visualizacion.new(usuario, pelicula))
 

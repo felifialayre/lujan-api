@@ -3,11 +3,12 @@ require_relative '../calificaciones/pedido_de_calificacion'
 require_relative '../errores'
 
 class Visualizaciones
-  def initialize(repositorio_visualizaciones, clientes, catalogo, notificador)
+  def initialize(repositorio_visualizaciones, clientes, catalogo, notificador, proveedor_de_fecha)
     @repositorio_visualizaciones = repositorio_visualizaciones
     @clientes = clientes
     @catalogo = catalogo
     @notificador = notificador
+    @proveedor_de_fecha = proveedor_de_fecha
   end
 
   def registrar(email, identificador)
@@ -26,7 +27,7 @@ class Visualizaciones
 
   def calificar(visualizacion_id, respuesta)
     visualizacion = @repositorio_visualizaciones.find(visualizacion_id)
-    visualizacion.registrar_calificacion(respuesta)
+    visualizacion.registrar_calificacion(respuesta, @proveedor_de_fecha.hoy)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
   rescue ErrorDeCalificacion
