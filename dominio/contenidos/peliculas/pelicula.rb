@@ -38,6 +38,10 @@ class Pelicula < ContenidoVisualizable
     identificador == visualizable.identificador
   end
 
+  def alcanzado_por?(calificaciones)
+    calificaciones.alcanzan_pelicula?(self)
+  end
+
   private
 
   def validar_presencia(*campos)

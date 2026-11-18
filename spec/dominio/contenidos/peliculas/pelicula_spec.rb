@@ -80,5 +80,12 @@ describe Pelicula do
       expect(matrix.incluye?(Pelicula.new('Matrix', 'pel-001', 1999, 'Drama'))).to be true
       expect(matrix.incluye?(Pelicula.new('Alien', 'pel-002', 1979, 'Terror'))).to be false
     end
+
+    it 'le pide a las calificaciones que decidan como pelicula' do
+      calificaciones = double('calificaciones')
+      allow(calificaciones).to receive(:alcanzan_pelicula?).with(matrix).and_return(true)
+
+      expect(matrix.alcanzado_por?(calificaciones)).to be true
+    end
   end
 end
