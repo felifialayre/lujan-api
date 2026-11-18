@@ -214,7 +214,6 @@ Característica: US17 - Likes y dislikes semanales
       Y el informe contiene un registro para el contenido "pel-001" con 1 like, 0 dislikes y 0 neutrales
       Y el informe contiene un registro para el contenido "pel-002" con 0 likes, 0 dislikes y 1 neutral
 
-    @wip
     Escenario: LD20 - Dos usuarios que califican distinto el mismo contenido generan un solo registro
       Dado que el cliente con mail "ana@gmail.com" está registrado
       Y que hoy es "2026-11-17"
