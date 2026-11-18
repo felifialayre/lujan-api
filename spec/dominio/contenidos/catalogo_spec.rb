@@ -122,4 +122,13 @@ describe Catalogo do
     expect { catalogo.validar_disponibilidad_de([disponible, ocupado]) }
       .to raise_error CapituloRepetido
   end
+
+  it 'deberia reunir las peliculas y las series como contenidos' do
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    serie = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [])
+    allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
+    allow(repositorio_series).to receive(:all).and_return([serie])
+
+    expect(catalogo.todos_los_contenidos).to eq [pelicula, serie]
+  end
 end

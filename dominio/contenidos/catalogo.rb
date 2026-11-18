@@ -74,4 +74,8 @@ class Catalogo
   def todas_las_series
     @series.todas
   end
+
+  def todos_los_contenidos
+    todas_las_peliculas + todas_las_series
+  end
 end
