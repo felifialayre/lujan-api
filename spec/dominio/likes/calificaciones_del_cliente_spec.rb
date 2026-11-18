@@ -18,6 +18,13 @@ describe CalificacionesDelCliente do
     expect(calificaciones(calificada(juan, matrix, 4, hace_un_mes)).aportan_a?(matrix)).to be false
   end
 
+  it 'no aportan a una serie con menos del 30% de los capitulos calificados' do
+    resultado = calificaciones(calificada(juan, capitulo(dark, 1), 5),
+                               calificada(juan, capitulo(dark, 2), 5))
+
+    expect(resultado.aportan_a?(dark)).to be false
+  end
+
   it 'promedian solo las notas de la semana' do
     resultado = calificaciones(calificada(juan, capitulo(dark, 1), 1, hace_un_mes),
                                calificada(juan, capitulo(dark, 2), 4),

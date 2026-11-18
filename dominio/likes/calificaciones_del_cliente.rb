@@ -4,12 +4,20 @@ class CalificacionesDelCliente
     @semana = semana
   end
 
-  def aportan_a?(_contenido)
-    de_la_semana.any?
+  def aportan_a?(contenido)
+    de_la_semana.any? && contenido.alcanzado_por?(self)
   end
 
   def promedio
     de_la_semana.sum(&:calificacion).fdiv(de_la_semana.size)
+  end
+
+  def alcanzan_pelicula?(_pelicula)
+    true
+  end
+
+  def alcanzan_serie?(_serie)
+    false
   end
 
   private
