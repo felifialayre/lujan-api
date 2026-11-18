@@ -53,6 +53,14 @@ describe RegistroDeLikes do
     expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [0, 1, 0]
   end
 
+  it 'suma las opiniones de varios clientes' do
+    calificadas = [calificada(juan, matrix, 5), calificada(ana, matrix, 4)]
+
+    registro = described_class.new(matrix, calificadas, semana)
+
+    expect([registro.likes, registro.dislikes, registro.neutrales]).to eq [2, 0, 0]
+  end
+
   it 'cuenta una sola opinion por cliente en una serie, con el promedio de la semana' do
     capitulos = (1..10).map { |numero| Capitulo.new("ser-001-t1-c#{numero}", "Capitulo #{numero}") }
     dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, capitulos)])
