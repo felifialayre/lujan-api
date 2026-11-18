@@ -178,7 +178,6 @@ Característica: US17 - Likes y dislikes semanales
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe está vacío
 
-    @wip
     Escenario: LD21 - De un contenido con calificaciones viejas y nuevas solo se cuentan las de la última semana
       Dado que el cliente con mail "ana@gmail.com" está registrado
       Y que hoy es "2026-11-09"
