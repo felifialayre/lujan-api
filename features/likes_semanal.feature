@@ -164,7 +164,6 @@ Característica: US17 - Likes y dislikes semanales
       Entonces el informe tiene exactamente 1 registro
       Y el informe contiene un registro para el contenido "pel-001" con 1 like, 0 dislikes y 0 neutrales
 
-    @wip
     Escenario: LD16 - Una calificación hecha hace 8 días no se informa
       Dado que hoy es "2026-11-09"
       Y que el cliente "juan@gmail.com" calificó con 4 el contenido "pel-001"
