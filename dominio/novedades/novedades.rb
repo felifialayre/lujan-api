@@ -1,8 +1,7 @@
 require_relative '../errores'
+require_relative '../tiempo/semana'
 
 class Novedades
-  DIAS = 7
-
   def initialize(catalogo, clientes, proveedor_de_fecha)
     @catalogo = catalogo
     @clientes = clientes
@@ -31,11 +30,7 @@ class Novedades
   end
 
   def de_la_semana(contenidos)
-    hoy = @proveedor_de_fecha.hoy
-    contenidos.select { |contenido| de_la_semana?(contenido.fecha_de_novedad, hoy) }
-  end
-
-  def de_la_semana?(fecha, hoy)
-    fecha >= hoy - DIAS && fecha <= hoy
+    semana = Semana.terminada_el(@proveedor_de_fecha.hoy)
+    contenidos.select { |contenido| semana.incluye?(contenido.fecha_de_novedad) }
   end
 end
