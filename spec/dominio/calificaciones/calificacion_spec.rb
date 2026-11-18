@@ -28,8 +28,8 @@ describe Calificacion do
   end
 
   it 'deberia reconstruir cada calificacion desde lo persistido' do
-    expect(described_class.desde(Calificacion::PENDIENTE, nil)).to be_a Pendiente
-    expect(described_class.desde(Calificacion::DESCARTADA, nil)).to be_a Descartada
-    expect(described_class.desde(Calificacion::CALIFICADA, 5).puntaje).to eq 5
+    expect(described_class.desde(Calificacion::PENDIENTE, nil, nil)).to be_a Pendiente
+    expect(described_class.desde(Calificacion::DESCARTADA, nil, nil)).to be_a Descartada
+    expect(described_class.desde(Calificacion::CALIFICADA, 5, hoy).puntaje).to eq 5
   end
 end

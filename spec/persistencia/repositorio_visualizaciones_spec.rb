@@ -128,4 +128,16 @@ describe RepositorioVisualizaciones, :integration do
 
     expect(repositorio.calificadas.map(&:id)).to eq [calificada.id]
   end
+
+  it 'deberia guardar y recuperar la fecha de la calificacion' do
+    usuario = Usuario.new('juan@test.com', 123)
+    RepositorioUsuarios.new.save(usuario)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    RepositorioPeliculas.new.save(pelicula)
+    visualizacion = Visualizacion.new(usuario, pelicula)
+    visualizacion.registrar_calificacion(4, Date.new(2026, 11, 10))
+    repositorio.save(visualizacion)
+
+    expect(repositorio.find(visualizacion.id).fecha_de_calificacion).to eq Date.new(2026, 11, 10)
+  end
 end

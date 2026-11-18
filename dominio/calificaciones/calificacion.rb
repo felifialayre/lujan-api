@@ -10,9 +10,9 @@ class Calificacion
     Calificada.new(respuesta, fecha)
   end
 
-  def self.desde(nombre, puntaje)
+  def self.desde(nombre, puntaje, fecha)
     case nombre
-    when CALIFICADA then Calificada.new(puntaje, nil)
+    when CALIFICADA then Calificada.new(puntaje, fecha)
     when DESCARTADA then Descartada.new
     else Pendiente.new
     end
