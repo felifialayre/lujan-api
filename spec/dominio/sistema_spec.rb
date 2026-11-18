@@ -273,7 +273,7 @@ describe Sistema do
   it 'deberia devolver el informe de likes de la semana' do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
     calificada = Visualizacion.new(Usuario.new('juan@test.com', 123, 1), pelicula)
-    calificada.calificar(4)
+    calificada.calificar(4, Date.new(2026, 11, 15))
     allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
     allow(repositorio_series).to receive(:all).and_return([])
     allow(repositorio_visualizaciones).to receive(:calificadas).and_return([calificada])

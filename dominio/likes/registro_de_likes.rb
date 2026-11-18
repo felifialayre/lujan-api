@@ -6,16 +6,22 @@ class RegistroDeLikes
 
   attr_reader :contenido, :likes, :dislikes, :neutrales
 
-  def initialize(contenido, visualizaciones)
+  def initialize(contenido, visualizaciones, semana)
     @contenido = contenido
     @likes = 0
     @dislikes = 0
     @neutrales = 0
-    visualizaciones.each { |visualizacion| contar(visualizacion.calificacion) }
+    de_la_semana(visualizaciones, semana).each do |visualizacion|
+      contar(visualizacion.calificacion)
+    end
     raise RegistroDeLikesVacio if (likes + dislikes + neutrales).zero?
   end
 
   private
+
+  def de_la_semana(visualizaciones, semana)
+    visualizaciones.select { |visualizacion| semana.incluye?(visualizacion.fecha_de_calificacion) }
+  end
 
   def contar(nota)
     if nota >= NOTA_MINIMA_DE_LIKE

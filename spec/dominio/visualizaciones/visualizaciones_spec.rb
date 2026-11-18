@@ -230,7 +230,7 @@ describe Visualizaciones do
 
   it 'deberia devolver las visualizaciones calificadas' do
     calificada = visualizacion_calificable
-    calificada.calificar(4)
+    calificada.calificar(4, Date.new(2026, 11, 17))
     allow(repositorio).to receive(:calificadas).and_return([calificada])
 
     expect(visualizaciones.calificadas).to eq [calificada]

@@ -13,7 +13,7 @@ describe InformeDeLikes do
 
   def calificada(usuario, visualizable, nota)
     visualizacion = Visualizacion.new(usuario, visualizable)
-    visualizacion.calificar(nota)
+    visualizacion.calificar(nota, Date.new(2026, 11, 17))
     visualizacion
   end
 

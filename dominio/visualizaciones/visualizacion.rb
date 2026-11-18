@@ -20,8 +20,8 @@ class Visualizacion
     @calificacion = calificacion
   end
 
-  def calificar(puntaje)
-    @calificacion = Calificada.new(puntaje, nil)
+  def calificar(puntaje, fecha)
+    @calificacion = Calificada.new(puntaje, fecha)
   end
 
   def descartar_calificacion

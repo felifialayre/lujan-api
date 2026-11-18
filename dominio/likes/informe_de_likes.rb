@@ -20,7 +20,7 @@ class InformeDeLikes
   private
 
   def registro_de(contenido, calificadas)
-    RegistroDeLikes.new(contenido, calificadas)
+    RegistroDeLikes.new(contenido, calificadas, @semana)
   rescue RegistroDeLikesVacio
     nil
   end

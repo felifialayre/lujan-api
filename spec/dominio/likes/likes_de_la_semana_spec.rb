@@ -17,7 +17,7 @@ describe LikesDeLaSemana do
 
   it 'arma el informe de la semana con los contenidos del catalogo y sus calificaciones' do
     calificada = Visualizacion.new(Usuario.new('juan@test.com', 123, 1), matrix)
-    calificada.calificar(4)
+    calificada.calificar(4, Date.new(2026, 11, 17))
     allow(catalogo).to receive(:todas_las_peliculas).and_return([matrix])
     allow(catalogo).to receive(:todas_las_series).and_return([])
     allow(visualizaciones).to receive(:calificadas).and_return([calificada])

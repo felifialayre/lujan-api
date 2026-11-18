@@ -44,7 +44,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.calificar(4)
+    visualizacion.calificar(4, hoy)
 
     expect(visualizacion.calificacion).to eq 4
   end
@@ -54,7 +54,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.calificar(4)
+    visualizacion.calificar(4, hoy)
 
     expect(visualizacion.estado).to eq 'calificada'
   end

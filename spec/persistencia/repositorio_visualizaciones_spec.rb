@@ -35,7 +35,7 @@ describe RepositorioVisualizaciones, :integration do
     visualizacion = Visualizacion.new(usuario, pelicula)
     repositorio.save(visualizacion)
 
-    visualizacion.calificar(4)
+    visualizacion.calificar(4, Date.new(2026, 11, 17))
     repositorio.save(visualizacion)
 
     expect(repositorio.find(visualizacion.id).calificacion).to eq 4
@@ -123,7 +123,7 @@ describe RepositorioVisualizaciones, :integration do
     RepositorioPeliculas.new.save(pelicula)
     repositorio.save(Visualizacion.new(usuario, pelicula))
     calificada = Visualizacion.new(usuario, pelicula)
-    calificada.calificar(4)
+    calificada.calificar(4, Date.new(2026, 11, 17))
     repositorio.save(calificada)
 
     expect(repositorio.calificadas.map(&:id)).to eq [calificada.id]
