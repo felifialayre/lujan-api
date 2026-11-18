@@ -45,6 +45,14 @@ describe CalificacionesDelCliente do
     expect(resultado.aportan_a?(dark)).to be false
   end
 
+  it 'no aportan a una serie sin capitulos calificados en la semana' do
+    resultado = calificaciones(calificada(juan, capitulo(dark, 1), 5, hace_un_mes),
+                               calificada(juan, capitulo(dark, 2), 5, hace_un_mes),
+                               calificada(juan, capitulo(dark, 3), 5, hace_un_mes))
+
+    expect(resultado.aportan_a?(dark)).to be false
+  end
+
   it 'promedian solo las notas de la semana' do
     resultado = calificaciones(calificada(juan, capitulo(dark, 1), 1, hace_un_mes),
                                calificada(juan, capitulo(dark, 2), 4),
