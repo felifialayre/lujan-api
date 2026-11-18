@@ -2,6 +2,7 @@ require_relative 'contenidos/catalogo'
 require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizaciones'
 require_relative 'novedades/novedades'
+require_relative 'likes/likes_de_la_semana'
 
 class Sistema
   def initialize(repositorios, notificador, proveedor_de_fecha)
@@ -11,6 +12,11 @@ class Sistema
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador)
     @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
+    @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
+  end
+
+  def likes_semanales
+    @likes_de_la_semana.informe
   end
 
   def novedades(chat_id)

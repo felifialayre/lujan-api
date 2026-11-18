@@ -269,4 +269,19 @@ describe Sistema do
     expect { sistema.registrar_lote_peliculas([]) }
       .to raise_error(LoteVacio, 'El lote no puede estar vacío')
   end
+
+  it 'deberia devolver el informe de likes de la semana' do
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    calificada = Visualizacion.new(Usuario.new('juan@test.com', 123, 1), pelicula)
+    calificada.calificar(4)
+    allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
+    allow(repositorio_series).to receive(:all).and_return([])
+    allow(repositorio_visualizaciones).to receive(:calificadas).and_return([calificada])
+
+    informe = sistema.likes_semanales
+
+    expect(informe.desde).to eq Date.new(2026, 11, 8)
+    expect(informe.hasta).to eq Date.new(2026, 11, 15)
+    expect(informe.registros.map(&:likes)).to eq [1]
+  end
 end
