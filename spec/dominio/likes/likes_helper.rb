@@ -1,6 +1,7 @@
 require 'date'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
+require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/serie'
 require_relative '../../../dominio/contenidos/series/temporada'
 require_relative '../../../dominio/contenidos/series/capitulo'
@@ -20,6 +21,10 @@ end
 
 def juan
   @juan ||= Usuario.new('juan@test.com', 123, 1)
+end
+
+def pelicula(identificador = 'pel-001')
+  Pelicula.new('Matrix', identificador, 1999, 'Ciencia ficción')
 end
 
 def serie_de(cantidad_de_capitulos, identificador = 'ser-001')

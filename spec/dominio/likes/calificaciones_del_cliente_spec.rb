@@ -3,10 +3,15 @@ require_relative 'likes_helper'
 require_relative '../../../dominio/likes/calificaciones_del_cliente'
 
 describe CalificacionesDelCliente do
+  let(:matrix) { pelicula }
   let(:dark) { serie_de(10) }
 
   def calificaciones(*visualizaciones)
     described_class.new(visualizaciones, semana)
+  end
+
+  it 'aportan a una pelicula calificada en la semana' do
+    expect(calificaciones(calificada(juan, matrix, 4)).aportan_a?(matrix)).to be true
   end
 
   it 'promedian solo las notas de la semana' do

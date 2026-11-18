@@ -4,6 +4,10 @@ class CalificacionesDelCliente
     @semana = semana
   end
 
+  def aportan_a?(_contenido)
+    true
+  end
+
   def promedio
     de_la_semana.sum(&:calificacion).fdiv(de_la_semana.size)
   end
