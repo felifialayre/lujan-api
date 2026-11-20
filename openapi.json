@@ -553,51 +553,6 @@
                 }
             }
         },
-        "/visualizaciones/pendiente": {
-            "get": {
-                "summary": "Obtener la calificación pendiente de un usuario",
-                "description": "Devuelve la visualización más reciente del usuario que tiene la calificación pendiente y de cuyo contenido todavía no respondió ningún pedido de calificación.",
-                "operationId": "Obtener calificación pendiente",
-                "tags": [
-                    "calificaciones"
-                ],
-                "parameters": [
-                    {
-                        "name": "chat_id",
-                        "in": "query",
-                        "required": true,
-                        "description": "Chat ID del usuario",
-                        "schema": {
-                            "type": "integer",
-                            "format": "int64",
-                            "example": 123
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Visualización pendiente de calificar",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ResponseCalificacionPendiente"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "El usuario no existe o no tiene calificaciones pendientes",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response404SinCalificacionPendiente"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/version": {
             "get": {
                 "summary": "Obtener la versión del servicio",
@@ -1357,25 +1312,6 @@
                     "error": {
                         "type": "string",
                         "example": "No se encontró el objeto de clase Visualizacion con id 9999"
-                    }
-                }
-            },
-            "ResponseCalificacionPendiente": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer",
-                        "description": "Id de la visualización pendiente",
-                        "example": 1
-                    }
-                }
-            },
-            "Response404SinCalificacionPendiente": {
-                "type": "object",
-                "properties": {
-                    "error": {
-                        "type": "string",
-                        "example": "No hay calificacion pendiente"
                     }
                 }
             },
