@@ -172,6 +172,10 @@ get '/health' do
   settings.estado_de_la_base.verificar_disponibilidad
   status 200
   json({ estado: 'ok' })
+rescue ServicioNoDisponible => e
+  logger.error("health: #{e.message} (#{e.cause&.message})")
+  status 503
+  json({ error: e.message })
 end
 
 get '/openapi.json' do

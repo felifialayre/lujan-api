@@ -11,7 +11,6 @@ Característica: US32 - La base de datos se mantiene activa
       Cuando pido el estado
       Entonces devuelve ok
 
-    @wip
     Escenario: BA2 - Si la base de datos no está disponible, se informa
       Dado que la base de datos no está disponible
       Cuando pido el estado
