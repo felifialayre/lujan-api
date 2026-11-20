@@ -26,7 +26,7 @@ class RepositorioVisualizaciones < AbstractRepository
   end
 
   def calificadas
-    load_collection dataset.where(estado_calificacion: Calificacion::CALIFICADA).all
+    load_collection dataset.exclude(calificacion: nil).all
   end
 
   protected
@@ -34,8 +34,7 @@ class RepositorioVisualizaciones < AbstractRepository
   def load_object(a_hash)
     usuario = @repositorio_usuarios.find(a_hash[:usuario_id])
     visualizable = buscar_visualizable(a_hash[:identificador_visualizable])
-    calificacion = Calificacion.desde(a_hash[:estado_calificacion], a_hash[:calificacion],
-                                      a_hash[:fecha_calificacion])
+    calificacion = Calificacion.desde(a_hash[:calificacion], a_hash[:fecha_calificacion])
     Visualizacion.new(usuario, visualizable, a_hash[:id], calificacion)
   end
 
@@ -49,7 +48,6 @@ class RepositorioVisualizaciones < AbstractRepository
       usuario_id: visualizacion.usuario.id,
       identificador_visualizable: visualizacion.visualizable.identificador,
       calificacion: visualizacion.calificacion,
-      estado_calificacion: visualizacion.estado,
       fecha_calificacion: visualizacion.fecha_de_calificacion
     }
   end
