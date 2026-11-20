@@ -257,7 +257,7 @@ post '/usuarios' do
   begin
     usuario = sistema.crear_usuario(@params[:email], @params[:chat_id])
     status 201
-    { id: usuario.id, email: usuario.email, chat_id: usuario.chat_id }.to_json
+    json(usuario_a_json(usuario))
   rescue ArgumentError, EmailInvalido => e
     status 400
     json({ error: e.message })
