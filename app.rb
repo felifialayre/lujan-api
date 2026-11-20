@@ -36,6 +36,7 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   construir_sistema(ProveedorDeFechaDelSistema.new)
+  set :estado_de_la_base, EstadoDeLaBase.new(DB)
   use LogMiddleware
   customer_logger.info('Iniciando sistema...')
 end
@@ -164,6 +165,13 @@ end
 get '/version' do
   logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'lujan' })
+end
+
+get '/health' do
+  logger.debug("health requested #{Thread.current[:cid]}")
+  settings.estado_de_la_base.verificar_disponibilidad
+  status 200
+  json({ estado: 'ok' })
 end
 
 get '/openapi.json' do

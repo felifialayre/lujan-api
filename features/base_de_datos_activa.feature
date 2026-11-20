@@ -6,7 +6,6 @@ Característica: US32 - La base de datos se mantiene activa
 
   Regla: Si la base responde, devuelve 200; si falla, devuelve 503 con un error genérico
 
-    @wip
     Escenario: BA1 - Si la base de datos está disponible, se informa
       Dado que la base de datos está disponible
       Cuando pido el estado
