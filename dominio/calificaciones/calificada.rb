@@ -1,17 +1,17 @@
 require_relative 'calificacion'
-require_relative '../errores'
+require_relative 'puntaje'
 
 class Calificada < Calificacion
-  PUNTAJES = (1..5)
-
-  attr_reader :puntaje, :fecha
+  attr_reader :fecha
 
   def initialize(puntaje, fecha)
     super()
-    raise ErrorDeCalificacion unless PUNTAJES.cover?(puntaje)
-
-    @puntaje = puntaje
+    @puntaje = Puntaje.new(puntaje)
     @fecha = fecha
+  end
+
+  def puntaje
+    @puntaje.valor
   end
 
   def nombre
