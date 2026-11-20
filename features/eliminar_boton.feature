@@ -16,7 +16,6 @@ Característica: US30 - Eliminar botón de no calificar
 
   Regla: Un contenido pendiente se puede calificar en cualquier momento posterior
 
-    @wip
     Escenario: E2 - El cliente no responde y califica más tarde exitosamente
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Y el cliente no responde el pedido de calificación
@@ -25,7 +24,6 @@ Característica: US30 - Eliminar botón de no calificar
 
   Regla: Si el cliente no responde, el contenido queda pendiente de calificación sin límite de tiempo
 
-    @wip
     Escenario: E3 - Si se pide calificar y el cliente no responde, se asume que no quiso calificar
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Cuando el cliente no responde el pedido de calificación
@@ -34,7 +32,6 @@ Característica: US30 - Eliminar botón de no calificar
 
   Regla: Una vez calificado, no se le vuelve a pedir calificación aunque vuelva a ver el contenido
 
-    @wip
     Escenario: E4 - No se vuelve a pedir calificación de un contenido ya calificado
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Y el cliente elige la opción "4"
