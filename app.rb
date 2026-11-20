@@ -381,15 +381,6 @@ get '/visualizaciones' do
   json(visualizaciones.map { |visualizacion| visualizacion_con_calificacion_a_json(visualizacion) })
 end
 
-get '/visualizaciones/pendiente' do
-  logger.debug("GET /visualizaciones/pendiente: #{params}")
-  visualizacion = sistema.calificacion_pendiente(params[:chat_id].to_i)
-  halt 404, json({ error: 'No hay calificacion pendiente' }) if visualizacion.nil?
-
-  status 200
-  json({ id: visualizacion.id })
-end
-
 get '/visualizaciones/:id' do
   logger.debug("GET /visualizaciones/#{params[:id]}")
   begin
