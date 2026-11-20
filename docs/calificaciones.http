@@ -16,47 +16,43 @@
 # 3. Registrar la visualizacion
 #    - De una pelicula: correr los pasos 1 y 2.
 #    - De un capitulo: correr los pasos 3 y 4.
-#    No corras t0do el archivo: los pasos 6 a 9 califican directo contra la
+#    No corras t0do el archivo: los pasos 5 a 7 califican directo contra la
 #    API y responderian el pedido antes de que lo veas en Telegram.
 #
 # 4. Calificar desde Telegram
 #    Te va a llegar "¿Qué te pareció lo que viste? 🎬 <titulo>" con botones del
-#    1 al 5 y "No calificar". Elegi una opcion.
+#    1 al 5. Elegi uno, o no respondas: el contenido queda pendiente y lo podes
+#    calificar mas tarde con los botones de ese mismo mensaje.
 #
 # 5. Verificar la calificacion
-#    Correr el paso 11. Vas a ver tus visualizaciones, cada una con:
-#    - calificacion: el puntaje elegido, o null si no calificaste.
-#    - estado: "pendiente" (todavia no respondiste), "calificada" (elegiste un
-#      puntaje) o "descartada" (elegiste "No calificar").
-#    Si tocas otra opcion del mismo menu y volves a correr el paso 11, vas a
+#    Correr el paso 9. Vas a ver tus visualizaciones, cada una con:
+#    - calificacion: el puntaje elegido, o null si todavia no calificaste.
+#    - estado: "pendiente" (sin puntaje) o "calificada" (con puntaje).
+#    Si tocas otra opcion del mismo menu y volves a correr el paso 9, vas a
 #    ver la calificacion actualizada.
 #    Para ver una sola visualizacion, completa visualizacionId y corre el paso
-#    12. El paso 13 muestra que una visualizacion inexistente devuelve 404.
+#    10. El paso 11 muestra que una visualizacion inexistente devuelve 404.
 #
 # Opcional: probar directo contra la API, sin Telegram
 #    Si no te registraste en el bot, podes crear el usuario a mano: completa
 #    emailRegistrado y chatId con valores inventados (que no esten registrados)
-#    y corre el paso 14 antes del paso 1. Con ese usuario no te llega nada por
+#    y corre el paso 12 antes del paso 1. Con ese usuario no te llega nada por
 #    Telegram, pero podes calificar y verificar con los pasos de abajo.
-#    5. Ver tu calificacion pendiente: completa chatId con tu chat_id (lo
-#       encontras en el paso 10, buscando tu mail). Esperado: 200 con el id de
-#       la visualizacion mas reciente que todavia no respondiste, o 404 si no
-#       tenes ninguna.
-#    6. Calificar con 4. Esperado: 200 con calificacion: 4.
-#    7. Decidir no calificar. Esperado: 200 con calificacion: null.
-#    8. Calificar con 6. Esperado: 400, y te vuelve a llegar el menu por
-#       Telegram (si el usuario se registro en el bot).
-#    9. Calificar una visualizacion inexistente. Esperado: 404.
-#    ! Para los pasos 6 a 8, completa visualizacionId (el valor default se dejo en 1) con el id que devuelve el
+#    5. Calificar con 4. Esperado: 200 con calificacion: 4.
+#    6. Calificar con 6. Esperado: 400, y la visualizacion sigue pendiente de
+#       calificacion.
+#    7. Calificar una visualizacion inexistente. Esperado: 404.
+#    ! Para los pasos 5 y 6, completa visualizacionId (el valor default se dejo en 1) con el id que devuelve el
 #    paso 2 (o el paso 4, para calificar el capitulo).
-#    Despues de cada paso podes correr el 11 o el 12 para ver como quedo.
+#    Despues de cada paso podes correr el 9 o el 10 para ver como quedo.
 #
 # A tener en cuenta
-#    - Una vez que respondiste el pedido de un contenido, aunque vuelvas a
-#      registrar una visualizacion de ese mismo contenido, no se te vuelve a
-#      preguntar. Para una prueba nueva, cambiar sufijo.
+#    - Una vez que calificaste un contenido, aunque vuelvas a registrar una
+#      visualizacion de ese mismo contenido, no se te vuelve a preguntar. Para
+#      una prueba nueva, cambiar sufijo.
 #    - Si escribis un texto en lugar de tocar un boton, el bot no lo toma como
-#      calificacion y te vuelve a mostrar el menu.
+#      calificacion: te contesta lo que corresponda y el contenido queda
+#      pendiente.
 #    - Podes cambiar tu calificacion tocando otra opcion del mismo menu, y queda
 #      guardada la ultima.
 #    - Para que el mail coincida no importan las mayusculas ni los espacios al
@@ -120,11 +116,7 @@ Content-Type: application/json
 }
 
 ###
-# 5. Ver la calificacion pendiente
-GET {{urlBase}}/visualizaciones/pendiente?chat_id={{chatId}}
-
-###
-# 6. Calificar con 4
+# 5. Calificar con 4
 POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
 Content-Type: application/json
 
@@ -133,16 +125,7 @@ Content-Type: application/json
 }
 
 ###
-# 7. Decidir no calificar
-POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
-Content-Type: application/json
-
-{
-  "calificacion": "no"
-}
-
-###
-# 8. Calificar con un puntaje invalido
+# 6. Calificar con un puntaje invalido
 POST {{urlBase}}/visualizaciones/{{visualizacionId}}/calificacion
 Content-Type: application/json
 
@@ -151,7 +134,7 @@ Content-Type: application/json
 }
 
 ###
-# 9. Calificar una visualizacion inexistente
+# 7. Calificar una visualizacion inexistente
 POST {{urlBase}}/visualizaciones/999999999/calificacion
 Content-Type: application/json
 
@@ -160,23 +143,23 @@ Content-Type: application/json
 }
 
 ###
-# 10. Listar usuarios (para encontrar tu chat_id)
+# 8. Listar usuarios (para encontrar tu chat_id)
 GET {{urlBase}}/usuarios
 
 ###
-# 11. Ver tus visualizaciones con su calificacion
+# 9. Ver tus visualizaciones con su calificacion
 GET {{urlBase}}/visualizaciones?email={{emailRegistrado}}
 
 ###
-# 12. Ver una visualizacion con su calificacion
+# 10. Ver una visualizacion con su calificacion
 GET {{urlBase}}/visualizaciones/{{visualizacionId}}
 
 ###
-# 13. Ver una visualizacion inexistente
+# 11. Ver una visualizacion inexistente
 GET {{urlBase}}/visualizaciones/999999999
 
 ###
-# 14. Registrar el usuario sin el bot (opcional)
+# 12. Registrar el usuario sin el bot (opcional)
 POST {{urlBase}}/usuarios
 Content-Type: application/json
 

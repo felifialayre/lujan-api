@@ -10,6 +10,9 @@ services:
       - 3000
     volumes:
         - .:/app
+    env_file:
+      - path: .env
+        required: false
     environment:
         APP_MODE: "test"
         TEST_ENDPOINTS: "true"
@@ -21,12 +24,12 @@ services:
       - dev_db        
 
   test_db:
-    image: postgres
+    image: postgres:18
     environment:
       POSTGRES_PASSWORD: example
 
   dev_db:
-    image: postgres
+    image: postgres:18
     environment:
       POSTGRES_PASSWORD: example
 
