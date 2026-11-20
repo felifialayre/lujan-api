@@ -10,7 +10,6 @@ Característica: US30 - Eliminar botón de no calificar
 
   Regla: Las únicas opciones válidas son los números enteros del 1 al 5
 
-    @wip
     Escenario: E1 - Se solicita calificar y solo aparecen las opciones del 1 al 5
       Cuando el cliente finaliza la visualización del contenido "pel-001"
       Entonces se le solicita calificar el contenido del 1 al 5
