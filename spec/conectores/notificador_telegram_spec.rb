@@ -51,7 +51,7 @@ describe NotificadorTelegram do
     notificador.pedir_calificacion(pedido)
 
     etiquetas = botones_enviados.map { |boton| boton['text'] }
-    expect(etiquetas).to eq ['1', '2', '3', '4', '5', 'No calificar']
+    expect(etiquetas).to eq %w[1 2 3 4 5]
   end
 
   it 'deberia identificar en cada boton la visualizacion y el valor elegido' do
@@ -61,7 +61,7 @@ describe NotificadorTelegram do
 
     identificadores = botones_enviados.map { |boton| boton['callback_data'] }
     expect(identificadores).to eq ['cal:10:1', 'cal:10:2', 'cal:10:3',
-                                   'cal:10:4', 'cal:10:5', 'cal:10:no']
+                                   'cal:10:4', 'cal:10:5']
   end
 
   it 'deberia avisar cuando Telegram rechaza el mensaje' do

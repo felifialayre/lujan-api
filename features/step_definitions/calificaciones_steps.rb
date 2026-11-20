@@ -1,7 +1,5 @@
 require 'json'
 
-ETIQUETAS_DE_CALIFICACION = ['1', '2', '3', '4', '5', 'No calificar'].freeze
-
 def buscar_visualizacion(id = @visualizacion['id'])
   RepositorioVisualizaciones.new.find(id)
 end
@@ -19,7 +17,7 @@ end
 def expect_pedido_de_calificacion(pedido)
   expect(pedido).not_to be_nil
   expect_pedido_de_la_visualizacion(pedido)
-  expect(pedido.opciones.keys).to eq ETIQUETAS_DE_CALIFICACION
+  expect(pedido.opciones.keys).to eq PUNTAJES_DE_CALIFICACION
 end
 
 def expect_pedido_de_la_visualizacion(pedido)
@@ -47,11 +45,7 @@ Cuando('el cliente finaliza nuevamente la visualización del contenido {string}'
   @segunda_visualizacion = finalizar_visualizacion(identificador)
 end
 
-Y('se le solicita calificar el contenido del 1 al 5 o no calificar') do
-  expect_pedido_de_calificacion(@notificador.ultimo_pedido)
-end
-
-Y('se le vuelve a solicitar calificar el contenido del 1 al 5 o no calificar') do
+Y('se le vuelve a solicitar calificar el contenido del 1 al 5') do
   expect(@notificador.pedidos.size).to eq 2
   expect_pedido_de_calificacion(@notificador.ultimo_pedido)
 end
@@ -76,30 +70,6 @@ Entonces('la calificación se registra de forma exitosa') do
 
   expect(visualizacion.estado).to eq Calificacion::CALIFICADA
   expect(visualizacion.calificacion).to eq @valor_elegido
-end
-
-Entonces('la calificación se descarta') do
-  expect(last_response.status).to eq 200
-  visualizacion = buscar_visualizacion
-
-  expect(visualizacion.estado).to eq Calificacion::DESCARTADA
-  expect(visualizacion.calificacion).to be_nil
-end
-
-Entonces('la respuesta se registra de forma exitosa') do
-  expect(last_response.status).to eq 200
-end
-
-Y('queda registrada la opción {string}') do |etiqueta|
-  visualizacion = buscar_visualizacion
-
-  if etiqueta == 'No calificar'
-    expect(visualizacion.estado).to eq Calificacion::DESCARTADA
-    expect(visualizacion.calificacion).to be_nil
-  else
-    expect(visualizacion.estado).to eq Calificacion::CALIFICADA
-    expect(visualizacion.calificacion).to eq PedidoDeCalificacion::OPCIONES.fetch(etiqueta)
-  end
 end
 
 Entonces('la respuesta es rechazada por opción inválida') do
