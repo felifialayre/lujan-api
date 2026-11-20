@@ -150,22 +150,20 @@ describe Visualizaciones do
     expect(visualizacion.estado).to eq 'descartada'
   end
 
-  it 'deberia rechazar la respuesta invalida y volver a pedir la calificacion' do
+  it 'deberia rechazar la respuesta invalida sin volver a pedir la calificacion' do
     visualizacion = visualizacion_calificable
     allow(repositorio).to receive(:find).with(10).and_return(visualizacion)
     allow(repositorio).to receive(:save)
-    pedido_recibido = nil
-    allow(notificador).to receive(:pedir_calificacion) { |pedido| pedido_recibido = pedido }
+    allow(notificador).to receive(:pedir_calificacion)
 
     expect { visualizaciones.calificar(10, 6) }.to raise_error(ErrorDeCalificacion)
-    expect(pedido_recibido.visualizacion).to eq visualizacion
+    expect(notificador).not_to have_received(:pedir_calificacion)
   end
 
   it 'no deberia persistir una respuesta invalida' do
     visualizacion = visualizacion_calificable
     allow(repositorio).to receive(:find).with(10).and_return(visualizacion)
     allow(repositorio).to receive(:save)
-    allow(notificador).to receive(:pedir_calificacion)
 
     expect { visualizaciones.calificar(10, 6) }.to raise_error(ErrorDeCalificacion)
     expect(repositorio).not_to have_received(:save)

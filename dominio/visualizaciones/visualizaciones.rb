@@ -30,9 +30,6 @@ class Visualizaciones
     visualizacion.registrar_calificacion(respuesta, @proveedor_de_fecha.hoy)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
-  rescue ErrorDeCalificacion
-    pedir_calificacion(visualizacion)
-    raise
   end
 
   def calificacion_pendiente(chat_id)

@@ -14,12 +14,6 @@ def responder_calificacion(valor)
   post_json "/visualizaciones/#{@visualizacion['id']}/calificacion", { calificacion: valor }
 end
 
-def expect_pedido_de_calificacion(pedido)
-  expect(pedido).not_to be_nil
-  expect_pedido_de_la_visualizacion(pedido)
-  expect(pedido.opciones.keys).to eq PUNTAJES_DE_CALIFICACION
-end
-
 def expect_pedido_de_la_visualizacion(pedido)
   expect(pedido.chat_id).to eq CHAT_ID_DE_PRUEBA
   expect(pedido.visualizacion.id).to eq @visualizacion['id']
@@ -43,11 +37,6 @@ end
 Cuando('el cliente finaliza nuevamente la visualización del contenido {string}') do |identificador|
   @cantidad_de_pedidos_previa = @notificador.pedidos.size
   @segunda_visualizacion = finalizar_visualizacion(identificador)
-end
-
-Y('se le vuelve a solicitar calificar el contenido del 1 al 5') do
-  expect(@notificador.pedidos.size).to eq 2
-  expect_pedido_de_calificacion(@notificador.ultimo_pedido)
 end
 
 Entonces('no se le vuelve a solicitar calificar el contenido') do

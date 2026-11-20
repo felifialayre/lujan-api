@@ -16,13 +16,12 @@ Característica: US13 - Calificar visualizables
       Cuando el cliente elige la opción "4"
       Entonces la calificación se registra de forma exitosa
 
-  Regla: Rechazo ante respuestas inválidas y reintento de solicitud
+  Regla: Rechazo ante respuestas inválidas
 
     Esquema del escenario: C3 - El cliente responde con una opción inválida
       Dado que el cliente finalizó la visualización del contenido "pel-001"
       Cuando el cliente responde con la opción inválida "<respuesta>"
       Entonces la respuesta es rechazada por opción inválida
-      Y se le vuelve a solicitar calificar el contenido del 1 al 5
       Y el contenido sigue pendiente de calificación
 
       Ejemplos:
