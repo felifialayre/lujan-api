@@ -47,10 +47,6 @@ class Sistema
     @visualizaciones.calificar(visualizacion_id, respuesta)
   end
 
-  def calificacion_pendiente(chat_id)
-    @visualizaciones.calificacion_pendiente(chat_id)
-  end
-
   def buscar_visualizacion(id)
     @visualizaciones.visualizacion_con_id(id)
   end

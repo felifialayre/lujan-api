@@ -32,15 +32,6 @@ class Visualizaciones
     visualizacion
   end
 
-  def calificacion_pendiente(chat_id)
-    usuario = @clientes.cliente_con_chat_id(chat_id)
-    return if usuario.nil?
-
-    @repositorio_visualizaciones.pendientes_de(usuario).find do |visualizacion|
-      !ya_respondio?(usuario, visualizacion.visualizable)
-    end
-  end
-
   def visualizacion_con_id(id)
     @repositorio_visualizaciones.find(id)
   rescue ObjectNotFound

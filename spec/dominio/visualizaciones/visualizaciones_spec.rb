@@ -169,34 +169,6 @@ describe Visualizaciones do
     expect(repositorio).not_to have_received(:save)
   end
 
-  it 'deberia devolver la calificacion pendiente mas reciente del usuario' do
-    reciente = Visualizacion.new(usuario, pelicula, 11)
-    vieja = Visualizacion.new(usuario, pelicula, 10)
-    allow(clientes).to receive(:cliente_con_chat_id).with(123).and_return(usuario)
-    allow(repositorio).to receive(:pendientes_de).with(usuario).and_return([reciente, vieja])
-    allow(repositorio).to receive(:buscar_de).and_return([])
-
-    expect(visualizaciones.calificacion_pendiente(123)).to eq reciente
-  end
-
-  it 'no deberia devolver como pendiente una visualizacion de un contenido ya respondido' do
-    respondida = Visualizacion.new(usuario, pelicula, 10)
-    respondida.registrar_calificacion(4, Date.new(2026, 11, 17))
-    sin_pedido = Visualizacion.new(usuario, pelicula, 11)
-    allow(clientes).to receive(:cliente_con_chat_id).with(123).and_return(usuario)
-    allow(repositorio).to receive(:pendientes_de).with(usuario).and_return([sin_pedido])
-    allow(repositorio).to receive(:buscar_de).with(usuario, pelicula)
-                                             .and_return([respondida, sin_pedido])
-
-    expect(visualizaciones.calificacion_pendiente(123)).to be_nil
-  end
-
-  it 'no deberia devolver calificacion pendiente para un chat sin usuario registrado' do
-    allow(clientes).to receive(:cliente_con_chat_id).with(999).and_return(nil)
-
-    expect(visualizaciones.calificacion_pendiente(999)).to be_nil
-  end
-
   it 'deberia buscar una visualizacion por su id' do
     visualizacion = Visualizacion.new(usuario, pelicula, 42)
     allow(repositorio).to receive(:find).with(42).and_return(visualizacion)

@@ -25,12 +25,6 @@ class RepositorioVisualizaciones < AbstractRepository
     load_collection dataset.where(usuario_id: usuario.id).all
   end
 
-  def pendientes_de(usuario)
-    pendientes = dataset.where(usuario_id: usuario.id,
-                               estado_calificacion: Calificacion::PENDIENTE)
-    load_collection pendientes.reverse(:id).all
-  end
-
   def calificadas
     load_collection dataset.where(estado_calificacion: Calificacion::CALIFICADA).all
   end
