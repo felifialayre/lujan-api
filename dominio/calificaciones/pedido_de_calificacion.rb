@@ -1,8 +1,5 @@
-require_relative 'calificacion'
-
 class PedidoDeCalificacion
-  OPCIONES = { '1' => 1, '2' => 2, '3' => 3, '4' => 4, '5' => 5,
-               'No calificar' => Calificacion::SIN_CALIFICAR }.freeze
+  OPCIONES = { '1' => 1, '2' => 2, '3' => 3, '4' => 4, '5' => 5 }.freeze
 
   attr_reader :visualizacion
 
