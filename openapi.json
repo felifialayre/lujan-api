@@ -574,6 +574,38 @@
                 }
             }
         },
+        "/health": {
+            "get": {
+                "summary": "Consultar el estado del servicio",
+                "description": "Hace una consulta liviana a la base de datos para mantenerla activa. Lo usa el monitor de disponibilidad.",
+                "operationId": "Consultar estado",
+                "tags": [
+                    "general"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "El servicio está disponible",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Estado"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "El servicio no está disponible",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response503ServicioNoDisponible"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/visualizaciones/{id}": {
             "get": {
                 "summary": "Obtener una visualización",
@@ -1315,6 +1347,24 @@
                     "equipo": {
                         "type": "string",
                         "example": "lujan"
+                    }
+                }
+            },
+            "Estado": {
+                "type": "object",
+                "properties": {
+                    "estado": {
+                        "type": "string",
+                        "example": "ok"
+                    }
+                }
+            },
+            "Response503ServicioNoDisponible": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Servicio no disponible"
                     }
                 }
             },
