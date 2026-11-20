@@ -14,4 +14,8 @@ describe Puntaje do
     expect { described_class.new(6) }.to raise_error(ErrorDeCalificacion)
     expect { described_class.new(0) }.to raise_error(ErrorDeCalificacion)
   end
+
+  it 'deberia rechazar un valor que no es un numero' do
+    expect { described_class.new('milanesa') }.to raise_error(ErrorDeCalificacion)
+  end
 end
