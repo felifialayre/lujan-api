@@ -1,6 +1,6 @@
-class PedidoDeCalificacion
-  OPCIONES = { '1' => 1, '2' => 2, '3' => 3, '4' => 4, '5' => 5 }.freeze
+require_relative 'puntaje'
 
+class PedidoDeCalificacion
   attr_reader :visualizacion
 
   def initialize(visualizacion)
@@ -16,6 +16,6 @@ class PedidoDeCalificacion
   end
 
   def opciones
-    OPCIONES
+    Puntaje.posibles
   end
 end

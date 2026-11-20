@@ -44,7 +44,7 @@ Entonces('no se le vuelve a solicitar calificar el contenido') do
 end
 
 Cuando('el cliente elige la opción {string}') do |etiqueta|
-  @valor_elegido = PedidoDeCalificacion::OPCIONES.fetch(etiqueta)
+  @valor_elegido = etiqueta.to_i
   responder_calificacion(@valor_elegido)
 end
 

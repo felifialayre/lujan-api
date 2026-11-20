@@ -14,5 +14,5 @@ Entonces('se le solicita calificar el contenido del 1 al 5') do
 
   expect(pedido).not_to be_nil
   expect_pedido_de_la_visualizacion(pedido)
-  expect(pedido.opciones.keys).to eq PUNTAJES_DE_CALIFICACION
+  expect(pedido.opciones.map(&:etiqueta)).to eq PUNTAJES_DE_CALIFICACION
 end

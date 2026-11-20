@@ -22,11 +22,7 @@ describe PedidoDeCalificacion do
     expect(pedido.titulo).to eq 'Matrix'
   end
 
-  it 'deberia ofrecer unicamente las calificaciones del 1 al 5' do
-    expect(pedido.opciones.keys).to eq %w[1 2 3 4 5]
-  end
-
-  it 'deberia traducir el botón por su valor real' do
-    expect(pedido.opciones.values).to eq [1, 2, 3, 4, 5]
+  it 'deberia ofrecer unicamente los puntajes del 1 al 5' do
+    expect(pedido.opciones.map(&:valor)).to eq [1, 2, 3, 4, 5]
   end
 end

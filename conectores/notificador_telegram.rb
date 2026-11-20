@@ -42,8 +42,8 @@ class NotificadorTelegram < Notificador
   end
 
   def botones(pedido)
-    pedido.opciones.map do |etiqueta, valor|
-      { text: etiqueta, callback_data: identificador_de(pedido, valor) }
+    pedido.opciones.map do |puntaje|
+      { text: puntaje.etiqueta, callback_data: identificador_de(pedido, puntaje.valor) }
     end
   end
 
