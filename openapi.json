@@ -499,7 +499,7 @@
         "/visualizaciones/{id}/calificacion": {
             "post": {
                 "summary": "Calificar una visualización",
-                "description": "Registra la respuesta del usuario al pedido de calificación: un puntaje del 1 al 5, o \"no\" para no calificar. Se puede volver a calificar la misma visualización y queda la última respuesta. Si la calificación es inválida, se rechaza y se le vuelve a enviar el pedido de calificación al usuario.",
+                "description": "Registra la calificación del usuario: un puntaje del 1 al 5. Se puede volver a calificar la misma visualización y queda la última. Si el puntaje es inválido, se rechaza y la visualización sigue pendiente de calificación.",
                 "operationId": "Calificar visualización",
                 "tags": [
                     "calificaciones"
@@ -1273,21 +1273,11 @@
                 ],
                 "properties": {
                     "calificacion": {
-                        "description": "Puntaje entero del 1 al 5, o \"no\" si el usuario decide no calificar",
-                        "oneOf": [
-                            {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 5,
-                                "example": 4
-                            },
-                            {
-                                "type": "string",
-                                "enum": [
-                                    "no"
-                                ]
-                            }
-                        ]
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5,
+                        "description": "Puntaje entero del 1 al 5",
+                        "example": 4
                     }
                 }
             },
@@ -1339,17 +1329,16 @@
                             "calificacion": {
                                 "type": "integer",
                                 "nullable": true,
-                                "description": "Puntaje del 1 al 5, o null si todavía no se calificó o se decidió no calificar",
+                                "description": "Puntaje del 1 al 5, o null si todavía no se calificó",
                                 "example": 4
                             },
                             "estado": {
                                 "type": "string",
                                 "enum": [
                                     "pendiente",
-                                    "calificada",
-                                    "descartada"
+                                    "calificada"
                                 ],
-                                "description": "pendiente: sin respuesta; calificada: con puntaje; descartada: se eligió no calificar",
+                                "description": "pendiente: sin puntaje; calificada: con puntaje",
                                 "example": "calificada"
                             }
                         }
