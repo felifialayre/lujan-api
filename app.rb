@@ -245,13 +245,10 @@ get '/usuarios' do
     halt 404, json({ error: 'Usuario no encontrado' }) if usuario.nil?
 
     status 200
-    json({ id: usuario.id, email: usuario.email, chat_id: usuario.chat_id })
+    json(usuario_a_json(usuario))
   else
-    usuarios = sistema.usuarios
-    respuesta = []
-    usuarios.map { |u| respuesta << { email: u.email, id: u.id, chat_id: u.chat_id } }
     status 200
-    json(respuesta)
+    json(sistema.usuarios.map { |registrado| usuario_a_json(registrado) })
   end
 end
 
