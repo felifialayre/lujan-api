@@ -5,6 +5,10 @@ class Puntaje
 
   attr_reader :valor
 
+  def self.posibles
+    VALIDOS.map { |valor| new(valor) }
+  end
+
   def initialize(valor)
     raise ErrorDeCalificacion unless VALIDOS.cover?(valor)
 

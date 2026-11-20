@@ -18,4 +18,8 @@ describe Puntaje do
   it 'deberia rechazar un valor que no es un numero' do
     expect { described_class.new('milanesa') }.to raise_error(ErrorDeCalificacion)
   end
+
+  it 'deberia conocer los puntajes posibles, de menor a mayor' do
+    expect(described_class.posibles.map(&:valor)).to eq [1, 2, 3, 4, 5]
+  end
 end
