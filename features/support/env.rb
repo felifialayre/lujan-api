@@ -7,6 +7,7 @@ require_relative '../../app.rb'
 require 'faraday'
 require_relative '../../doubles/notificador_en_memoria'
 require_relative '../../doubles/proveedor_de_fecha_fijo'
+require_relative '../../doubles/base_de_datos_caida'
 
 DB = Configuration.db
 Sequel.extension :migration
