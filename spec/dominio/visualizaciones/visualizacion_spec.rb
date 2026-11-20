@@ -59,32 +59,12 @@ describe Visualizacion do
     expect(visualizacion.estado).to eq 'calificada'
   end
 
-  it 'deberia quedar descartada cuando el usuario decide no calificar' do
-    usuario = Usuario.new('juan@test.com', 123, 1)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
-    visualizacion = described_class.new(usuario, pelicula)
-
-    visualizacion.descartar_calificacion
-
-    expect(visualizacion.estado).to eq 'descartada'
-  end
-
-  it 'deberia descartarse cuando la respuesta es la de no calificar' do
-    usuario = Usuario.new('juan@test.com', 123, 1)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
-    visualizacion = described_class.new(usuario, pelicula)
-
-    visualizacion.registrar_calificacion('no', hoy)
-
-    expect(visualizacion.estado).to eq 'descartada'
-  end
-
   it 'deberia calificarse cuando la respuesta es un puntaje' do
     usuario = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4, hoy)
+    visualizacion.calificar(4, hoy)
 
     expect(visualizacion.calificacion).to eq 4
   end
@@ -104,7 +84,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(6, hoy) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.calificar(6, hoy) }.to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia rechazar una respuesta menor a 1' do
@@ -112,7 +92,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(0, hoy) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.calificar(0, hoy) }.to raise_error(ErrorDeCalificacion)
   end
 
   it 'deberia rechazar una respuesta de texto' do
@@ -120,7 +100,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion('excelente', hoy) }
+    expect { visualizacion.calificar('excelente', hoy) }
       .to raise_error(ErrorDeCalificacion)
   end
 
@@ -129,21 +109,9 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    expect { visualizacion.registrar_calificacion(6, hoy) }.to raise_error(ErrorDeCalificacion)
+    expect { visualizacion.calificar(6, hoy) }.to raise_error(ErrorDeCalificacion)
 
     expect(visualizacion.estado).to eq 'pendiente'
-    expect(visualizacion.calificacion).to be_nil
-  end
-
-  it 'deberia olvidar el puntaje anterior al decidir no calificar' do
-    usuario = Usuario.new('juan@test.com', 123, 1)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
-    visualizacion = described_class.new(usuario, pelicula)
-
-    visualizacion.registrar_calificacion(4, hoy)
-    visualizacion.registrar_calificacion('no', hoy)
-
-    expect(visualizacion.estado).to eq 'descartada'
     expect(visualizacion.calificacion).to be_nil
   end
 
@@ -152,23 +120,11 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4, hoy)
-    visualizacion.registrar_calificacion(2, hoy)
+    visualizacion.calificar(4, hoy)
+    visualizacion.calificar(2, hoy)
 
     expect(visualizacion.estado).to eq 'calificada'
     expect(visualizacion.calificacion).to eq 2
-  end
-
-  it 'deberia poder calificarse despues de haber decidido no calificar' do
-    usuario = Usuario.new('juan@test.com', 123, 1)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
-    visualizacion = described_class.new(usuario, pelicula)
-
-    visualizacion.registrar_calificacion('no', hoy)
-    visualizacion.registrar_calificacion(5, hoy)
-
-    expect(visualizacion.estado).to eq 'calificada'
-    expect(visualizacion.calificacion).to eq 5
   end
 
   it 'deberia estar respondida cuando fue calificada' do
@@ -176,17 +132,7 @@ describe Visualizacion do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
     visualizacion = described_class.new(usuario, pelicula)
 
-    visualizacion.registrar_calificacion(4, hoy)
-
-    expect(visualizacion.respondida?).to be true
-  end
-
-  it 'deberia estar respondida cuando se decidio no calificar' do
-    usuario = Usuario.new('juan@test.com', 123, 1)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción', 2)
-    visualizacion = described_class.new(usuario, pelicula)
-
-    visualizacion.registrar_calificacion('no', hoy)
+    visualizacion.calificar(4, hoy)
 
     expect(visualizacion.respondida?).to be true
   end

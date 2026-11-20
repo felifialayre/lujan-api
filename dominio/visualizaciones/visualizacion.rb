@@ -2,7 +2,6 @@ require_relative '../errores'
 require_relative '../calificaciones/calificacion'
 require_relative '../calificaciones/pendiente'
 require_relative '../calificaciones/calificada'
-require_relative '../calificaciones/descartada'
 
 class Visualizacion
   MENSAJE_USUARIO_OBLIGATORIO = 'El usuario es obligatorio'.freeze
@@ -22,14 +21,6 @@ class Visualizacion
 
   def calificar(puntaje, fecha)
     @calificacion = Calificada.new(puntaje, fecha)
-  end
-
-  def descartar_calificacion
-    @calificacion = Descartada.new
-  end
-
-  def registrar_calificacion(respuesta, fecha)
-    @calificacion = Calificacion.desde_respuesta(respuesta, fecha)
   end
 
   def calificacion

@@ -41,20 +41,6 @@ describe RepositorioVisualizaciones, :integration do
     expect(repositorio.find(visualizacion.id).calificacion).to eq 4
   end
 
-  it 'deberia guardar y recuperar una visualizacion descartada' do
-    usuario = Usuario.new('juan@test.com', 123)
-    RepositorioUsuarios.new.save(usuario)
-    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
-    RepositorioPeliculas.new.save(pelicula)
-    visualizacion = Visualizacion.new(usuario, pelicula)
-    repositorio.save(visualizacion)
-
-    visualizacion.descartar_calificacion
-    repositorio.save(visualizacion)
-
-    expect(repositorio.find(visualizacion.id).estado).to eq 'descartada'
-  end
-
   it 'deberia buscar las visualizaciones de un usuario para una pelicula' do
     usuario = Usuario.new('juan@test.com', 123)
     RepositorioUsuarios.new.save(usuario)
@@ -119,7 +105,7 @@ describe RepositorioVisualizaciones, :integration do
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
     RepositorioPeliculas.new.save(pelicula)
     visualizacion = Visualizacion.new(usuario, pelicula)
-    visualizacion.registrar_calificacion(4, Date.new(2026, 11, 10))
+    visualizacion.calificar(4, Date.new(2026, 11, 10))
     repositorio.save(visualizacion)
 
     expect(repositorio.find(visualizacion.id).fecha_de_calificacion).to eq Date.new(2026, 11, 10)

@@ -27,7 +27,7 @@ class Visualizaciones
 
   def calificar(visualizacion_id, respuesta)
     visualizacion = @repositorio_visualizaciones.find(visualizacion_id)
-    visualizacion.registrar_calificacion(respuesta, @proveedor_de_fecha.hoy)
+    visualizacion.calificar(respuesta, @proveedor_de_fecha.hoy)
     @repositorio_visualizaciones.save(visualizacion)
     visualizacion
   end

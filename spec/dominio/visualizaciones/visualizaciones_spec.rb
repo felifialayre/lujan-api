@@ -119,7 +119,7 @@ describe Visualizaciones do
   it 'no deberia pedir la calificacion si el usuario ya respondio esa pelicula' do
     preparar_visualizacion
     anterior = Visualizacion.new(usuario, pelicula, 9)
-    anterior.registrar_calificacion(4, Date.new(2026, 11, 17))
+    anterior.calificar(4, Date.new(2026, 11, 17))
     allow(repositorio).to receive(:buscar_de).and_return([anterior])
     allow(notificador).to receive(:pedir_calificacion)
 
@@ -137,17 +137,6 @@ describe Visualizaciones do
 
     expect(repositorio).to have_received(:save).with(visualizacion)
     expect(visualizacion.calificacion).to eq 4
-  end
-
-  it 'deberia descartar la calificacion cuando el usuario elige no calificar' do
-    visualizacion = visualizacion_calificable
-    allow(repositorio).to receive(:find).with(10).and_return(visualizacion)
-    allow(repositorio).to receive(:save)
-
-    visualizaciones.calificar(10, 'no')
-
-    expect(repositorio).to have_received(:save).with(visualizacion)
-    expect(visualizacion.estado).to eq 'descartada'
   end
 
   it 'deberia rechazar la respuesta invalida sin volver a pedir la calificacion' do
