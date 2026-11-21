@@ -39,7 +39,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Si todavía no hay calificaciones, se sugieren novedades
 
-    @wip
     Escenario: SB4 - Sin calificaciones se sugieren novedades
       Dado que no hay calificaciones
       Y que "Stranger", "Gambito" y "Up" son novedades
