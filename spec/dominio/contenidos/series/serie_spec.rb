@@ -203,5 +203,16 @@ describe Serie do
       expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
       expect(detalle.datos.map(&:valor)).to eq ['Baran bo Odar', 'Alemán', 3, 26]
     end
+
+    it 'de una miniserie lleva los mismos datos' do
+      capitulos = (1..7).map { |orden| Capitulo.new("cap-#{orden}", "Capitulo #{orden}") }
+      gambito = Serie.new('Gambito de dama', 'ser-002', '2020', 'Drama',
+                          [Temporada.new(1, capitulos)])
+
+      detalle = gambito.detalle_con(InformacionDeOmdb.new('Scott Frank', 'Inglés', nil, 1, 7))
+
+      expect(detalle.tipo).to eq :miniserie
+      expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
+    end
   end
 end
