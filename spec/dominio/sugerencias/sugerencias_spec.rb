@@ -21,19 +21,12 @@ describe Sugerencias do
   let(:dark) { pelicula('pel-002') }
   let(:matrix) { pelicula('pel-003') }
   let(:gambito) { pelicula('pel-004') }
+  let(:up) { pelicula('pel-005') }
   let(:ana) { Usuario.new('ana@test.com', 456, 2) }
 
   before do
     allow(clientes).to receive(:cliente_con_chat_id).with(chat_id).and_return(juan)
     allow(visualizaciones).to receive(:de_usuario).with(juan).and_return([])
-  end
-
-  it 'sugiere una novedad' do
-    allow(novedades).to receive(:recientes).with(chat_id).and_return([stranger, gambito])
-    allow(catalogo).to receive(:todos_los_contenidos).and_return([stranger, gambito])
-    allow(visualizaciones).to receive(:calificadas).and_return([])
-
-    expect(sugerencias.para(chat_id)).to eq [stranger]
   end
 
   it 'sugiere una novedad, el mas likeado de la semana y el mas likeado historico' do
@@ -54,5 +47,13 @@ describe Sugerencias do
     allow(visualizaciones).to receive(:de_usuario).with(juan).and_return([vio_dark])
 
     expect(sugerencias.para(chat_id)).to eq [stranger]
+  end
+
+  it 'sin calificaciones sugiere novedades' do
+    allow(novedades).to receive(:recientes).with(chat_id).and_return([stranger, gambito, up])
+    allow(catalogo).to receive(:todos_los_contenidos).and_return([stranger, gambito, up])
+    allow(visualizaciones).to receive(:calificadas).and_return([])
+
+    expect(sugerencias.para(chat_id)).to eq [stranger, gambito, up]
   end
 end

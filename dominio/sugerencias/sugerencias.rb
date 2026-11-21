@@ -15,9 +15,11 @@ class Sugerencias
 
   def para(chat_id)
     sugerencia = Sugerencia.new(historial_de(chat_id))
-    sugerencia.elegir_de(@novedades.recientes(chat_id))
+    novedades = @novedades.recientes(chat_id)
+    sugerencia.elegir_de(novedades)
     sugerencia.elegir_de(mas_likeados_en(Semana.terminada_el(@proveedor_de_fecha.hoy)))
     sugerencia.elegir_de(mas_likeados_en(Historico.new(@proveedor_de_fecha.hoy)))
+    sugerencia.completar_con(novedades)
     sugerencia.contenidos
   end
 
