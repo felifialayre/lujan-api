@@ -23,6 +23,7 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
   end
 
   def informacion_desde(cuerpo)
-    InformacionDeOmdb.new(cuerpo['Director'], cuerpo['Language'], cuerpo['Runtime'], nil, nil)
+    InformacionDeOmdb.new(cuerpo['Director'], cuerpo['Language'], cuerpo['Runtime'],
+                          cuerpo['totalSeasons'].to_i, nil)
   end
 end

@@ -22,4 +22,13 @@ describe ProveedorDeDetallesOMDB do
     expect(informacion.idioma_original.valor).to eq 'Inglés'
     expect(informacion.duracion.valor).to eq '136 min'
   end
+
+  it 'deberia traer la cantidad de temporadas de una serie como un numero' do
+    stub_omdb('Dark', { 'Response' => 'True', 'Director' => 'Baran bo Odar',
+                        'Language' => 'Alemán', 'totalSeasons' => '3' })
+
+    informacion = omdb.informacion_de('Dark')
+
+    expect(informacion.temporadas.valor).to eq 3
+  end
 end
