@@ -42,6 +42,10 @@ class Visualizaciones
     @repositorio_visualizaciones.calificadas
   end
 
+  def de_usuario(usuario)
+    @repositorio_visualizaciones.de_usuario(usuario)
+  end
+
   def de_cliente(email)
     usuario = @clientes.con_mail(email)
     return [] if usuario.nil?

@@ -181,6 +181,13 @@ describe Visualizaciones do
     expect(visualizaciones.de_cliente('juan@test.com')).to eq [visualizacion]
   end
 
+  it 'deberia devolver las visualizaciones de un usuario' do
+    visualizacion = Visualizacion.new(usuario, pelicula, 42)
+    allow(repositorio).to receive(:de_usuario).with(usuario).and_return([visualizacion])
+
+    expect(visualizaciones.de_usuario(usuario)).to eq [visualizacion]
+  end
+
   it 'deberia devolver una lista vacia de visualizaciones para un mail no registrado' do
     allow(clientes).to receive(:con_mail).with('nadie@test.com').and_return(nil)
 
