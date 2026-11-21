@@ -1,0 +1,23 @@
+require 'spec_helper'
+require_relative '../likes/likes_helper'
+require_relative '../../../dominio/sugerencias/sugerencia'
+require_relative '../../../dominio/visualizaciones/historial_de_visualizaciones'
+
+describe Sugerencia do
+  let(:matrix) { pelicula('pel-001') }
+  let(:alien) { pelicula('pel-002') }
+  let(:up) { pelicula('pel-003') }
+  let(:gambito) { pelicula('pel-004') }
+
+  def historial_con(vistos)
+    HistorialDeVisualizaciones.new(vistos.map { |visto| Visualizacion.new(juan, visto) })
+  end
+
+  it 'elige un solo contenido de cada lista de candidatos' do
+    sugerencia = described_class.new(historial_con([]))
+    sugerencia.elegir_de([matrix, alien])
+    sugerencia.elegir_de([up, gambito])
+
+    expect(sugerencia.contenidos).to eq [matrix, up]
+  end
+end
