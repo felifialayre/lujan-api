@@ -43,4 +43,12 @@ describe Sugerencia do
 
     expect(sugerencia.contenidos).to eq [matrix, alien, up]
   end
+
+  it 'al completar no repite un contenido ya elegido' do
+    sugerencia = described_class.new(historial_con([]))
+    sugerencia.elegir_de([matrix])
+    sugerencia.completar_con([matrix, alien, up])
+
+    expect(sugerencia.contenidos).to eq [matrix, alien, up]
+  end
 end

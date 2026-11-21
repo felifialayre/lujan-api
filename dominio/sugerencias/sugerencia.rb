@@ -13,7 +13,8 @@ class Sugerencia
   end
 
   def completar_con(candidatos)
-    @contenidos.concat(candidatos.first(CANTIDAD - @contenidos.size))
+    @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }
+                                 .first(CANTIDAD - @contenidos.size))
   end
 
   private
