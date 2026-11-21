@@ -47,7 +47,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Si no hay contenido para algún criterio, se completa con novedades
 
-    @wip
     Escenario: SB5 - Sin calificaciones en la semana se completa con novedades
       Dado que no hay calificaciones en la semana
       Y que "Matrix" es el contenido con más likes histórico
