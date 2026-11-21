@@ -26,13 +26,13 @@ end
 
 Dado('que {string} es el contenido con más likes de la semana') do |titulo|
   alta_de_pelicula(titulo, 'Drama', (@proveedor_de_fecha.hoy - 30).iso8601)
-  dar_likes(titulo, 1)
+  dar_likes(titulo, 3)
 end
 
 Dado('que {string} es el contenido con más likes histórico') do |titulo|
   hace_un_mes = (@proveedor_de_fecha.hoy - 30).iso8601
   alta_de_pelicula(titulo, 'Drama', hace_un_mes)
-  cargado_el(hace_un_mes) { dar_likes(titulo, 2) }
+  cargado_el(hace_un_mes) { dar_likes(titulo, 5) }
 end
 
 Cuando('pido una sugerencia') do
