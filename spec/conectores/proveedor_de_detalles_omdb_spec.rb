@@ -31,4 +31,10 @@ describe ProveedorDeDetallesOMDB do
 
     expect(informacion.temporadas.valor).to eq 3
   end
+
+  it 'deberia no inventar temporadas cuando OMDB no las tiene' do
+    stub_omdb('Matrix', { 'Response' => 'True', 'totalSeasons' => 'N/A' })
+
+    expect(omdb.informacion_de('Matrix').temporadas).to be_nil
+  end
 end

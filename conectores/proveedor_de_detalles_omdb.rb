@@ -22,8 +22,13 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
     Faraday.get(@url_base, { apikey: @api_key, t: titulo })
   end
 
+  # OMDB manda "N/A" cuando no tiene el dato y "N/A".to_i daria 0
+  def entero(valor)
+    valor.to_s.match?(/\A\d+\z/) ? valor.to_i : nil
+  end
+
   def informacion_desde(cuerpo)
     InformacionDeOmdb.new(cuerpo['Director'], cuerpo['Language'], cuerpo['Runtime'],
-                          cuerpo['totalSeasons'].to_i, nil)
+                          entero(cuerpo['totalSeasons']), nil)
   end
 end
