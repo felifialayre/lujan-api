@@ -127,9 +127,9 @@ def visualizable_a_json(visualizable)
   { identificador: visualizable.identificador, titulo: visualizable.titulo }
 end
 
-def novedad_a_json(novedad)
-  { identificador: novedad.identificador, titulo: novedad.titulo,
-    tipo: NOMBRES_DE_TIPO.fetch(novedad.tipo), genero: novedad.genero }
+def contenido_a_json(contenido)
+  { identificador: contenido.identificador, titulo: contenido.titulo,
+    tipo: NOMBRES_DE_TIPO.fetch(contenido.tipo), genero: contenido.genero }
 end
 
 def registro_de_likes_a_json(registro)
@@ -344,7 +344,7 @@ get '/novedades' do
   logger.debug("GET /novedades: #{params}")
   novedades = sistema.novedades(entero(params, :chat_id))
   status 200
-  json({ novedades: novedades.map { |novedad| novedad_a_json(novedad) } })
+  json({ novedades: novedades.map { |novedad| contenido_a_json(novedad) } })
 rescue UsuarioNoRegistrado => e
   status 404
   json({ error: e.message })
@@ -354,7 +354,7 @@ get '/sugerencias' do
   logger.debug("GET /sugerencias: #{params}")
   sugerencias = sistema.sugerencias(entero(params, :chat_id))
   status 200
-  json({ sugerencias: sugerencias.map { |sugerencia| novedad_a_json(sugerencia) } })
+  json({ sugerencias: sugerencias.map { |sugerencia| contenido_a_json(sugerencia) } })
 end
 
 get '/likes-semanales' do
