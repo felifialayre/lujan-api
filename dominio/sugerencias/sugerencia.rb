@@ -7,6 +7,6 @@ class Sugerencia
   end
 
   def elegir_de(candidatos)
-    @contenidos.concat(candidatos.first(1))
+    @contenidos.concat(candidatos.reject { |candidato| @historial.vio?(candidato) }.first(1))
   end
 end

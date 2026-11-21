@@ -20,4 +20,11 @@ describe Sugerencia do
 
     expect(sugerencia.contenidos).to eq [matrix, up]
   end
+
+  it 'no elige un contenido que ya vio' do
+    sugerencia = described_class.new(historial_con([matrix]))
+    sugerencia.elegir_de([matrix, alien])
+
+    expect(sugerencia.contenidos).to eq [alien]
+  end
 end
