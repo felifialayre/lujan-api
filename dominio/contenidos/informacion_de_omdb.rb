@@ -1,6 +1,10 @@
 require_relative 'dato_del_detalle'
 
 class InformacionDeOmdb
+  def self.vacia
+    new(nil, nil, nil, nil, nil)
+  end
+
   def initialize(director, idioma_original, duracion, temporadas, episodios)
     @director = director
     @idioma_original = idioma_original
