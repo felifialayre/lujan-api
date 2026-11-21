@@ -2,6 +2,7 @@ require 'spec_helper'
 require_relative '../../../dominio/contenidos/catalogo'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
+require_relative '../../../dominio/contenidos/series/serie'
 require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
@@ -130,5 +131,22 @@ describe Catalogo do
     allow(repositorio_series).to receive(:all).and_return([serie])
 
     expect(catalogo.todos_los_contenidos).to eq [pelicula, serie]
+  end
+
+  describe 'buscando un contenido por su identificador' do
+    it 'deberia encontrar una pelicula' do
+      matrix = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+      allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(matrix)
+
+      expect(catalogo.contenido_con_identificador('pel-001')).to eq matrix
+    end
+
+    it 'deberia encontrar una serie cuando el identificador no es de una pelicula' do
+      dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [])
+      allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+      allow(repositorio_series).to receive(:buscar_con_identificador).and_return(dark)
+
+      expect(catalogo.contenido_con_identificador('ser-001')).to eq dark
+    end
   end
 end

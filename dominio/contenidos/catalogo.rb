@@ -52,6 +52,11 @@ class Catalogo
     @peliculas.pelicula_con_identificador(identificador)
   end
 
+  def contenido_con_identificador(identificador)
+    @peliculas.pelicula_con_identificador(identificador) ||
+      @series.serie_con_identificador(identificador)
+  end
+
   def buscar_con_identificador(identificador)
     @peliculas.pelicula_con_identificador(identificador) ||
       @series.capitulo_con_identificador(identificador)
