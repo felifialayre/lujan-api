@@ -54,7 +54,8 @@ class Catalogo
 
   def contenido_con_identificador(identificador)
     @peliculas.pelicula_con_identificador(identificador) ||
-      @series.serie_con_identificador(identificador)
+      @series.serie_con_identificador(identificador) ||
+      raise(ContenidoInexistente)
   end
 
   def buscar_visualizable_con_identificador(identificador)

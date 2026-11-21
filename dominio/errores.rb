@@ -44,6 +44,12 @@ class IdentificadorExistente < ContenidoInvalido
   end
 end
 
+class ContenidoInexistente < ContenidoInvalido
+  def motivo
+    'contenido_inexistente'
+  end
+end
+
 class SerieInexistente < ContenidoInvalido
   def motivo
     'serie_inexistente'

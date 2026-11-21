@@ -148,5 +148,13 @@ describe Catalogo do
 
       expect(catalogo.contenido_con_identificador('ser-001')).to eq dark
     end
+
+    it 'deberia fallar cuando no hay ningun contenido con ese identificador' do
+      allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+      allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
+
+      expect { catalogo.contenido_con_identificador('no-existe') }
+        .to raise_error ContenidoInexistente
+    end
   end
 end
