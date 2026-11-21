@@ -1,4 +1,6 @@
 class Sugerencia
+  CANTIDAD = 3
+
   attr_reader :contenidos
 
   def initialize(historial)
@@ -8,6 +10,10 @@ class Sugerencia
 
   def elegir_de(candidatos)
     @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }.first(1))
+  end
+
+  def completar_con(candidatos)
+    @contenidos.concat(candidatos.first(CANTIDAD - @contenidos.size))
   end
 
   private

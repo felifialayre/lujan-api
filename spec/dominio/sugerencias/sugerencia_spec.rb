@@ -35,4 +35,12 @@ describe Sugerencia do
 
     expect(sugerencia.contenidos).to eq [matrix, alien]
   end
+
+  it 'completa hasta 3 contenidos' do
+    sugerencia = described_class.new(historial_con([]))
+    sugerencia.elegir_de([matrix])
+    sugerencia.completar_con([alien, up, gambito])
+
+    expect(sugerencia.contenidos).to eq [matrix, alien, up]
+  end
 end
