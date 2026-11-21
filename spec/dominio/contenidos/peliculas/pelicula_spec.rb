@@ -113,5 +113,12 @@ describe Pelicula do
 
       expect(detalle.datos.map(&:nombre)).to eq ['director']
     end
+
+    it 'no lleva ningun dato cuando no hay informacion de OMDB' do
+      detalle = matrix.detalle_con(InformacionDeOmdb.vacia)
+
+      expect(detalle.datos).to be_empty
+      expect(detalle.titulo).to eq 'Matrix'
+    end
   end
 end
