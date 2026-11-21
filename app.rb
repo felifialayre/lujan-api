@@ -355,6 +355,9 @@ get '/sugerencias' do
   sugerencias = sistema.sugerencias(entero(params, :chat_id))
   status 200
   json({ sugerencias: sugerencias.map { |sugerencia| contenido_a_json(sugerencia) } })
+rescue UsuarioNoRegistrado => e
+  status 404
+  json({ error: e.message })
 end
 
 get '/likes-semanales' do
