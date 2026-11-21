@@ -3,6 +3,12 @@ class DatoDelDetalle
 
   attr_reader :nombre, :valor
 
+  def self.posible(nombre, valor)
+    return nil if valor.to_s.strip.empty?
+
+    new(nombre, valor)
+  end
+
   def initialize(nombre, valor)
     raise ArgumentError, MENSAJE_VALOR_OBLIGATORIO if valor.to_s.strip.empty?
 

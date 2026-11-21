@@ -16,4 +16,10 @@ describe DatoDelDetalle do
   it 'deberia rechazar un valor nulo' do
     expect { described_class.new(:director, nil) }.to raise_error ArgumentError
   end
+
+  it 'deberia no existir cuando el valor no esta' do
+    expect(described_class.posible(:director, 'Lana Wachowski')).not_to be_nil
+    expect(described_class.posible(:director, '')).to be_nil
+    expect(described_class.posible(:director, nil)).to be_nil
+  end
 end
