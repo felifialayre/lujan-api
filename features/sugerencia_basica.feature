@@ -18,7 +18,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Solo se sugieren contenidos que no vi
 
-    @wip
     Escenario: SB2 - No se sugieren contenidos que ya vi
       Dado que "Dark" es el contenido con más likes de la semana
       Y que "Alien" es el segundo contenido con más likes de la semana
