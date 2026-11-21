@@ -8,4 +8,8 @@ describe DatoDelDetalle do
     expect(dato.nombre).to eq :director
     expect(dato.valor).to eq 'Lana Wachowski'
   end
+
+  it 'deberia rechazar un valor vacio' do
+    expect { described_class.new(:director, '') }.to raise_error ArgumentError
+  end
 end
