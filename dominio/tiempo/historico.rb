@@ -5,7 +5,7 @@ class Historico
     @hasta = hasta
   end
 
-  def incluye?(_fecha)
-    true
+  def incluye?(fecha)
+    fecha <= hasta
   end
 end
