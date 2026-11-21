@@ -16,6 +16,10 @@ def dar_likes(titulo, cantidad)
   end
 end
 
+def titulos_sugeridos
+  JSON.parse(last_response.body)['sugerencias'].map { |sugerencia| sugerencia['titulo'] }
+end
+
 Dado('que soy un cliente registrado') do
   registrar_usuario('yo@test.com')
 end
@@ -35,12 +39,32 @@ Dado('que {string} es el contenido con más likes histórico') do |titulo|
   cargado_el(hace_un_mes) { dar_likes(titulo, 5) }
 end
 
+Dado('que {string} es el segundo contenido con más likes de la semana') do |titulo|
+  alta_de_pelicula(titulo, 'Drama', (@proveedor_de_fecha.hoy - 30).iso8601)
+  dar_likes(titulo, 2)
+end
+
+Dado('que ya vi {titulos}') do |titulos|
+  titulos.each do |titulo|
+    post_json '/visualizaciones', { email: 'yo@test.com', identificador: identificador_de(titulo) }
+    expect(last_response.status).to eq 201
+  end
+end
+
 Cuando('pido una sugerencia') do
   get "/sugerencias?chat_id=#{CHAT_ID_DE_PRUEBA}"
 end
 
 Entonces('recibo las sugerencias {titulos}') do |titulos|
   expect(last_response.status).to eq 200
-  recibidas = JSON.parse(last_response.body)['sugerencias'].map { |una| una['titulo'] }
-  expect(recibidas).to match_array titulos
+  expect(titulos_sugeridos).to match_array titulos
+end
+
+Entonces('entre las sugerencias está {string}') do |titulo|
+  expect(last_response.status).to eq 200
+  expect(titulos_sugeridos).to include titulo
+end
+
+Entonces('entre las sugerencias no está {string}') do |titulo|
+  expect(titulos_sugeridos).not_to include titulo
 end
