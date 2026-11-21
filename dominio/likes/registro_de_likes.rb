@@ -7,13 +7,13 @@ class RegistroDeLikes
 
   attr_reader :contenido, :likes, :dislikes, :neutrales
 
-  def initialize(contenido, visualizaciones, semana)
+  def initialize(contenido, visualizaciones, periodo)
     @contenido = contenido
     @likes = 0
     @dislikes = 0
     @neutrales = 0
     por_cliente(visualizaciones).each do |del_cliente|
-      considerar(CalificacionesDelCliente.new(del_cliente, semana))
+      considerar(CalificacionesDelCliente.new(del_cliente, periodo))
     end
     raise RegistroDeLikesVacio if (likes + dislikes + neutrales).zero?
   end

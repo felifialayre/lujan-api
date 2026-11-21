@@ -1,17 +1,17 @@
 class CalificacionesDelCliente
   PORCENTAJE_MINIMO_DE_CAPITULOS = 30
 
-  def initialize(visualizaciones, semana)
+  def initialize(visualizaciones, periodo)
     @visualizaciones = visualizaciones
-    @semana = semana
+    @periodo = periodo
   end
 
   def aportan_a?(contenido)
-    de_la_semana.any? && contenido.alcanzado_por?(self)
+    del_periodo.any? && contenido.alcanzado_por?(self)
   end
 
   def promedio
-    de_la_semana.sum(&:calificacion).fdiv(de_la_semana.size)
+    del_periodo.sum(&:calificacion).fdiv(del_periodo.size)
   end
 
   def alcanzan_pelicula?(_pelicula)
@@ -24,9 +24,9 @@ class CalificacionesDelCliente
 
   private
 
-  def de_la_semana
+  def del_periodo
     @visualizaciones.select do |visualizacion|
-      @semana.incluye?(visualizacion.fecha_de_calificacion)
+      @periodo.incluye?(visualizacion.fecha_de_calificacion)
     end
   end
 
