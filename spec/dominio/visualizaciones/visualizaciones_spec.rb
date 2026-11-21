@@ -29,7 +29,8 @@ describe Visualizaciones do
   end
 
   def preparar_pelicula_existente
-    allow(catalogo).to receive(:buscar_con_identificador).with('pel-001').and_return(pelicula)
+    allow(catalogo).to receive(:buscar_visualizable_con_identificador)
+      .with('pel-001').and_return(pelicula)
   end
 
   def preparar_guardado
@@ -59,7 +60,8 @@ describe Visualizaciones do
 
   it 'deberia rechazar una visualizacion de un visualizable inexistente' do
     preparar_cliente_registrado
-    allow(catalogo).to receive(:buscar_con_identificador).with('pel-999').and_return(nil)
+    allow(catalogo).to receive(:buscar_visualizable_con_identificador)
+      .with('pel-999').and_return(nil)
 
     expect { visualizaciones.registrar('juan@test.com', 'pel-999') }
       .to raise_error(VisualizableInexistente, 'Visualizable inexistente')
@@ -80,7 +82,8 @@ describe Visualizaciones do
   it 'deberia registrar la visualizacion de un capitulo' do
     capitulo = Capitulo.new('cap-001-01', 'Capitulo 1')
     preparar_cliente_registrado
-    allow(catalogo).to receive(:buscar_con_identificador).with('cap-001-01').and_return(capitulo)
+    allow(catalogo).to receive(:buscar_visualizable_con_identificador)
+      .with('cap-001-01').and_return(capitulo)
     preparar_guardado
     allow(notificador).to receive(:pedir_calificacion)
 

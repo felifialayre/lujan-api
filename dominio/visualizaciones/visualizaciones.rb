@@ -15,7 +15,7 @@ class Visualizaciones
     usuario = @clientes.con_mail(email)
     raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
 
-    visualizable = @catalogo.buscar_con_identificador(identificador)
+    visualizable = @catalogo.buscar_visualizable_con_identificador(identificador)
     raise VisualizableInexistente, 'Visualizable inexistente' if visualizable.nil?
 
     ya_respondida = ya_respondio?(usuario, visualizable)

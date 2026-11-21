@@ -93,7 +93,7 @@ describe Catalogo do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
       .with('nf-0001').and_return(pelicula)
 
-    expect(catalogo.buscar_con_identificador('nf-0001')).to eq pelicula
+    expect(catalogo.buscar_visualizable_con_identificador('nf-0001')).to eq pelicula
   end
 
   it 'deberia encontrar un capitulo por su identificador' do
@@ -102,14 +102,14 @@ describe Catalogo do
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador)
       .with('cap-012-01').and_return(capitulo)
 
-    expect(catalogo.buscar_con_identificador('cap-012-01')).to eq capitulo
+    expect(catalogo.buscar_visualizable_con_identificador('cap-012-01')).to eq capitulo
   end
 
   it 'no deberia encontrar nada si el identificador no es de una pelicula ni de un capitulo' do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
 
-    expect(catalogo.buscar_con_identificador('no-existe')).to be_nil
+    expect(catalogo.buscar_visualizable_con_identificador('no-existe')).to be_nil
   end
 
   it 'deberia rechazar capitulos cuyo identificador ya esta en uso' do

@@ -57,13 +57,13 @@ class Catalogo
       @series.serie_con_identificador(identificador)
   end
 
-  def buscar_con_identificador(identificador)
+  def buscar_visualizable_con_identificador(identificador)
     @peliculas.pelicula_con_identificador(identificador) ||
       @series.capitulo_con_identificador(identificador)
   end
 
   def identificador_en_uso?(identificador)
-    !buscar_con_identificador(identificador).nil?
+    !buscar_visualizable_con_identificador(identificador).nil?
   end
 
   def validar_disponibilidad_de(capitulos)
