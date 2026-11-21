@@ -87,5 +87,9 @@ describe Pelicula do
 
       expect(matrix.alcanzado_por?(calificaciones)).to be true
     end
+
+    it 'su unico visualizable es ella misma' do
+      expect(matrix.visualizables).to eq [matrix]
+    end
   end
 end

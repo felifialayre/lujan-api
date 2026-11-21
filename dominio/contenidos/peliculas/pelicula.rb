@@ -34,6 +34,10 @@ class Pelicula < ContenidoVisualizable
     :pelicula
   end
 
+  def visualizables
+    [self]
+  end
+
   def incluye?(visualizable)
     identificador == visualizable.identificador
   end
