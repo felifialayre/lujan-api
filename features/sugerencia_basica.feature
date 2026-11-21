@@ -28,7 +28,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Las sugerencias son todas distintas entre sí
 
-    @wip
     Escenario: SB3 - Las sugerencias son todas distintas
       Dado que "Dark" es una novedad
       Y que "Dark" es el contenido con más likes de la semana
