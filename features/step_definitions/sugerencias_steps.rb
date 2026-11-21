@@ -76,3 +76,13 @@ end
 Entonces('entre las sugerencias no está {string}') do |titulo|
   expect(titulos_sugeridos).not_to include titulo
 end
+
+Entonces('recibo {int} sugerencias distintas') do |cantidad|
+  expect(last_response.status).to eq 200
+  expect(titulos_sugeridos.size).to eq cantidad
+  expect(titulos_sugeridos.uniq.size).to eq cantidad
+end
+
+Entonces('entre las sugerencias están {titulos}') do |titulos|
+  titulos.each { |titulo| expect(titulos_sugeridos).to include titulo }
+end
