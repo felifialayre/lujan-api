@@ -9,7 +9,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Se sugiere una novedad, el contenido con más likes de la semana y el más likeado a nivel histórico
 
-    @wip
     Escenario: SB1 - Sugerencia con novedad, más likeado de la semana y más likeado histórico
       Dado que "Stranger" es una novedad
       Y que "Dark" es el contenido con más likes de la semana
