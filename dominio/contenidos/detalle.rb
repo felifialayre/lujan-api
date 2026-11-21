@@ -1,4 +1,6 @@
 class Detalle
+  attr_reader :datos
+
   def initialize(contenido, datos)
     @contenido = contenido
     @datos = datos
