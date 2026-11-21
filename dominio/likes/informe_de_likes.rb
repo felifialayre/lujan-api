@@ -17,6 +17,12 @@ class InformeDeLikes
     @periodo.hasta
   end
 
+  def mas_likeados
+    registros.select { |registro| registro.likes.positive? }
+             .sort_by { |registro| -registro.likes }
+             .map(&:contenido)
+  end
+
   private
 
   def registro_de(contenido, calificadas)

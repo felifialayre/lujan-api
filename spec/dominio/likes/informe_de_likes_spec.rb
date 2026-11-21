@@ -56,4 +56,15 @@ describe InformeDeLikes do
     expect(informe.registros.map(&:contenido)).to eq [dark]
     expect(informe.registros.first.likes).to eq 1
   end
+
+  it 'ordena los contenidos con likes de mas a menos likeado' do
+    alien = Pelicula.new('Alien', 'pel-002', 1979, 'Terror')
+    up = Pelicula.new('Up', 'pel-003', 2009, 'Animación')
+    ana = Usuario.new('ana@test.com', 456, 2)
+    calificadas = [calificada(juan, matrix, 5), calificada(juan, alien, 5),
+                   calificada(ana, alien, 4), calificada(juan, up, 1)]
+    informe = described_class.new(semana, [matrix, alien, up], calificadas)
+
+    expect(informe.mas_likeados).to eq [alien, matrix]
+  end
 end
