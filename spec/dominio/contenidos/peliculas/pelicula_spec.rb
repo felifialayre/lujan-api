@@ -105,5 +105,13 @@ describe Pelicula do
       expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original duracion]
       expect(detalle.datos.map(&:valor)).to eq ['Lana Wachowski', 'Inglés', '136 min']
     end
+
+    it 'no lleva los datos que OMDB no tiene' do
+      informacion = InformacionDeOmdb.new('Lana Wachowski', 'N/A', nil, nil, nil)
+
+      detalle = matrix.detalle_con(informacion)
+
+      expect(detalle.datos.map(&:nombre)).to eq ['director']
+    end
   end
 end
