@@ -49,6 +49,10 @@
             "description": "Contenido nuevo para los usuarios"
         },
         {
+            "name": "sugerencias",
+            "description": "Contenidos que se le sugieren a un cliente para ver"
+        },
+        {
             "name": "likes",
             "description": "Opinión de los usuarios sobre los contenidos"
         },
@@ -722,6 +726,61 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Response200Novedades"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Falta el chat_id o no es un número entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El usuario no está registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404UsuarioNoRegistrado"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sugerencias": {
+            "get": {
+                "summary": "Obtener sugerencias para un cliente",
+                "description": "Devuelve hasta 3 contenidos distintos que el cliente no vio: una novedad, el contenido con más likes de la semana y el contenido con más likes a nivel histórico. Si no hay contenido para algún criterio, se completa con novedades. Una serie o miniserie cuenta como vista si el cliente vio todos sus capítulos. Si el cliente ya vio todo lo que se podría sugerir, devuelve una lista vacía. El chat_id es obligatorio y debe ser un número entero, si no, se devuelve 400. El usuario debe estar registrado, si no, se devuelve 404.",
+                "operationId": "Obtener sugerencias",
+                "tags": [
+                    "sugerencias"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Chat ID del usuario que consulta",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sugerencias para el cliente (lista vacía si ya vio todo)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200Sugerencias"
                                 }
                             }
                         }
@@ -1482,6 +1541,18 @@
                 "properties": {
                     "novedades": {
                         "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Novedad"
+                        }
+                    }
+                }
+            },
+            "Response200Sugerencias": {
+                "type": "object",
+                "properties": {
+                    "sugerencias": {
+                        "type": "array",
+                        "maxItems": 3,
                         "items": {
                             "$ref": "#/components/schemas/Novedad"
                         }
