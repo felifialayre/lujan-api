@@ -13,6 +13,8 @@ class InformacionDeOmdb
     @episodios = episodios
   end
 
+  # -- Películas --
+
   def director
     DatoDelDetalle.posible('director', @director)
   end
@@ -24,6 +26,8 @@ class InformacionDeOmdb
   def duracion
     DatoDelDetalle.posible('duracion', @duracion)
   end
+
+  # -- Series --
 
   def temporadas
     DatoDelDetalle.posible('temporadas', @temporadas)

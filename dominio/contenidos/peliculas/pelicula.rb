@@ -1,4 +1,5 @@
 require_relative '../contenido_visualizable'
+require_relative '../detalle'
 require_relative '../../errores'
 
 class Pelicula < ContenidoVisualizable
@@ -32,6 +33,12 @@ class Pelicula < ContenidoVisualizable
 
   def tipo
     :pelicula
+  end
+
+  def detalle_con(informacion)
+    Detalle.new(self, [informacion.director,
+                       informacion.idioma_original,
+                       informacion.duracion].compact)
   end
 
   def visualizables

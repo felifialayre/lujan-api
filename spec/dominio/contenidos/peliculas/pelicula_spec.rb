@@ -1,6 +1,7 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../../dominio/errores'
+require_relative '../../../../dominio/contenidos/informacion_de_omdb'
 
 describe Pelicula do
   let(:identificador) { 'e8d97071-ccec-40dc-bfa4-480f1ff751a5' }
@@ -90,6 +91,19 @@ describe Pelicula do
 
     it 'su unico visualizable es ella misma' do
       expect(matrix.visualizables).to eq [matrix]
+    end
+  end
+
+  describe 'su detalle' do
+    let(:matrix) { Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción') }
+
+    it 'lleva el director, el idioma original y la duracion' do
+      informacion = InformacionDeOmdb.new('Lana Wachowski', 'Inglés', '136 min', 3, 26)
+
+      detalle = matrix.detalle_con(informacion)
+
+      expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original duracion]
+      expect(detalle.datos.map(&:valor)).to eq ['Lana Wachowski', 'Inglés', '136 min']
     end
   end
 end
