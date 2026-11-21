@@ -12,4 +12,8 @@ describe DatoDelDetalle do
   it 'deberia rechazar un valor vacio' do
     expect { described_class.new(:director, '') }.to raise_error ArgumentError
   end
+
+  it 'deberia rechazar un valor nulo' do
+    expect { described_class.new(:director, nil) }.to raise_error ArgumentError
+  end
 end
