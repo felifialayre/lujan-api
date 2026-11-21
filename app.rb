@@ -350,6 +350,13 @@ rescue UsuarioNoRegistrado => e
   json({ error: e.message })
 end
 
+get '/sugerencias' do
+  logger.debug("GET /sugerencias: #{params}")
+  sugerencias = sistema.sugerencias(entero(params, :chat_id))
+  status 200
+  json({ sugerencias: sugerencias.map { |sugerencia| novedad_a_json(sugerencia) } })
+end
+
 get '/likes-semanales' do
   logger.debug('GET /likes-semanales')
   informe = sistema.likes_semanales
