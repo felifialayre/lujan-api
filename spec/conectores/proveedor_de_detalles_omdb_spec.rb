@@ -47,4 +47,14 @@ describe ProveedorDeDetallesOMDB do
     expect(informacion.idioma_original).to be_nil
     expect(informacion.duracion).to be_nil
   end
+
+  it 'deberia no traer nada cuando OMDB no esta disponible' do
+    stub_request(:get, described_class::URL_BASE)
+      .with(query: { apikey: api_key, t: 'Matrix' }).to_timeout
+
+    informacion = omdb.informacion_de('Matrix')
+
+    expect(informacion.director).to be_nil
+    expect(informacion.duracion).to be_nil
+  end
 end

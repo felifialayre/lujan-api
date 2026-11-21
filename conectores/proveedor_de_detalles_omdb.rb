@@ -18,6 +18,10 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
     return InformacionDeOmdb.vacia unless cuerpo['Response'] == RESPUESTA_EXITOSA
 
     informacion_desde(cuerpo)
+  rescue Faraday::Error, JSON::ParserError
+    # En caso de error en el pedido simplemente
+    # devolvemos la info vacía
+    InformacionDeOmdb.vacia
   end
 
   private
