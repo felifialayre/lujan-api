@@ -16,6 +16,14 @@ def dar_likes(titulo, cantidad)
   end
 end
 
+def cargar_contenido(titulo, fecha)
+  @cargados ||= []
+  return if @cargados.include?(titulo)
+
+  alta_de_pelicula(titulo, 'Drama', fecha)
+  @cargados << titulo
+end
+
 def titulos_sugeridos
   JSON.parse(last_response.body)['sugerencias'].map { |sugerencia| sugerencia['titulo'] }
 end
@@ -25,22 +33,22 @@ Dado('que soy un cliente registrado') do
 end
 
 Dado('que {string} es una novedad') do |titulo|
-  alta_de_pelicula(titulo, 'Drama', @proveedor_de_fecha.hoy.iso8601)
+  cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601)
 end
 
 Dado('que {string} es el contenido con más likes de la semana') do |titulo|
-  alta_de_pelicula(titulo, 'Drama', (@proveedor_de_fecha.hoy - 30).iso8601)
+  cargar_contenido(titulo, (@proveedor_de_fecha.hoy - 30).iso8601)
   dar_likes(titulo, 3)
 end
 
 Dado('que {string} es el contenido con más likes histórico') do |titulo|
   hace_un_mes = (@proveedor_de_fecha.hoy - 30).iso8601
-  alta_de_pelicula(titulo, 'Drama', hace_un_mes)
+  cargar_contenido(titulo, hace_un_mes)
   cargado_el(hace_un_mes) { dar_likes(titulo, 5) }
 end
 
 Dado('que {string} es el segundo contenido con más likes de la semana') do |titulo|
-  alta_de_pelicula(titulo, 'Drama', (@proveedor_de_fecha.hoy - 30).iso8601)
+  cargar_contenido(titulo, (@proveedor_de_fecha.hoy - 30).iso8601)
   dar_likes(titulo, 2)
 end
 
