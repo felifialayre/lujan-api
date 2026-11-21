@@ -27,4 +27,12 @@ describe Sugerencia do
 
     expect(sugerencia.contenidos).to eq [alien]
   end
+
+  it 'no elige dos veces el mismo contenido' do
+    sugerencia = described_class.new(historial_con([]))
+    sugerencia.elegir_de([matrix])
+    sugerencia.elegir_de([pelicula('pel-001'), alien])
+
+    expect(sugerencia.contenidos).to eq [matrix, alien]
+  end
 end

@@ -7,6 +7,16 @@ class Sugerencia
   end
 
   def elegir_de(candidatos)
-    @contenidos.concat(candidatos.reject { |candidato| @historial.vio?(candidato) }.first(1))
+    @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }.first(1))
+  end
+
+  private
+
+  def elegible?(contenido)
+    !elegido?(contenido) && !@historial.vio?(contenido)
+  end
+
+  def elegido?(contenido)
+    @contenidos.any? { |elegido| elegido.identificador == contenido.identificador }
   end
 end
