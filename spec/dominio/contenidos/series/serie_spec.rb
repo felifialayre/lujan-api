@@ -182,5 +182,9 @@ describe Serie do
 
       expect(dark.alcanzado_por?(calificaciones)).to be false
     end
+
+    it 'lo que se ve de una serie son sus capitulos' do
+      expect(dark.visualizables).to eq [capitulo]
+    end
   end
 end
