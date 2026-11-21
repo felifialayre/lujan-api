@@ -134,6 +134,12 @@ def contenido_a_json(contenido)
     tipo: NOMBRES_DE_TIPO.fetch(contenido.tipo), genero: contenido.genero }
 end
 
+def detalle_a_json(detalle)
+  detalle.datos.each_with_object(contenido_a_json(detalle)) do |dato, json|
+    json[dato.nombre] = dato.valor
+  end
+end
+
 def registro_de_likes_a_json(registro)
   { contenido: registro.contenido.identificador, likes: registro.likes,
     dislikes: registro.dislikes, neutral: registro.neutrales }
@@ -338,6 +344,17 @@ post '/series/:identificador_serie/temporadas/:numero/capitulos' do
     json({ motivo: e.motivo })
   rescue CapituloRepetido => e
     status 409
+    json({ motivo: e.motivo })
+  end
+end
+
+get '/contenidos/:identificador' do
+  logger.debug("GET #{request.path_info}")
+  begin
+    status 200
+    json(detalle_a_json(sistema.detalles_de(params[:identificador])))
+  rescue ContenidoInexistente => e
+    status 404
     json({ motivo: e.motivo })
   end
 end
