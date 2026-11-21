@@ -90,6 +90,18 @@ Dado('que ya vi {string} y {string}') do |primero, segundo|
   ver(segundo)
 end
 
+Dado('que ya vi todos los contenidos con likes') do
+  hace_un_mes = (@proveedor_de_fecha.hoy - 30).iso8601
+  cargar_contenido('Dark', hace_un_mes)
+  cargado_el(hace_un_mes) { dar_likes('Dark', 1) }
+  ver('Dark')
+end
+
+Dado('que ya vi todas las novedades') do
+  cargar_novedades(['Stranger'])
+  ver('Stranger')
+end
+
 Cuando('pido una sugerencia') do
   get "/sugerencias?chat_id=#{CHAT_ID_DE_PRUEBA}"
 end
@@ -116,4 +128,9 @@ end
 
 Entonces('entre las sugerencias están {string}, {string} y {string}') do |primero, segundo, tercero|
   [primero, segundo, tercero].each { |titulo| expect(titulos_sugeridos).to include titulo }
+end
+
+Entonces('recibo el aviso {string}') do |_aviso|
+  expect(last_response.status).to eq 200
+  expect(titulos_sugeridos).to be_empty
 end
