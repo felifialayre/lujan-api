@@ -1,5 +1,6 @@
 require_relative 'temporada'
 require_relative '../../errores'
+require_relative '../detalle'
 
 class Serie
   MAXIMO_CAPITULOS_MINISERIE = 8
@@ -61,6 +62,13 @@ class Serie
 
   def tipo
     miniserie? ? :miniserie : :serie
+  end
+
+  def detalle_con(informacion)
+    Detalle.new(self, [informacion.director,
+                       informacion.idioma_original,
+                       informacion.temporadas,
+                       informacion.episodios].compact)
   end
 
   def visualizables

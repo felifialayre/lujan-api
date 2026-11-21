@@ -6,6 +6,7 @@ require_relative '../../../../conectores/datos_de_serie'
 require_relative '../../../../conectores/datos_de_temporada'
 require_relative '../../../../conectores/datos_de_capitulo'
 require_relative '../../../../dominio/errores'
+require_relative '../../../../dominio/contenidos/informacion_de_omdb'
 
 describe Serie do
   it 'deberia exponer sus datos y sus temporadas' do
@@ -185,6 +186,22 @@ describe Serie do
 
     it 'lo que se ve de una serie son sus capitulos' do
       expect(dark.visualizables).to eq [capitulo]
+    end
+  end
+
+  describe 'su detalle' do
+    let(:dark) do
+      capitulos = (1..10).map { |orden| Capitulo.new("cap-#{orden}", "Capitulo #{orden}") }
+      Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, capitulos)])
+    end
+
+    it 'lleva el director, el idioma original, las temporadas y los episodios' do
+      informacion = InformacionDeOmdb.new('Baran bo Odar', 'Alemán', '60 min', 3, 26)
+
+      detalle = dark.detalle_con(informacion)
+
+      expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
+      expect(detalle.datos.map(&:valor)).to eq ['Baran bo Odar', 'Alemán', 3, 26]
     end
   end
 end
