@@ -9,15 +9,18 @@ class Sugerencia
   end
 
   def elegir_de(candidatos)
-    @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }.first(1))
+    agregar(candidatos, 1)
   end
 
   def completar_con(candidatos)
-    @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }
-                                 .first(CANTIDAD - @contenidos.size))
+    agregar(candidatos, CANTIDAD - @contenidos.size)
   end
 
   private
+
+  def agregar(candidatos, cantidad)
+    @contenidos.concat(candidatos.select { |candidato| elegible?(candidato) }.first(cantidad))
+  end
 
   def elegible?(contenido)
     !elegido?(contenido) && !@historial.vio?(contenido)
