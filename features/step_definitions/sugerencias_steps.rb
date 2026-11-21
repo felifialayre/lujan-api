@@ -44,6 +44,12 @@ Dado('que no hay calificaciones') do
   expect(RepositorioVisualizaciones.new.calificadas).to be_empty
 end
 
+Dado('que no hay calificaciones en la semana') do
+  semana = Semana.terminada_el(@proveedor_de_fecha.hoy)
+  calificadas = RepositorioVisualizaciones.new.calificadas
+  expect(calificadas.select { |una| semana.incluye?(una.fecha_de_calificacion) }).to be_empty
+end
+
 Dado('que {string} es el contenido con más likes de la semana') do |titulo|
   cargar_contenido(titulo, (@proveedor_de_fecha.hoy - 30).iso8601)
   dar_likes(titulo, 3)
