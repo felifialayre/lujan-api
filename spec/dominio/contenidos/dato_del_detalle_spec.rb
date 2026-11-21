@@ -22,4 +22,8 @@ describe DatoDelDetalle do
     expect(described_class.posible(:director, '')).to be_nil
     expect(described_class.posible(:director, nil)).to be_nil
   end
+
+  it 'deberia no existir cuando OMDB avisa que no tiene el dato' do
+    expect(described_class.posible(:director, 'N/A')).to be_nil
+  end
 end
