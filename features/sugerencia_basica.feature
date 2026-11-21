@@ -63,7 +63,6 @@ Característica: US18 - Sugerencia básica
 
   Regla: Si vi todo lo que se podría sugerir, incluidas las novedades, se avisa que no hay nada más por ver
 
-    @wip
     Escenario: SB7 - Vi todo lo que se podría sugerir, incluidas las novedades
       Dado que ya vi todos los contenidos con likes
       Y que ya vi todas las novedades
