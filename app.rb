@@ -23,8 +23,10 @@ def construir_sistema(proveedor_de_fecha)
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
                                   RepositorioSeries.new, RepositorioVisualizaciones.new)
   notificador = NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil))
+  proveedor_de_detalles = ProveedorDeDetallesOMDB.new(ENV.fetch('OMDB_API_KEY', nil))
   Sinatra::Application.set :proveedor_de_fecha, proveedor_de_fecha
-  Sinatra::Application.set :sistema, Sistema.new(repositorios, notificador, proveedor_de_fecha)
+  Sinatra::Application.set :sistema, Sistema.new(repositorios, notificador, proveedor_de_fecha,
+                                                 proveedor_de_detalles)
 end
 
 configure do

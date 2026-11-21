@@ -8,6 +8,7 @@ require 'faraday'
 require_relative '../../doubles/notificador_en_memoria'
 require_relative '../../doubles/proveedor_de_fecha_fijo'
 require_relative '../../doubles/base_de_datos_caida'
+require_relative '../../doubles/proveedor_de_detalles_en_memoria'
 
 DB = Configuration.db
 Sequel.extension :migration
@@ -31,9 +32,11 @@ Before do
 
   @notificador = NotificadorEnMemoria.new
   @proveedor_de_fecha = ProveedorDeFechaFijo.new(Date.today)
+  @proveedor_de_detalles = ProveedorDeDetallesEnMemoria.new
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
                                   RepositorioSeries.new, RepositorioVisualizaciones.new)
-  Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador, @proveedor_de_fecha)
+  Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador, @proveedor_de_fecha,
+                                                 @proveedor_de_detalles)
 end
 
 After do |_scenario|

@@ -1,4 +1,5 @@
 require_relative 'contenidos/catalogo'
+require_relative 'contenidos/detalles'
 require_relative 'usuarios/clientes'
 require_relative 'visualizaciones/visualizaciones'
 require_relative 'novedades/novedades'
@@ -6,7 +7,7 @@ require_relative 'likes/likes_de_la_semana'
 require_relative 'sugerencias/sugerencias'
 
 class Sistema
-  def initialize(repositorios, notificador, proveedor_de_fecha)
+  def initialize(repositorios, notificador, proveedor_de_fecha, proveedor_de_detalles)
     @clientes = Clientes.new(repositorios.usuarios)
     @catalogo = Catalogo.desde_repositorios(repositorios.peliculas, repositorios.series,
                                             proveedor_de_fecha)
@@ -16,6 +17,11 @@ class Sistema
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
     @sugerencias = Sugerencias.new(@catalogo, @clientes, @visualizaciones, @novedades,
                                    proveedor_de_fecha)
+    @detalles = Detalles.new(@catalogo, proveedor_de_detalles)
+  end
+
+  def detalles_de(identificador)
+    @detalles.de_contenido(identificador)
   end
 
   def likes_semanales

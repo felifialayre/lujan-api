@@ -17,6 +17,8 @@ require_relative '../../persistencia/repositorio_visualizaciones'
 require_relative '../../persistencia/repositorios'
 require_relative '../../dominio/calificaciones/notificador'
 require_relative '../../doubles/proveedor_de_fecha_fijo'
+require_relative '../../doubles/proveedor_de_detalles_en_memoria'
+require_relative '../../dominio/contenidos/informacion_de_omdb'
 
 describe Sistema do
   let(:repositorio_usuarios) { instance_double(RepositorioUsuarios) }
@@ -29,7 +31,23 @@ describe Sistema do
     Repositorios.new(repositorio_usuarios, repositorio_peliculas,
                      repositorio_series, repositorio_visualizaciones)
   end
-  let(:sistema) { described_class.new(repositorios, notificador, proveedor_de_fecha) }
+  let(:proveedor_de_detalles) { ProveedorDeDetallesEnMemoria.new }
+  let(:sistema) do
+    described_class.new(repositorios, notificador, proveedor_de_fecha, proveedor_de_detalles)
+  end
+
+  it 'deberia devolver los detalles de un contenido del catalogo' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .and_return(Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción'))
+    proveedor_de_detalles.informacion_para('Matrix',
+                                           InformacionDeOmdb.new('Lana Wachowski', nil, nil,
+                                                                 nil, nil))
+
+    detalle = sistema.detalles_de('pel-001')
+
+    expect(detalle.titulo).to eq 'Matrix'
+    expect(detalle.datos.map(&:valor)).to eq ['Lana Wachowski']
+  end
 
   it 'deberia devolver las novedades de la semana a un cliente registrado' do
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
