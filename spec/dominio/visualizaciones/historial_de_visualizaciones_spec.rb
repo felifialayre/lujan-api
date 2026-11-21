@@ -13,4 +13,11 @@ describe HistorialDeVisualizaciones do
     expect(historial_con([matrix]).vio?(matrix)).to be true
     expect(historial_con([]).vio?(matrix)).to be false
   end
+
+  it 'una serie esta vista si el cliente vio todos sus capitulos' do
+    dark = serie_de(2)
+
+    expect(historial_con([capitulo(dark, 1), capitulo(dark, 2)]).vio?(dark)).to be true
+    expect(historial_con([capitulo(dark, 1)]).vio?(dark)).to be false
+  end
 end
