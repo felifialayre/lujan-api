@@ -1,6 +1,7 @@
 require 'spec_helper'
 require 'date'
 require_relative '../../../dominio/likes/informe_de_likes'
+require_relative '../../../dominio/tiempo/historico'
 require_relative '../../../dominio/tiempo/semana'
 require_relative '../../../dominio/visualizaciones/visualizacion'
 require_relative '../../../dominio/usuarios/usuario'
@@ -66,5 +67,13 @@ describe InformeDeLikes do
     informe = described_class.new(semana, [matrix, alien, up], calificadas)
 
     expect(informe.mas_likeados).to eq [alien, matrix]
+  end
+
+  it 'con un periodo historico cuenta las calificaciones de cualquier fecha' do
+    vieja = Visualizacion.new(juan, matrix)
+    vieja.calificar(5, Date.new(2020, 1, 1))
+    informe = described_class.new(Historico.new(Date.new(2026, 11, 17)), [matrix], [vieja])
+
+    expect(informe.mas_likeados).to eq [matrix]
   end
 end
