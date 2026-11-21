@@ -54,7 +54,6 @@ Característica: US18 - Sugerencia básica
       Cuando pido una sugerencia
       Entonces recibo las sugerencias "Stranger", "Gambito" y "Matrix"
 
-    @wip
     Escenario: SB6 - Vi todo lo que se podría sugerir, se sugieren novedades
       Dado que "Dark" y "Matrix" son los únicos contenidos con likes
       Y que ya vi "Dark" y "Matrix"
