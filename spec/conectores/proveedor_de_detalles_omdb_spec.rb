@@ -1,0 +1,25 @@
+require 'spec_helper'
+require 'webmock/rspec'
+require_relative '../../conectores/proveedor_de_detalles_omdb'
+
+describe ProveedorDeDetallesOMDB do
+  let(:api_key) { 'fake_key' }
+  let(:omdb) { described_class.new(api_key) }
+
+  def stub_omdb(titulo, cuerpo)
+    stub_request(:get, described_class::URL_BASE)
+      .with(query: { apikey: api_key, t: titulo })
+      .to_return(body: cuerpo.to_json)
+  end
+
+  it 'deberia traer el director, el idioma original y la duracion de una pelicula' do
+    stub_omdb('Matrix', { 'Response' => 'True', 'Director' => 'Lana Wachowski',
+                          'Language' => 'Inglés', 'Runtime' => '136 min' })
+
+    informacion = omdb.informacion_de('Matrix')
+
+    expect(informacion.director.valor).to eq 'Lana Wachowski'
+    expect(informacion.idioma_original.valor).to eq 'Inglés'
+    expect(informacion.duracion.valor).to eq '136 min'
+  end
+end
