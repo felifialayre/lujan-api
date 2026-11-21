@@ -5,6 +5,7 @@ require_relative '../dominio/contenidos/informacion_de_omdb'
 
 class ProveedorDeDetallesOMDB < ProveedorDeDetalles
   URL_BASE = 'https://www.omdbapi.com'.freeze
+  RESPUESTA_EXITOSA = 'True'.freeze
 
   def initialize(api_key, url_base = URL_BASE)
     super()
@@ -13,7 +14,10 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
   end
 
   def informacion_de(titulo)
-    informacion_desde(JSON.parse(consultar(titulo).body))
+    cuerpo = JSON.parse(consultar(titulo).body)
+    return InformacionDeOmdb.vacia unless cuerpo['Response'] == RESPUESTA_EXITOSA
+
+    informacion_desde(cuerpo)
   end
 
   private

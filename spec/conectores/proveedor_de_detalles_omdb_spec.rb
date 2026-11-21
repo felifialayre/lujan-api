@@ -37,4 +37,14 @@ describe ProveedorDeDetallesOMDB do
 
     expect(omdb.informacion_de('Matrix').temporadas).to be_nil
   end
+
+  it 'deberia no traer nada cuando OMDB no conoce el titulo' do
+    stub_omdb('Gambito de dama', { 'Response' => 'False', 'Error' => 'Movie not found!' })
+
+    informacion = omdb.informacion_de('Gambito de dama')
+
+    expect(informacion.director).to be_nil
+    expect(informacion.idioma_original).to be_nil
+    expect(informacion.duracion).to be_nil
+  end
 end
