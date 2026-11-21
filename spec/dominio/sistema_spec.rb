@@ -49,7 +49,7 @@ describe Sistema do
       .with(123).and_return(Usuario.new('juan@test.com', 123))
     allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
     allow(repositorio_series).to receive(:all).and_return([])
-    allow(repositorio_visualizaciones).to receive(:calificadas).and_return([])
+    allow(repositorio_visualizaciones).to receive_messages(calificadas: [], de_usuario: [])
 
     expect(sistema.sugerencias(123)).to eq [pelicula]
   end

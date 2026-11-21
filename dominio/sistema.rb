@@ -14,7 +14,8 @@ class Sistema
                                            @catalogo, notificador, proveedor_de_fecha)
     @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
-    @sugerencias = Sugerencias.new(@catalogo, @visualizaciones, @novedades, proveedor_de_fecha)
+    @sugerencias = Sugerencias.new(@catalogo, @clientes, @visualizaciones, @novedades,
+                                   proveedor_de_fecha)
   end
 
   def likes_semanales
