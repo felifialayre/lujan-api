@@ -1,11 +1,5 @@
 require 'json'
 
-ParameterType(
-  name: 'titulos',
-  regexp: /"[^"]+"(?:(?:, | y )"[^"]+")*/,
-  transformer: ->(texto) { texto.scan(/"([^"]+)"/).flatten }
-)
-
 def dar_likes(titulo, cantidad)
   @otros_clientes ||= 0
   cantidad.times do
@@ -24,6 +18,15 @@ def cargar_contenido(titulo, fecha)
   @cargados << titulo
 end
 
+def cargar_novedades(titulos)
+  titulos.each { |titulo| cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601) }
+end
+
+def ver(titulo)
+  post_json '/visualizaciones', { email: 'yo@test.com', identificador: identificador_de(titulo) }
+  expect(last_response.status).to eq 201
+end
+
 def titulos_sugeridos
   JSON.parse(last_response.body)['sugerencias'].map { |sugerencia| sugerencia['titulo'] }
 end
@@ -36,8 +39,12 @@ Dado('que {string} es una novedad') do |titulo|
   cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601)
 end
 
-Dado('que {titulos} son novedades') do |titulos|
-  titulos.each { |titulo| cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601) }
+Dado('que {string} y {string} son novedades') do |primero, segundo|
+  cargar_novedades([primero, segundo])
+end
+
+Dado('que {string}, {string} y {string} son novedades') do |primero, segundo, tercero|
+  cargar_novedades([primero, segundo, tercero])
 end
 
 Dado('que no hay calificaciones') do
@@ -66,20 +73,30 @@ Dado('que {string} es el segundo contenido con más likes de la semana') do |tit
   dar_likes(titulo, 2)
 end
 
-Dado('que ya vi {titulos}') do |titulos|
-  titulos.each do |titulo|
-    post_json '/visualizaciones', { email: 'yo@test.com', identificador: identificador_de(titulo) }
-    expect(last_response.status).to eq 201
+Dado('que {string} y {string} son los únicos contenidos con likes') do |primero, segundo|
+  hace_un_mes = (@proveedor_de_fecha.hoy - 30).iso8601
+  [primero, segundo].each do |titulo|
+    cargar_contenido(titulo, hace_un_mes)
+    cargado_el(hace_un_mes) { dar_likes(titulo, 1) }
   end
+end
+
+Dado('que ya vi {string}') do |titulo|
+  ver(titulo)
+end
+
+Dado('que ya vi {string} y {string}') do |primero, segundo|
+  ver(primero)
+  ver(segundo)
 end
 
 Cuando('pido una sugerencia') do
   get "/sugerencias?chat_id=#{CHAT_ID_DE_PRUEBA}"
 end
 
-Entonces('recibo las sugerencias {titulos}') do |titulos|
+Entonces('recibo las sugerencias {string}, {string} y {string}') do |primero, segundo, tercero|
   expect(last_response.status).to eq 200
-  expect(titulos_sugeridos).to match_array titulos
+  expect(titulos_sugeridos).to match_array [primero, segundo, tercero]
 end
 
 Entonces('entre las sugerencias está {string}') do |titulo|
@@ -97,6 +114,6 @@ Entonces('recibo {int} sugerencias distintas') do |cantidad|
   expect(titulos_sugeridos.uniq.size).to eq cantidad
 end
 
-Entonces('entre las sugerencias están {titulos}') do |titulos|
-  titulos.each { |titulo| expect(titulos_sugeridos).to include titulo }
+Entonces('entre las sugerencias están {string}, {string} y {string}') do |primero, segundo, tercero|
+  [primero, segundo, tercero].each { |titulo| expect(titulos_sugeridos).to include titulo }
 end
