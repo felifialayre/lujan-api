@@ -36,6 +36,14 @@ Dado('que {string} es una novedad') do |titulo|
   cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601)
 end
 
+Dado('que {titulos} son novedades') do |titulos|
+  titulos.each { |titulo| cargar_contenido(titulo, @proveedor_de_fecha.hoy.iso8601) }
+end
+
+Dado('que no hay calificaciones') do
+  expect(RepositorioVisualizaciones.new.calificadas).to be_empty
+end
+
 Dado('que {string} es el contenido con más likes de la semana') do |titulo|
   cargar_contenido(titulo, (@proveedor_de_fecha.hoy - 30).iso8601)
   dar_likes(titulo, 3)
