@@ -1,0 +1,181 @@
+# Como probar US23 - Detalles de contenido
+#
+# Cuando al cliente se le muestra un contenido (una novedad, una sugerencia),
+# abajo le aparece un boton "+". Al tocarlo, el bot le pide a la API los
+# detalles de ese contenido: lo que ya tenemos (titulo, tipo y genero) mas lo
+# que aporta OMDB (director, idioma original, y la duracion si es pelicula o
+# la cantidad de temporadas si es serie).
+#
+# Este archivo prueba el endpoint solo. El flujo completo contra Telegram para ver
+# en funcionamiento end-to-end
+# ------------------------------------------------------------------
+# ANTES DE EMPEZAR: LA API KEY DE OMDB
+#
+# Sin la key, el endpoint ANDA IGUAL pero devuelve siempre solo los datos
+# propios, sin un solo campo de OMDB, y no avisa nada. Falla en silencio,
+# igual que el TELEGRAM_TOKEN.
+#
+#    1. Sacar una key gratis en https://www.omdbapi.com/apikey.aspx (opcion
+#       FREE). Llega por mail CON UN LINK DE ACTIVACION que hay que clickear,
+#       si no la key devuelve "Invalid API key!".
+#    2. Ponerla en el .env del repo:  OMDB_API_KEY=tu_key
+#    3. RECREAR el contenedor:  docker compose up -d --force-recreate web
+#       Docker congela las variables al CREAR el contenedor, no al arrancarlo:
+#       un restart no alcanza.
+#    4. Verificar que llego:  docker compose exec web printenv OMDB_API_KEY
+# ------------------------------------------------------------------
+#
+# ------------------------------------------------------------------
+# LO MAS IMPORTANTE: LOS TITULOS TIENEN QUE SER LOS DE OMDB
+#
+# OMDB se consulta POR TITULO y hace match exacto, en ingles. O sea:
+#    "The Matrix"       -> encuentra la pelicula de 1999
+#    "Matrix"           -> encuentra una serie de TV canadiense de 1993 (!)
+#    "Gambito de dama"  -> no encuentra nada
+#
+# Si cargas el catalogo con titulos en castellano vas a estar probando el
+# camino triste sin querer. Por eso los pasos de abajo usan los titulos
+# exactos de OMDB, y el ultimo caso usa uno en castellano A PROPOSITO, para
+# ver que pasa cuando no hay informacion.
+# ------------------------------------------------------------------
+#
+# Que deberias ver en cada paso
+#
+#    Preparar
+#    1. 200: la base queda vacia.
+#
+#    Caso 1: una pelicula con toda la informacion
+#    2. 201: se carga "The Matrix".
+#    3. 200 con los 4 datos propios MAS director, idioma_original y duracion.
+#       NO trae "temporadas": es una pelicula, ni siquiera se le pregunta a
+#       OMDB por eso.
+#
+#    Caso 2: una serie (informacion parcial, y es lo NORMAL)
+#    4. 201: se carga "Dark".
+#    5. 200 con idioma_original y temporadas: 3, pero SIN "director" (OMDB lo
+#       manda como "N/A" para casi todas las series) y SIN "episodios" (OMDB
+#       no lo expone en una sola consulta). Los campos que faltan no
+#       aparecen vacios: directamente no estan en el JSON.
+#       IMPORTANTE: "temporadas" es 3 porque lo dice OMDB, no porque sea la cantidad
+#       que cargamos nosotros.
+#
+#    Caso 3: OMDB no conoce el titulo
+#    6. 201: se carga "Gambito de dama" (en castellano).
+#    7. 200 con SOLO los datos propios: identificador, titulo, tipo y genero.
+#       Ningun campo de OMDB. Es el mismo resultado que si OMDB estuviera
+#       caido: desde afuera no se distingue, y el bot muestra
+#       "No hay mas informacion disponible".
+#
+#    Caso 4: un contenido que no existe
+#    8. 404 con {"motivo": "contenido_inexistente"}. Desde el bot no se puede
+#       llegar a este caso (al contenido solo se llega tocando su boton),
+#       pero el endpoint es publico.
+#
+# A tener en cuenta
+#    - El endpoint NO pide chat_id: los detalles son los mismos para todos.
+#    - El identificador es el nuestro, el que viaja en el callback del boton.
+#      OMDB no lo conoce: la consulta a OMDB es por el TITULO del contenido.
+#    - Sirve igual para una pelicula, una serie o una miniserie. Un capitulo
+#      NO tiene detalles propios: la que se muestra es la serie.
+
+# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
+# @urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Cargar una pelicula con el titulo exacto de OMDB
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "The Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 3. Pedir sus detalles: viene todo
+#
+# Esperado:
+# {
+#   "identificador": "matrix",
+#   "titulo": "The Matrix",
+#   "tipo": "Película",
+#   "genero": "Ciencia ficción",
+#   "director": "Lana Wachowski, Lilly Wachowski",
+#   "idioma_original": "English",
+#   "duracion": "136 min"
+# }
+GET {{urlBase}}/contenidos/matrix
+
+###
+# 4. Cargar una serie con el titulo exacto de OMDB
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Dark",
+  "identificador": "dark",
+  "anio": 2017,
+  "genero": "Misterio",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "dark-s01e01", "titulo": "Secretos" },
+        { "identificador": "dark-s01e02", "titulo": "Mentiras" }
+      ]
+    },
+    {
+      "numero": 2,
+      "capitulos": [
+        { "identificador": "dark-s02e01", "titulo": "Principio y final" }
+      ]
+    }
+  ]
+}
+
+###
+# 5. Pedir sus detalles: informacion parcial, sin director ni episodios
+#
+# Esperado:
+# {
+#   "identificador": "dark",
+#   "titulo": "Dark",
+#   "tipo": "Serie",
+#   "genero": "Misterio",
+#   "idioma_original": "German, English, German Sign Language",
+#   "temporadas": 3
+# }
+GET {{urlBase}}/contenidos/dark
+
+###
+# 6. Cargar una pelicula con el titulo en castellano (OMDB no lo conoce)
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Gambito de dama", "identificador": "gambito", "anio": 2020, "genero": "Drama" }
+  ]
+}
+
+###
+# 7. Pedir sus detalles: solo lo nuestro
+#
+# Esperado:
+# {
+#   "identificador": "gambito",
+#   "titulo": "Gambito de dama",
+#   "tipo": "Película",
+#   "genero": "Drama"
+# }
+GET {{urlBase}}/contenidos/gambito
+
+###
+# 8. Pedir los detalles de un contenido que no existe
+GET {{urlBase}}/contenidos/no-existe
