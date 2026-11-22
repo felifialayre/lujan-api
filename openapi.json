@@ -53,6 +53,10 @@
             "description": "Contenidos que se le sugieren a un cliente para ver"
         },
         {
+            "name": "contenidos",
+            "description": "Detalles de un contenido, combinando lo que ya tenemos con lo que aporta OMDB"
+        },
+        {
             "name": "likes",
             "description": "Opinión de los usuarios sobre los contenidos"
         },
@@ -687,6 +691,50 @@
                     },
                     "404": {
                         "description": "La serie no existe (motivo: serie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/contenidos/{identificador}": {
+            "get": {
+                "summary": "Obtener los detalles de un contenido",
+                "description": "Devuelve los datos que ya tenemos del contenido (título, tipo y género) junto con los que aporta OMDB, que se consultan por título: director, idioma original y, según el tipo, la duración (películas) o la cantidad de temporadas (series y miniseries). Si OMDB no está disponible o no conoce el título, se devuelven sólo los datos propios. Los campos que OMDB no tiene se omiten de la respuesta. La cantidad de episodios no se devuelve: OMDB no la expone en una sola consulta.",
+                "operationId": "Obtener detalles de contenido",
+                "tags": [
+                    "contenidos"
+                ],
+                "parameters": [
+                    {
+                        "name": "identificador",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador de la película, serie o miniserie",
+                        "schema": {
+                            "type": "string",
+                            "example": "nf-0001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detalles del contenido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetalleDeContenido"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No existe ningún contenido con ese identificador (motivo: contenido_inexistente)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1556,6 +1604,63 @@
                         "items": {
                             "$ref": "#/components/schemas/Novedad"
                         }
+                    }
+                }
+            },
+            "DetalleDeContenido": {
+                "type": "object",
+                "description": "Detalles de un contenido: los datos propios, que siempre están, más los que aporta OMDB. Los campos de OMDB se omiten cuando no están disponibles.",
+                "required": [
+                    "identificador",
+                    "titulo",
+                    "tipo",
+                    "genero"
+                ],
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador del contenido",
+                        "example": "nf-0001"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "description": "Título del contenido",
+                        "example": "The Matrix"
+                    },
+                    "tipo": {
+                        "type": "string",
+                        "enum": [
+                            "Película",
+                            "Serie",
+                            "Miniserie"
+                        ],
+                        "description": "Tipo de contenido",
+                        "example": "Película"
+                    },
+                    "genero": {
+                        "type": "string",
+                        "description": "Género del contenido",
+                        "example": "Ciencia ficción"
+                    },
+                    "director": {
+                        "type": "string",
+                        "description": "Director, según OMDB. Se omite si OMDB no lo tiene, que es lo habitual en las series.",
+                        "example": "Lana Wachowski, Lilly Wachowski"
+                    },
+                    "idioma_original": {
+                        "type": "string",
+                        "description": "Idioma original, según OMDB. Se omite si OMDB no lo tiene.",
+                        "example": "English"
+                    },
+                    "duracion": {
+                        "type": "string",
+                        "description": "Duración, según OMDB. Sólo para películas. Se omite si OMDB no la tiene.",
+                        "example": "136 min"
+                    },
+                    "temporadas": {
+                        "type": "integer",
+                        "description": "Cantidad de temporadas, según OMDB. Sólo para series y miniseries. Se omite si OMDB no la tiene.",
+                        "example": 3
                     }
                 }
             },
