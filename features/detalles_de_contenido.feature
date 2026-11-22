@@ -63,7 +63,6 @@ Característica: US23 - Detalles de contenido
       Y no se le muestra el idioma original
       Y no se le muestra la duración
 
-    @wip
     Escenario: DC8 - OMDB no tiene la cantidad de episodios de una serie y no se muestra ese campo
       Dado que existe la serie "Dark" de género "Misterio"
       Y que OMDB tiene para "Dark" solamente 3 temporadas
