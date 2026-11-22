@@ -9,7 +9,6 @@ Característica: US23 - Detalles de contenido
 
   Regla: Al elegir un contenido se le muestran los detalles que ya tenemos y los que trae OMDB
 
-    @wip
     Escenario: DC1 - Se piden los detalles de una película y se muestra la información completa
       Dado que existe la película "Matrix" de género "Ciencia ficción"
       Y que OMDB tiene para "Matrix" el director "Lana Wachowski", el idioma original "Inglés" y la duración "136 min"
@@ -41,7 +40,6 @@ Característica: US23 - Detalles de contenido
 
   Regla: Si OMDB no está disponible sólo se muestran los datos que ya tenemos
 
-    @wip
     Escenario: DC5 - La API de OMDB está caída y se avisa que no hay más información
       Dado que existe la película "Matrix" de género "Ciencia ficción"
       Y que OMDB no está disponible
