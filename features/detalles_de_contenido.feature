@@ -56,7 +56,6 @@ Característica: US23 - Detalles de contenido
 
   Regla: Si la información de OMDB está disponible de forma parcial, no se muestran los campos faltantes
 
-    @wip
     Escenario: DC7 - OMDB sólo tiene el director de una película y no se muestran los campos faltantes
       Dado que existe la película "Matrix" de género "Ciencia ficción"
       Y que OMDB tiene para "Matrix" solamente el director "Lana Wachowski"
