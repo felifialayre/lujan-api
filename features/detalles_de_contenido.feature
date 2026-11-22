@@ -47,7 +47,6 @@ Característica: US23 - Detalles de contenido
       Entonces se le muestran los detalles de "Matrix" de tipo "Película" y género "Ciencia ficción"
       Y se le avisa "No hay más información disponible"
 
-    @wip
     Escenario: DC6 - OMDB no tiene información del contenido y se avisa que no hay más información
       Dado que existe la película "Matrix" de género "Ciencia ficción"
       Y que OMDB no tiene información de "Matrix"
