@@ -18,7 +18,6 @@ Característica: US23 - Detalles de contenido
       Y se le muestra el idioma original "Inglés"
       Y se le muestra la duración "136 min"
 
-    @wip
     Escenario: DC2 - Se piden los detalles de una serie y se muestran sus temporadas y episodios
       Dado que existe la serie "Dark" de género "Misterio"
       Y que OMDB tiene para "Dark" el director "Baran bo Odar", el idioma original "Alemán", 3 temporadas y 26 episodios
@@ -28,7 +27,6 @@ Característica: US23 - Detalles de contenido
       Y se le muestra el idioma original "Alemán"
       Y se le muestran 3 temporadas y 26 episodios
 
-    @wip
     Escenario: DC3 - Se piden los detalles de una miniserie y se muestran sus temporadas y episodios
       Dado que existe la miniserie "Gambito de dama" de género "Drama"
       Y que OMDB tiene para "Gambito de dama" el director "Scott Frank", el idioma original "Inglés", 1 temporada y 7 episodios
