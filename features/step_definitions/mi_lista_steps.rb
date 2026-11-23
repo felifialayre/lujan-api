@@ -45,3 +45,8 @@ end
 Entonces('{string} está una sola vez en mi lista') do |identificador|
   expect(veces_en_mi_lista(identificador)).to eq 1
 end
+
+Entonces('se me avisa que ya vi el contenido') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body)['error']).to eq 'El cliente ya vio el contenido'
+end
