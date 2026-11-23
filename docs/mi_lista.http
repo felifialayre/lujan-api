@@ -1,0 +1,215 @@
+# Como probar US15 - Agregar a mi lista
+#
+# Cada contenido que muestra el bot (novedades, sugerencias y el detalle) trae
+# un boton ➕ para agregarlo a "mi lista". Se pueden agregar peliculas, series
+# y miniseries, no capitulos. No se puede agregar dos veces lo mismo, ni algo
+# que ya viste.
+# ------------------------------------------------------------------
+# COMO SE USA ESTE ARCHIVO
+#
+# La prueba se hace desde TELEGRAM. Los requests de este archivo solo preparan
+# lo que no es parte de esta US: vacian la base y cargan tu usuario, los
+# contenidos y una visualizacion. Los ultimos pasos son requests a la API para
+# los casos que no se pueden dar desde el bot.
+#
+# Los pasos marcados [TELEGRAM] no tienen request: dicen que tocar en el bot y
+# que te tiene que responder. Estan escritos como comentario al principio del
+# bloque que sigue.
+#
+# Correr de a un paso, en orden. El paso 1 vacia la base, asi que el archivo
+# se puede correr tantas veces como quieras.
+# ------------------------------------------------------------------
+#
+# Antes de empezar, completar las variables de abajo
+#    - chatId: tu chat_id de Telegram. Para saber cual es:
+#        1. Mandale cualquier mensaje al bot. Te va a pedir tu mail.
+#        2. Dale tu mail. El bot crea el usuario con tu chat_id.
+#        3. Corre el ultimo paso de este archivo (listar los usuarios) y copia
+#           tu chat_id.
+#      El paso 1 BORRA los usuarios; el paso 3 vuelve a crear el tuyo con ese
+#      chat_id, asi el bot te sigue reconociendo sin registrarte de nuevo.
+#    - email: tu mail, el mismo que le diste al bot.
+#
+# Lo que se arma
+#    Hoy se cargan las peliculas "Matrix", "Alien" y "Up", la serie "Dark"
+#    (2 temporadas) y la miniserie "Gambito" (1 temporada de 2 capitulos).
+#    Como son de hoy, todas son novedades: el bot te las muestra cuando le
+#    preguntas que hay de nuevo, cada una con sus botones [ℹ️] [➕].
+#
+# A tener en cuenta
+#    - Cuando registras que viste "Up" (paso 9), la API te manda por Telegram el
+#      pedido de calificacion. No hace falta responderlo.
+#    - Una serie o miniserie cuenta como vista solo si viste TODOS sus capitulos.
+
+# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
+# @urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000
+@chatId = 44444444
+@email = felipe@gmail.com
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Volver al reloj real, por si otra prueba dejo la fecha fijada
+#    (las novedades son lo cargado en los ultimos 7 dias)
+DELETE {{urlBase}}/fecha
+
+###
+# 3. Registrar tu usuario
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "chat_id": {{chatId}}
+}
+
+###
+# 4. Cargar las peliculas "Matrix", "Alien" y "Up"
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Alien", "identificador": "alien", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Up", "identificador": "up", "anio": 2009, "genero": "Animación" }
+  ]
+}
+
+###
+# 5. Cargar la serie "Dark" (2 temporadas: es una serie)
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "identificador": "dark",
+  "titulo": "Dark",
+  "anio": "2017",
+  "genero": "Misterio",
+  "temporadas": [
+    { "numero": 1, "capitulos": [{ "identificador": "dark-t1-c1", "titulo": "Secretos" }] },
+    { "numero": 2, "capitulos": [{ "identificador": "dark-t2-c1", "titulo": "Principios y finales" }] }
+  ]
+}
+
+###
+# 6. Cargar la miniserie "Gambito" (1 temporada de 2 capitulos: es una miniserie)
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "identificador": "gambito",
+  "titulo": "Gambito de dama",
+  "anio": "2020",
+  "genero": "Drama",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "gambito-c1", "titulo": "Aperturas" },
+        { "identificador": "gambito-c2", "titulo": "Intercambios" }
+      ]
+    }
+  ]
+}
+
+###
+# 7. [TELEGRAM] Agrego una pelicula, una serie y una miniserie
+#    Escribile al bot "¿qué hay de nuevo?". Te tiene que responder:
+#        Esto es lo que hay de nuevo esta semana 🍿
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [ℹ️] [➕]
+#        🎬 Alien
+#        Película - Terror                          [ℹ️] [➕]
+#        🎬 Up
+#        Película - Animación                       [ℹ️] [➕]
+#        📺 Dark
+#        Serie - Misterio                           [ℹ️] [➕]
+#        📺 Gambito de dama
+#        Miniserie - Drama                          [ℹ️] [➕]
+#    Toca el ➕ de "Matrix", el de "Dark" y el de "Gambito de dama". A cada uno
+#    te tiene que responder:
+#        ¡Agregado a tu lista! ✅
+#
+# 8. [TELEGRAM] No se agrega dos veces lo mismo
+#    Toca de nuevo el ➕ de "Matrix". Te tiene que responder:
+#        Ya estaba en tu lista 😉
+#
+#    Y desde el detalle: toca el ℹ️ de "Matrix". El detalle trae un solo boton,
+#    [➕], tocalo. Te tiene que responder:
+#        Ya estaba en tu lista 😉
+#
+# 9. Ves "Up"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "identificador": "up"
+}
+
+###
+# 10. [TELEGRAM] No se agrega lo que ya viste
+#    Toca el ➕ de "Up" (en el mensaje de novedades del paso 7). Te tiene que
+#    responder:
+#        Ya viste este contenido 👀 No lo agregué a tu lista
+#
+# 11. [TELEGRAM] Tambien se agrega desde las sugerencias
+#    Escribile al bot "sugerime algo". Como no hay calificaciones, te sugiere
+#    novedades que no viste ("Up" no aparece):
+#        Te sugiero estas 3 para ver:
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [ℹ️] [➕]
+#        🎬 Alien
+#        Película - Terror                          [ℹ️] [➕]
+#        📺 Dark
+#        Serie - Misterio                           [ℹ️] [➕]
+#    Toca el ➕ de "Alien" (es la unica que todavia no agregaste). Te tiene que
+#    responder:
+#        ¡Agregado a tu lista! ✅
+#
+# ------------------------------------------------------------------
+# Casos que solo se ven por la API
+#
+# Desde el bot no se puede llegar a estos casos (solo hay botones de
+# contenidos que existen, y el bot solo se los muestra a clientes
+# registrados), pero el endpoint es publico.
+# ------------------------------------------------------------------
+#
+# 12. Un capitulo no se puede agregar. Tiene que responder 422 con:
+#        { "error": "El contenido no existe", "motivo": "contenido_inexistente" }
+#    (Si te llegara al bot, respondería "Ese contenido no existe 😕 No lo
+#    agregué a tu lista".)
+POST {{urlBase}}/usuarios/{{chatId}}/lista
+Content-Type: application/json
+
+{
+  "identificador": "dark-t1-c1"
+}
+
+###
+# 13. Un contenido que no existe. Tiene que responder 422 con:
+#        { "error": "El contenido no existe", "motivo": "contenido_inexistente" }
+POST {{urlBase}}/usuarios/{{chatId}}/lista
+Content-Type: application/json
+
+{
+  "identificador": "no-existe"
+}
+
+###
+# 14. Un cliente no registrado. Tiene que responder 404 con:
+#        { "error": "El usuario no está registrado", "motivo": "usuario_no_registrado" }
+POST {{urlBase}}/usuarios/999999999/lista
+Content-Type: application/json
+
+{
+  "identificador": "matrix"
+}
+
+###
+# 15. Listar los usuarios (para copiar tu chat_id)
+GET {{urlBase}}/usuarios
