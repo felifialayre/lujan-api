@@ -27,7 +27,6 @@ Característica: US16 - Ver mi lista
       Entonces veo "pel-001", "ser-001" y "min-001" en mi lista
 
   Regla: En mi lista solo veo lo que yo agregué
-    @wip
     Escenario: VL3 - Lo que otro cliente agregó a su lista no está en la mía
       Dado que existe la película con identificador "pel-001"
       Y que existe la película con identificador "pel-002"
