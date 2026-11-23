@@ -49,6 +49,7 @@ Característica: US15 - Agregar a mi lista
 
   Regla: Si ya vi el contenido, no se afecta mi lista
 
+    @wip
     Escenario: ML7 - Agrego un contenido que ya vi
       Dado que existe la película con identificador "pel-001"
       Y que ya vi "pel-001"

@@ -50,5 +50,6 @@ end
 
 Entonces('se me avisa que ya vi el contenido') do
   expect(last_response.status).to eq 409
-  expect(JSON.parse(last_response.body)['error']).to eq 'El cliente ya vio el contenido'
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El cliente ya vio el contenido', 'motivo' => 'contenido_ya_visto')
 end
