@@ -273,6 +273,13 @@ post '/usuarios' do
   end
 end
 
+post '/usuarios/:chat_id/lista' do
+  logger.debug("POST #{request.path_info}: #{@params}")
+  agregado = sistema.agregar_a_lista_de_cliente(entero(params, :chat_id), @params[:identificador])
+  status 201
+  json(contenido_a_json(agregado))
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   begin
