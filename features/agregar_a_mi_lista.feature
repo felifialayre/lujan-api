@@ -8,11 +8,12 @@ Característica: US15 - Agregar a mi lista
     Dado que soy un cliente registrado
 
   Regla: El contenido agregable son películas, series y miniseries, no capítulos
+
     Escenario: ML1 - Agrego una película a mi lista
       Dado que existe la película con identificador "pel-001"
       Cuando agrego "pel-001" a mi lista
       Entonces "pel-001" se agrega a mi lista
-    @wip
+
     Escenario: ML2 - Agrego una serie a mi lista
       Dado que existe la serie con identificador "ser-001" que tiene 9 capítulos en la temporada 1
       Cuando agrego "ser-001" a mi lista
