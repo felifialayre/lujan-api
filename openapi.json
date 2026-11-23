@@ -999,6 +999,59 @@
             }
         },
         "/usuarios/{chat_id}/lista": {
+            "get": {
+                "summary": "Ver mi lista",
+                "description": "Devuelve los contenidos que el cliente agregó a su lista, para saber qué ver: películas, series y miniseries. Cada cliente ve sólo lo que él agregó. Si el cliente no agregó nada, devuelve una lista vacía: el aviso de que no hay nada lo arma quien consume la API. El chat_id debe ser un número entero, si no, se devuelve 400. El cliente debe estar registrado, si no, se devuelve 404.",
+                "operationId": "Ver mi lista",
+                "tags": [
+                    "mi lista"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Chat ID del cliente",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Los contenidos de la lista del cliente (puede ser una lista vacía)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200MiLista"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El chat_id no es un número entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400ChatIdInvalido"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El cliente no está registrado (motivo: usuario_no_registrado)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMiLista"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "post": {
                 "summary": "Agregar un contenido a mi lista",
                 "description": "Agrega una película, una serie o una miniserie a la lista del cliente, para que se acuerde de verla después. Los capítulos no se pueden agregar. No se puede agregar dos veces el mismo contenido, ni un contenido que el cliente ya vio (una serie o miniserie cuenta como vista si el cliente vio todos sus capítulos). El chat_id debe ser un número entero, si no, se devuelve 400. Los rechazos traen un 'error' para mostrar y un 'motivo' estable para que el cliente de la API sepa qué pasó.",
@@ -1871,6 +1924,18 @@
                     "genero": {
                         "type": "string",
                         "example": "Ciencia ficción"
+                    }
+                }
+            },
+            "Response200MiLista": {
+                "type": "object",
+                "properties": {
+                    "contenidos": {
+                        "type": "array",
+                        "description": "Los contenidos de la lista, en ningún orden en particular",
+                        "items": {
+                            "$ref": "#/components/schemas/Contenido"
+                        }
                     }
                 }
             },
