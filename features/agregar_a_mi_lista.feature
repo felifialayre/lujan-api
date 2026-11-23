@@ -18,7 +18,7 @@ Característica: US15 - Agregar a mi lista
       Dado que existe la serie con identificador "ser-001" que tiene 9 capítulos en la temporada 1
       Cuando agrego "ser-001" a mi lista
       Entonces "ser-001" se agrega a mi lista
-    @wip
+
     Escenario: ML3 - Agrego una miniserie a mi lista
       Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1
       Cuando agrego "min-001" a mi lista
