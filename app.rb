@@ -284,12 +284,9 @@ rescue UsuarioNoRegistrado => e
 rescue ContenidoInexistente => e
   status 422
   json({ error: e.message, motivo: e.motivo })
-rescue ContenidoYaEnMiLista => e
+rescue ContenidoYaEnMiLista, ContenidoYaVisto => e
   status 409
   json({ error: e.message, motivo: e.motivo })
-rescue ContenidoYaVisto => e
-  status 409
-  json({ error: e.message })
 end
 
 post '/peliculas' do
