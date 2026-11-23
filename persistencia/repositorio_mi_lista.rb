@@ -58,7 +58,10 @@ class RepositorioMiLista < AbstractRepository
   end
 
   def guardar_contenidos(mi_lista)
-    contenidos_en_listas.multi_insert(mi_lista.contenidos.map do |contenido|
+    guardados = contenidos_en_listas.where(lista_id: mi_lista.id)
+                                    .select_map(:identificador_contenido)
+    nuevos = mi_lista.contenidos.reject { |contenido| guardados.include?(contenido.identificador) }
+    contenidos_en_listas.multi_insert(nuevos.map do |contenido|
       { lista_id: mi_lista.id, identificador_contenido: contenido.identificador,
         created_on: Date.today }
     end)

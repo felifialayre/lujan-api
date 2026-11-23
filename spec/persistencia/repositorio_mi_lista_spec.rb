@@ -62,4 +62,15 @@ describe RepositorioMiLista, :integration do
     expect(mi_lista.cliente).to eq cliente
     expect(mi_lista.contenidos).to be_empty
   end
+
+  it 'deberia guardar solo los contenidos agregados desde que se cargo mi lista' do
+    repositorio.save(MiLista.new(cliente, [pelicula]))
+    mi_lista = repositorio.de_cliente(cliente)
+    mi_lista.agregar(serie)
+
+    repositorio.save(mi_lista)
+
+    expect(DB[:contenidos_en_listas].where(lista_id: mi_lista.id)
+      .select_map(:identificador_contenido)).to contain_exactly('pel-001', 'ser-001')
+  end
 end
