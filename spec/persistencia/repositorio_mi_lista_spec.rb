@@ -57,6 +57,17 @@ describe RepositorioMiLista, :integration do
     )
   end
 
+  it 'deberia cargar la lista de cada cliente con sus propios contenidos' do
+    otro_cliente = RepositorioUsuarios.new.save(Usuario.new('ana@test.com', 456))
+    repositorio.save(MiLista.new(otro_cliente, [serie]))
+    repositorio.save(MiLista.new(cliente, [pelicula]))
+
+    expect(repositorio.de_cliente(cliente).contenidos)
+      .to contain_exactly(having_attributes(identificador: 'pel-001'))
+    expect(repositorio.de_cliente(otro_cliente).contenidos)
+      .to contain_exactly(having_attributes(identificador: 'ser-001'))
+  end
+
   it 'deberia cargar una lista vacia para un cliente que nunca agrego nada' do
     mi_lista = repositorio.de_cliente(cliente)
 
