@@ -8,7 +8,6 @@ Característica: US16 - Ver mi lista
     Dado que soy un cliente registrado
 
   Regla: Se muestran todos los elementos de la lista del usuario
-    @wip
     Escenario: VL1 - Pido ver mi lista y están todos los ítems que agregué
       Dado que existe la película con identificador "pel-001"
       Y que existe la película con identificador "pel-002"
