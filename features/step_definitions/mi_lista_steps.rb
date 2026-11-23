@@ -11,6 +11,11 @@ def veces_en_mi_lista(identificador)
   end
 end
 
+def expect_rechazo(status, error, motivo)
+  expect(last_response.status).to eq status
+  expect(JSON.parse(last_response.body)).to eq('error' => error, 'motivo' => motivo)
+end
+
 Cuando('agrego {string} a mi lista') do |identificador|
   agregar_a_mi_lista(identificador)
 end
@@ -24,9 +29,7 @@ Entonces('{string} se agrega a mi lista') do |identificador|
 end
 
 Entonces('se me avisa que el contenido no existe') do
-  expect(last_response.status).to eq 422
-  expect(JSON.parse(last_response.body))
-    .to eq('error' => 'El contenido no existe', 'motivo' => 'contenido_inexistente')
+  expect_rechazo(422, 'El contenido no existe', 'contenido_inexistente')
 end
 
 Entonces('{string} no se agrega a mi lista') do |identificador|
@@ -39,9 +42,7 @@ Dado('que {string} ya está en mi lista') do |identificador|
 end
 
 Entonces('se me avisa que el contenido ya estaba en mi lista') do
-  expect(last_response.status).to eq 409
-  expect(JSON.parse(last_response.body))
-    .to eq('error' => 'El contenido ya está en mi lista', 'motivo' => 'contenido_ya_en_mi_lista')
+  expect_rechazo(409, 'El contenido ya está en mi lista', 'contenido_ya_en_mi_lista')
 end
 
 Entonces('{string} está una sola vez en mi lista') do |identificador|
@@ -49,7 +50,5 @@ Entonces('{string} está una sola vez en mi lista') do |identificador|
 end
 
 Entonces('se me avisa que ya vi el contenido') do
-  expect(last_response.status).to eq 409
-  expect(JSON.parse(last_response.body))
-    .to eq('error' => 'El cliente ya vio el contenido', 'motivo' => 'contenido_ya_visto')
+  expect_rechazo(409, 'El cliente ya vio el contenido', 'contenido_ya_visto')
 end
