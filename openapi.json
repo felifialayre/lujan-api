@@ -16,7 +16,7 @@
     ],
     "info": {
         "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "title": "Servidor REST",
         "termsOfService": "",
         "contact": {
@@ -59,6 +59,10 @@
         {
             "name": "likes",
             "description": "Opinión de los usuarios sobre los contenidos"
+        },
+        {
+            "name": "mi lista",
+            "description": "Contenidos que cada cliente guarda para ver después"
         },
         {
             "name": "test",
@@ -993,6 +997,81 @@
                     }
                 }
             }
+        },
+        "/usuarios/{chat_id}/lista": {
+            "post": {
+                "summary": "Agregar un contenido a mi lista",
+                "description": "Agrega una película, una serie o una miniserie a la lista del cliente, para que se acuerde de verla después. Los capítulos no se pueden agregar. No se puede agregar dos veces el mismo contenido, ni un contenido que el cliente ya vio (una serie o miniserie cuenta como vista si el cliente vio todos sus capítulos). El chat_id debe ser un número entero, si no, se devuelve 400. El cliente debe estar registrado, si no, se devuelve 404.",
+                "operationId": "Agregar a mi lista",
+                "tags": [
+                    "mi lista"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Chat ID del cliente",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestAgregarAMiLista"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "El contenido se agregó a la lista del cliente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response201AgregarAMiLista"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El chat_id no es un número entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400ChatIdInvalido"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El cliente no está registrado ('El usuario no está registrado'), o el contenido no existe o es un capítulo ('El contenido no existe')",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMiLista"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "El contenido ya estaba en la lista ('El contenido ya está en mi lista') o el cliente ya lo vio ('El cliente ya vio el contenido')",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMiLista"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1744,6 +1823,53 @@
                         "items": {
                             "$ref": "#/components/schemas/RegistroDeLikes"
                         }
+                    }
+                }
+            },
+            "RequestAgregarAMiLista": {
+                "type": "object",
+                "required": [
+                    "identificador"
+                ],
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "example": "pel-001"
+                    }
+                }
+            },
+            "Response201AgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "identificador": {
+                        "type": "string",
+                        "example": "pel-001"
+                    },
+                    "titulo": {
+                        "type": "string",
+                        "example": "Matrix"
+                    },
+                    "tipo": {
+                        "type": "string",
+                        "enum": [
+                            "Película",
+                            "Serie",
+                            "Miniserie"
+                        ],
+                        "example": "Película"
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Ciencia ficción"
+                    }
+                }
+            },
+            "ResponseErrorMiLista": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "El contenido ya está en mi lista"
                     }
                 }
             }
