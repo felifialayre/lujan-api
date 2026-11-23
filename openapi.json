@@ -1001,7 +1001,7 @@
         "/usuarios/{chat_id}/lista": {
             "post": {
                 "summary": "Agregar un contenido a mi lista",
-                "description": "Agrega una película, una serie o una miniserie a la lista del cliente, para que se acuerde de verla después. Los capítulos no se pueden agregar. No se puede agregar dos veces el mismo contenido, ni un contenido que el cliente ya vio (una serie o miniserie cuenta como vista si el cliente vio todos sus capítulos). El chat_id debe ser un número entero, si no, se devuelve 400. El cliente debe estar registrado, si no, se devuelve 404.",
+                "description": "Agrega una película, una serie o una miniserie a la lista del cliente, para que se acuerde de verla después. Los capítulos no se pueden agregar. No se puede agregar dos veces el mismo contenido, ni un contenido que el cliente ya vio (una serie o miniserie cuenta como vista si el cliente vio todos sus capítulos). El chat_id debe ser un número entero, si no, se devuelve 400. Los rechazos traen un 'error' para mostrar y un 'motivo' estable para que el cliente de la API sepa qué pasó.",
                 "operationId": "Agregar a mi lista",
                 "tags": [
                     "mi lista"
@@ -1051,7 +1051,7 @@
                         }
                     },
                     "404": {
-                        "description": "El cliente no está registrado ('El usuario no está registrado'), o el contenido no existe o es un capítulo ('El contenido no existe')",
+                        "description": "El cliente no está registrado (motivo: usuario_no_registrado)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1061,7 +1061,17 @@
                         }
                     },
                     "409": {
-                        "description": "El contenido ya estaba en la lista ('El contenido ya está en mi lista') o el cliente ya lo vio ('El cliente ya vio el contenido')",
+                        "description": "El contenido ya estaba en la lista (motivo: contenido_ya_en_mi_lista) o el cliente ya lo vio (motivo: contenido_ya_visto)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMiLista"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "El contenido no existe o es un capítulo (motivo: contenido_inexistente)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1870,6 +1880,16 @@
                     "error": {
                         "type": "string",
                         "example": "El contenido ya está en mi lista"
+                    },
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "usuario_no_registrado",
+                            "contenido_inexistente",
+                            "contenido_ya_en_mi_lista",
+                            "contenido_ya_visto"
+                        ],
+                        "example": "contenido_ya_en_mi_lista"
                     }
                 }
             }
