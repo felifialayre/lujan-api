@@ -278,9 +278,12 @@ post '/usuarios/:chat_id/lista' do
   agregado = sistema.agregar_a_lista_de_cliente(entero(params, :chat_id), @params[:identificador])
   status 201
   json(contenido_a_json(agregado))
-rescue UsuarioNoRegistrado, ContenidoInexistente => e
+rescue UsuarioNoRegistrado => e
   status 404
   json({ error: e.message })
+rescue ContenidoInexistente => e
+  status 422
+  json({ error: e.message, motivo: e.motivo })
 rescue ContenidoYaEnMiLista, ContenidoYaVisto => e
   status 409
   json({ error: e.message })
