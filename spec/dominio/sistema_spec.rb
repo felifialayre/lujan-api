@@ -78,6 +78,13 @@ describe Sistema do
     expect { sistema.sugerencias(999) }.to raise_error(UsuarioNoRegistrado)
   end
 
+  it 'deberia rechazar la visualizacion de un cliente no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_email).with('nadie@test.com').and_return(nil)
+
+    expect { sistema.registrar_visualizacion('nadie@test.com', 'pel-001') }
+      .to raise_error(UsuarioNoRegistrado)
+  end
+
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)
     allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)
