@@ -66,6 +66,10 @@ class ContenidoYaEnMiLista < StandardError
   def initialize(mensaje = 'El contenido ya está en mi lista')
     super
   end
+
+  def motivo
+    'contenido_ya_en_mi_lista'
+  end
 end
 
 class ContenidoYaVisto < StandardError

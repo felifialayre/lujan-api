@@ -37,6 +37,15 @@ describe MiLista do
     expect(mi_lista.contenidos).to eq [pelicula]
   end
 
+  it 'informa contenido_ya_en_mi_lista como motivo del rechazo' do
+    mi_lista = described_class.new(cliente, [pelicula])
+
+    expect { mi_lista.agregar(pelicula, historial_con([])) }
+      .to raise_error(ContenidoYaEnMiLista) do |error|
+        expect(error.motivo).to eq 'contenido_ya_en_mi_lista'
+      end
+  end
+
   it 'deberia rechazar un contenido que el cliente ya vio' do
     expect { mi_lista.agregar(pelicula, historial_con([pelicula])) }
       .to raise_error(ContenidoYaVisto, 'El cliente ya vio el contenido')
