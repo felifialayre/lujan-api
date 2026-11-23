@@ -293,6 +293,13 @@ rescue ContenidoYaEnMiLista, ContenidoYaVisto => e
   json(error_con_motivo(e))
 end
 
+get '/usuarios/:chat_id/lista' do
+  logger.debug("GET #{request.path_info}")
+  mi_lista = sistema.lista_de_cliente(entero(params, :chat_id))
+  status 200
+  json({ contenidos: mi_lista.contenidos.map { |contenido| contenido_a_json(contenido) } })
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   begin
