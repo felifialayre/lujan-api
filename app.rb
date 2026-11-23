@@ -281,6 +281,9 @@ post '/usuarios/:chat_id/lista' do
 rescue ContenidoInexistente => e
   status 404
   json({ error: e.message })
+rescue ContenidoYaEnMiLista => e
+  status 409
+  json({ error: e.message })
 end
 
 post '/peliculas' do
