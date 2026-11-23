@@ -74,4 +74,14 @@ describe RepositorioMiLista, :integration do
     expect(DB[:contenidos_en_listas].where(lista_id: mi_lista.id)
       .select_map(:identificador_contenido)).to contain_exactly('pel-001', 'ser-001')
   end
+
+  it 'deberia conservar la fecha en que se creo mi lista al guardarla de nuevo' do
+    repositorio.save(MiLista.new(cliente))
+    creada_el = DB[:listas].where(usuario_id: cliente.id).get(:created_on)
+
+    repositorio.save(repositorio.de_cliente(cliente))
+
+    expect(creada_el).not_to be_nil
+    expect(DB[:listas].where(usuario_id: cliente.id).get(:created_on)).to eq creada_el
+  end
 end

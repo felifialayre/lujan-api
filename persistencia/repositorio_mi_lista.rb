@@ -33,8 +33,10 @@ class RepositorioMiLista < AbstractRepository
   protected
 
   def load_object(a_hash)
-    MiLista.new(@repositorio_usuarios.find(a_hash[:usuario_id]),
-                cargar_contenidos(a_hash[:id]), a_hash[:id])
+    mi_lista = MiLista.new(@repositorio_usuarios.find(a_hash[:usuario_id]),
+                           cargar_contenidos(a_hash[:id]), a_hash[:id])
+    mi_lista.created_on = a_hash[:created_on]
+    mi_lista
   end
 
   def changeset(mi_lista)

@@ -1,8 +1,8 @@
 require_relative '../errores'
 
 class MiLista
-  attr_reader :cliente, :contenidos, :created_on, :updated_on
-  attr_accessor :id
+  attr_reader :cliente, :contenidos, :updated_on
+  attr_accessor :id, :created_on
 
   def initialize(cliente, contenidos = [], id = nil)
     @cliente = cliente
