@@ -37,7 +37,6 @@ Característica: US16 - Ver mi lista
       Y no veo "pel-002" en mi lista
 
   Regla: Si la lista está vacía, se le avisa al usuario
-    @wip
     Escenario: VL4 - Pido ver mi lista y está vacía
       Dado que no hay nada en mi lista
       Cuando pido ver mi lista
