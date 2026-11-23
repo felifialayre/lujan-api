@@ -2,14 +2,20 @@ require 'spec_helper'
 require_relative '../../../dominio/mi_lista/mi_lista'
 require_relative '../../../dominio/usuarios/usuario'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../../dominio/visualizaciones/visualizacion'
+require_relative '../../../dominio/visualizaciones/historial_de_visualizaciones'
 
 describe MiLista do
   let(:cliente) { Usuario.new('juan@test.com', 123, 1) }
   let(:pelicula) { Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción') }
   let(:mi_lista) { described_class.new(cliente) }
 
+  def historial_con(vistos)
+    HistorialDeVisualizaciones.new(vistos.map { |visto| Visualizacion.new(cliente, visto) })
+  end
+
   it 'deberia agregar un contenido a mi lista' do
-    mi_lista.agregar(pelicula)
+    mi_lista.agregar(pelicula, historial_con([]))
 
     expect(mi_lista.contenidos).to eq [pelicula]
   end
@@ -18,7 +24,7 @@ describe MiLista do
     alien = Pelicula.new('Alien', 'pel-002', 1979, 'Terror')
     mi_lista = described_class.new(cliente, [alien])
 
-    mi_lista.agregar(pelicula)
+    mi_lista.agregar(pelicula, historial_con([]))
 
     expect(mi_lista.contenidos).to eq [alien, pelicula]
   end
@@ -26,8 +32,14 @@ describe MiLista do
   it 'deberia rechazar un contenido que ya esta en mi lista' do
     mi_lista = described_class.new(cliente, [pelicula])
 
-    expect { mi_lista.agregar(pelicula) }
+    expect { mi_lista.agregar(pelicula, historial_con([])) }
       .to raise_error(ContenidoYaEnMiLista, 'El contenido ya está en mi lista')
     expect(mi_lista.contenidos).to eq [pelicula]
+  end
+
+  it 'deberia rechazar un contenido que el cliente ya vio' do
+    expect { mi_lista.agregar(pelicula, historial_con([pelicula])) }
+      .to raise_error(ContenidoYaVisto, 'El cliente ya vio el contenido')
+    expect(mi_lista.contenidos).to be_empty
   end
 end

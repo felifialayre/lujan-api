@@ -1,4 +1,5 @@
 require_relative 'mi_lista'
+require_relative '../visualizaciones/historial_de_visualizaciones'
 
 class Listas
   def initialize(repositorio_mi_lista, clientes, catalogo)
@@ -11,7 +12,7 @@ class Listas
     cliente = @clientes.registrado_con_chat_id(chat_id)
     contenido = @catalogo.contenido_con_identificador(identificador)
     mi_lista = @repositorio_mi_lista.de_cliente(cliente)
-    mi_lista.agregar(contenido)
+    mi_lista.agregar(contenido, HistorialDeVisualizaciones.new([]))
     @repositorio_mi_lista.save(mi_lista)
     contenido
   end

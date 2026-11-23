@@ -10,7 +10,8 @@ class MiLista
     @id = id
   end
 
-  def agregar(contenido)
+  def agregar(contenido, historial)
+    raise ContenidoYaVisto if historial.vio?(contenido)
     raise ContenidoYaEnMiLista if incluye?(contenido)
 
     @contenidos << contenido

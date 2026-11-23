@@ -1,5 +1,6 @@
 require 'integration_helper'
 require_relative '../../dominio/mi_lista/mi_lista'
+require_relative '../../dominio/visualizaciones/historial_de_visualizaciones'
 require_relative '../../dominio/usuarios/usuario'
 require_relative '../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../dominio/contenidos/series/serie'
@@ -66,7 +67,7 @@ describe RepositorioMiLista, :integration do
   it 'deberia guardar solo los contenidos agregados desde que se cargo mi lista' do
     repositorio.save(MiLista.new(cliente, [pelicula]))
     mi_lista = repositorio.de_cliente(cliente)
-    mi_lista.agregar(serie)
+    mi_lista.agregar(serie, HistorialDeVisualizaciones.new([]))
 
     repositorio.save(mi_lista)
 

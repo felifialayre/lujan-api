@@ -68,6 +68,12 @@ class ContenidoYaEnMiLista < StandardError
   end
 end
 
+class ContenidoYaVisto < StandardError
+  def initialize(mensaje = 'El cliente ya vio el contenido')
+    super
+  end
+end
+
 # ------  Errores de visualización ------
 
 class UsuarioNoRegistrado < StandardError
