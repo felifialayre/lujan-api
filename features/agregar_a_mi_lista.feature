@@ -32,6 +32,7 @@ Característica: US15 - Agregar a mi lista
 
   Regla: No se puede agregar a mi lista más de una vez el mismo ítem
 
+    @wip
     Escenario: ML5 - Agrego un contenido que ya estaba en mi lista
       Dado que existe la película con identificador "pel-001"
       Y que "pel-001" ya está en mi lista

@@ -40,7 +40,8 @@ end
 
 Entonces('se me avisa que el contenido ya estaba en mi lista') do
   expect(last_response.status).to eq 409
-  expect(JSON.parse(last_response.body)['error']).to eq 'El contenido ya está en mi lista'
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El contenido ya está en mi lista', 'motivo' => 'contenido_ya_en_mi_lista')
 end
 
 Entonces('{string} está una sola vez en mi lista') do |identificador|
