@@ -15,8 +15,7 @@ class Sistema
                                            @catalogo, notificador, proveedor_de_fecha)
     @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
-    @sugerencias = Sugerencias.new(@catalogo, @clientes, @visualizaciones, @novedades,
-                                   proveedor_de_fecha)
+    @sugerencias = Sugerencias.new(@catalogo, @visualizaciones, @novedades, proveedor_de_fecha)
     @detalles = Detalles.new(@catalogo, proveedor_de_detalles)
   end
 
@@ -33,8 +32,7 @@ class Sistema
   end
 
   def sugerencias(chat_id)
-    @clientes.registrado_con_chat_id(chat_id)
-    @sugerencias.para(chat_id)
+    @sugerencias.para(@clientes.registrado_con_chat_id(chat_id))
   end
 
   def crear_usuario(email, chat_id)
