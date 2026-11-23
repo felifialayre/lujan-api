@@ -1,5 +1,7 @@
 require 'json'
 
+CHAT_ID_DE_OTRO_CLIENTE = CHAT_ID_DE_PRUEBA + 1
+
 def identificadores_en_mi_lista
   JSON.parse(last_response.body)['contenidos'].map { |contenido| contenido['identificador'] }
 end
@@ -7,6 +9,12 @@ end
 def expect_mi_lista_con(*identificadores)
   expect(last_response.status).to eq 200
   expect(identificadores_en_mi_lista).to contain_exactly(*identificadores)
+end
+
+Dado('que otro cliente agregó {string} a su lista') do |identificador|
+  registrar_usuario('otro@test.com', CHAT_ID_DE_OTRO_CLIENTE)
+  post_json "/usuarios/#{CHAT_ID_DE_OTRO_CLIENTE}/lista", { identificador: identificador }
+  expect(last_response.status).to eq 201
 end
 
 Cuando('pido ver mi lista') do
@@ -19,4 +27,13 @@ end
 
 Entonces('veo {string}, {string} y {string} en mi lista') do |primero, segundo, tercero|
   expect_mi_lista_con(primero, segundo, tercero)
+end
+
+Entonces('veo {string} en mi lista') do |identificador|
+  expect(last_response.status).to eq 200
+  expect(identificadores_en_mi_lista).to include identificador
+end
+
+Entonces('no veo {string} en mi lista') do |identificador|
+  expect(identificadores_en_mi_lista).not_to include identificador
 end
