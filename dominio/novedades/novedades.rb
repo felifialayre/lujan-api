@@ -22,7 +22,7 @@ class Novedades
   def validar_cliente(chat_id)
     return unless @clientes.cliente_con_chat_id(chat_id).nil?
 
-    raise UsuarioNoRegistrado, 'El usuario no está registrado'
+    raise UsuarioNoRegistrado
   end
 
   def de_la_semana(contenidos)

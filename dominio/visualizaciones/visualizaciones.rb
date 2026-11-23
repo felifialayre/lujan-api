@@ -13,7 +13,7 @@ class Visualizaciones
 
   def registrar(email, identificador)
     usuario = @clientes.con_mail(email)
-    raise UsuarioNoRegistrado, 'El usuario no está registrado' if usuario.nil?
+    raise UsuarioNoRegistrado if usuario.nil?
 
     visualizable = @catalogo.buscar_visualizable_con_identificador(identificador)
     raise VisualizableInexistente, 'Visualizable inexistente' if visualizable.nil?

@@ -1,4 +1,5 @@
 require_relative 'usuario'
+require_relative '../errores'
 
 class Clientes
   def initialize(repositorio_usuarios)
@@ -17,6 +18,10 @@ class Clientes
 
   def con_mail(mail)
     @repositorio_usuarios.buscar_con_email(mail.to_s.strip.downcase)
+  end
+
+  def registrado_con_chat_id(chat_id)
+    cliente_con_chat_id(chat_id) || raise(UsuarioNoRegistrado)
   end
 
   def todos

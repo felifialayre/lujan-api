@@ -72,6 +72,12 @@ describe Sistema do
     expect(sistema.sugerencias(123)).to eq [pelicula]
   end
 
+  it 'deberia rechazar las sugerencias para un cliente no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(999).and_return(nil)
+
+    expect { sistema.sugerencias(999) }.to raise_error(UsuarioNoRegistrado)
+  end
+
   it 'deberia buscar un usuario por chat_id' do
     usuario = Usuario.new('juan@test.com', 123)
     allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(usuario)

@@ -58,7 +58,12 @@ end
 
 # ------  Errores de visualización ------
 
-class UsuarioNoRegistrado < StandardError; end
+class UsuarioNoRegistrado < StandardError
+  def initialize(mensaje = 'El usuario no está registrado')
+    super
+  end
+end
+
 class VisualizableInexistente < StandardError; end
 class VisualizacionInexistente < StandardError; end
 

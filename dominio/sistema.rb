@@ -33,6 +33,7 @@ class Sistema
   end
 
   def sugerencias(chat_id)
+    @clientes.registrado_con_chat_id(chat_id)
     @sugerencias.para(chat_id)
   end
 
