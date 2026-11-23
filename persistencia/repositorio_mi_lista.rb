@@ -1,6 +1,7 @@
 require_relative './abstract_repository'
 require_relative './repositorio_usuarios'
 require_relative './repositorio_peliculas'
+require_relative './repositorio_series'
 require_relative '../dominio/mi_lista/mi_lista'
 
 class RepositorioMiLista < AbstractRepository
@@ -8,10 +9,12 @@ class RepositorioMiLista < AbstractRepository
   self.model_class = 'MiLista'
 
   def initialize(repositorio_usuarios = RepositorioUsuarios.new,
-                 repositorio_peliculas = RepositorioPeliculas.new)
+                 repositorio_peliculas = RepositorioPeliculas.new,
+                 repositorio_series = RepositorioSeries.new)
     super()
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_peliculas = repositorio_peliculas
+    @repositorio_series = repositorio_series
   end
 
   def save(mi_lista)
@@ -47,7 +50,8 @@ class RepositorioMiLista < AbstractRepository
   end
 
   def buscar_contenido(identificador)
-    @repositorio_peliculas.buscar_con_identificador(identificador)
+    @repositorio_peliculas.buscar_con_identificador(identificador) ||
+      @repositorio_series.buscar_con_identificador(identificador)
   end
 
   def guardar_contenidos(mi_lista)

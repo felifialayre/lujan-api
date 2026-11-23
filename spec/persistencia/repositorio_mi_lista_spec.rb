@@ -2,6 +2,9 @@ require 'integration_helper'
 require_relative '../../dominio/mi_lista/mi_lista'
 require_relative '../../dominio/usuarios/usuario'
 require_relative '../../dominio/contenidos/peliculas/pelicula'
+require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/temporada'
+require_relative '../../dominio/contenidos/series/capitulo'
 require_relative '../../persistencia/repositorio_mi_lista'
 
 describe RepositorioMiLista, :integration do
@@ -9,6 +12,10 @@ describe RepositorioMiLista, :integration do
   let(:cliente) { RepositorioUsuarios.new.save(Usuario.new('juan@test.com', 123)) }
   let(:pelicula) do
     RepositorioPeliculas.new.save(Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción'))
+  end
+  let(:serie) do
+    temporada = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
+    RepositorioSeries.new.save(Serie.new('Dark', 'ser-001', '2017', 'Misterio', [temporada]))
   end
 
   it 'deberia guardar mi lista de un cliente asignandole un id' do
@@ -38,6 +45,14 @@ describe RepositorioMiLista, :integration do
 
     expect(repositorio.de_cliente(cliente).contenidos).to contain_exactly(
       having_attributes(identificador: 'pel-001', titulo: 'Matrix')
+    )
+  end
+
+  it 'deberia cargar mi lista con sus series' do
+    repositorio.save(MiLista.new(cliente, [serie]))
+
+    expect(repositorio.de_cliente(cliente).contenidos).to contain_exactly(
+      having_attributes(identificador: 'ser-001', titulo: 'Dark')
     )
   end
 end
