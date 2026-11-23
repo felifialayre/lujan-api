@@ -60,6 +60,12 @@ describe Sistema do
     expect(sistema.novedades(123)).to eq [pelicula]
   end
 
+  it 'deberia rechazar las novedades para un cliente no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(999).and_return(nil)
+
+    expect { sistema.novedades(999) }.to raise_error(UsuarioNoRegistrado)
+  end
+
   it 'deberia sugerir contenidos a un cliente registrado' do
     pelicula = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
     pelicula.created_on = Date.new(2026, 11, 12)
