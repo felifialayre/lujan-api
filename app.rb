@@ -280,7 +280,7 @@ post '/usuarios/:chat_id/lista' do
   json(contenido_a_json(agregado))
 rescue UsuarioNoRegistrado => e
   status 404
-  json({ error: e.message })
+  json({ error: e.message, motivo: e.motivo })
 rescue ContenidoInexistente => e
   status 422
   json({ error: e.message, motivo: e.motivo })

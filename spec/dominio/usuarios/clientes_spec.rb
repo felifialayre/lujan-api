@@ -73,4 +73,13 @@ describe Clientes do
     expect { clientes.registrado_con_mail('nadie@test.com') }
       .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
   end
+
+  it 'informa usuario_no_registrado como motivo del rechazo' do
+    allow(repositorio).to receive(:buscar_con_chat_id).with(999).and_return(nil)
+
+    expect { clientes.registrado_con_chat_id(999) }
+      .to raise_error(UsuarioNoRegistrado) do |error|
+        expect(error.motivo).to eq 'usuario_no_registrado'
+      end
+  end
 end

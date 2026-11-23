@@ -88,6 +88,10 @@ class UsuarioNoRegistrado < StandardError
   def initialize(mensaje = 'El usuario no está registrado')
     super
   end
+
+  def motivo
+    'usuario_no_registrado'
+  end
 end
 
 class VisualizableInexistente < StandardError; end
