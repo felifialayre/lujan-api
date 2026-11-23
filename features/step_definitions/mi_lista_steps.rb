@@ -22,3 +22,12 @@ Entonces('{string} se agrega a mi lista') do |identificador|
   expect(contenido.keys).to contain_exactly('identificador', 'titulo', 'tipo', 'genero')
   expect(veces_en_mi_lista(identificador)).to eq 1
 end
+
+Entonces('se me avisa que el contenido no existe') do
+  expect(last_response.status).to eq 404
+  expect(JSON.parse(last_response.body)['error']).to eq 'El contenido no existe'
+end
+
+Entonces('{string} no se agrega a mi lista') do |identificador|
+  expect(veces_en_mi_lista(identificador)).to eq 0
+end
