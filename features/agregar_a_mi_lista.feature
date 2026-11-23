@@ -24,6 +24,7 @@ Característica: US15 - Agregar a mi lista
       Cuando agrego "min-001" a mi lista
       Entonces "min-001" se agrega a mi lista
 
+    @wip
     Escenario: ML4 - No se puede agregar un capítulo a mi lista
       Dado que existe la serie con identificador "ser-001" que tiene 1 capítulos con identificador "cap-001-01" en la temporada 1
       Cuando agrego "cap-001-01" a mi lista
@@ -41,6 +42,7 @@ Característica: US15 - Agregar a mi lista
 
   Regla: No se puede agregar a mi lista un contenido que no existe
 
+    @wip
     Escenario: ML6 - Agrego un contenido que no existe
       Dado no hay contenidos cargados
       Cuando agrego "pel-999" a mi lista

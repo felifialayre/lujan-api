@@ -24,8 +24,9 @@ Entonces('{string} se agrega a mi lista') do |identificador|
 end
 
 Entonces('se me avisa que el contenido no existe') do
-  expect(last_response.status).to eq 404
-  expect(JSON.parse(last_response.body)['error']).to eq 'El contenido no existe'
+  expect(last_response.status).to eq 422
+  expect(JSON.parse(last_response.body))
+    .to eq('error' => 'El contenido no existe', 'motivo' => 'contenido_inexistente')
 end
 
 Entonces('{string} no se agrega a mi lista') do |identificador|
