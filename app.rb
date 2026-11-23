@@ -84,6 +84,10 @@ def estado_del_alta(resultado)
   201
 end
 
+def error_con_motivo(error)
+  { error: error.message, motivo: error.motivo }
+end
+
 def rechazo_a_json(rechazo)
   { posicion: rechazo.posicion, identificador: rechazo.identificador, motivo: rechazo.motivo }
 end
@@ -280,13 +284,13 @@ post '/usuarios/:chat_id/lista' do
   json(contenido_a_json(agregado))
 rescue UsuarioNoRegistrado => e
   status 404
-  json({ error: e.message, motivo: e.motivo })
+  json(error_con_motivo(e))
 rescue ContenidoInexistente => e
   status 422
-  json({ error: e.message, motivo: e.motivo })
+  json(error_con_motivo(e))
 rescue ContenidoYaEnMiLista, ContenidoYaVisto => e
   status 409
-  json({ error: e.message, motivo: e.motivo })
+  json(error_con_motivo(e))
 end
 
 post '/peliculas' do
