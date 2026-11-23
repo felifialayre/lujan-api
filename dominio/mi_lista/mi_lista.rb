@@ -1,5 +1,6 @@
 class MiLista
-  attr_reader :cliente, :contenidos
+  attr_reader :cliente, :contenidos, :created_on, :updated_on
+  attr_accessor :id
 
   def initialize(cliente, contenidos = [])
     @cliente = cliente
