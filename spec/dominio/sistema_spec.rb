@@ -14,6 +14,8 @@ require_relative '../../conectores/datos_de_capitulo'
 require_relative '../../persistencia/repositorio_series'
 require_relative '../../dominio/visualizaciones/visualizacion'
 require_relative '../../persistencia/repositorio_visualizaciones'
+require_relative '../../persistencia/repositorio_mi_lista'
+require_relative '../../dominio/mi_lista/mi_lista'
 require_relative '../../persistencia/repositorios'
 require_relative '../../dominio/calificaciones/notificador'
 require_relative '../../doubles/proveedor_de_fecha_fijo'
@@ -25,11 +27,12 @@ describe Sistema do
   let(:repositorio_peliculas) { instance_double(RepositorioPeliculas) }
   let(:repositorio_series) { instance_double(RepositorioSeries) }
   let(:repositorio_visualizaciones) { instance_double(RepositorioVisualizaciones) }
+  let(:repositorio_mi_lista) { instance_double(RepositorioMiLista) }
   let(:notificador) { instance_double(Notificador) }
   let(:proveedor_de_fecha) { ProveedorDeFechaFijo.new(Date.new(2026, 11, 15)) }
   let(:repositorios) do
     Repositorios.new(repositorio_usuarios, repositorio_peliculas,
-                     repositorio_series, repositorio_visualizaciones)
+                     repositorio_series, repositorio_visualizaciones, repositorio_mi_lista)
   end
   let(:proveedor_de_detalles) { ProveedorDeDetallesEnMemoria.new }
   let(:sistema) do
@@ -89,6 +92,21 @@ describe Sistema do
 
     expect { sistema.registrar_visualizacion('nadie@test.com', 'pel-001') }
       .to raise_error(UsuarioNoRegistrado)
+  end
+
+  it 'deberia agregar un contenido a mi lista de un cliente registrado' do
+    cliente = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(cliente)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador)
+      .with('pel-001').and_return(pelicula)
+    allow(repositorio_mi_lista).to receive(:de_cliente)
+      .with(cliente).and_return(MiLista.new(cliente))
+    allow(repositorio_mi_lista).to receive(:save)
+
+    expect(sistema.agregar_a_lista_de_cliente(123, 'pel-001')).to eq pelicula
+    expect(repositorio_mi_lista).to have_received(:save)
+      .with(having_attributes(contenidos: [pelicula]))
   end
 
   it 'deberia buscar un usuario por chat_id' do

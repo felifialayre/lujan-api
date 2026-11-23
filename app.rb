@@ -21,7 +21,8 @@ MENSAJE_FECHA_INVALIDA = "La fecha debe tener formato 'AAAA-MM-DD'".freeze
 
 def construir_sistema(proveedor_de_fecha)
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
+                                  RepositorioSeries.new, RepositorioVisualizaciones.new,
+                                  RepositorioMiLista.new)
   notificador = NotificadorTelegram.new(ENV.fetch('TELEGRAM_TOKEN', nil))
   proveedor_de_detalles = ProveedorDeDetallesOMDB.new(ENV.fetch('OMDB_API_KEY', nil))
   Sinatra::Application.set :proveedor_de_fecha, proveedor_de_fecha

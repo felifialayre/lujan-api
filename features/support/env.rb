@@ -34,7 +34,8 @@ Before do
   @proveedor_de_fecha = ProveedorDeFechaFijo.new(Date.today)
   @proveedor_de_detalles = ProveedorDeDetallesEnMemoria.new
   repositorios = Repositorios.new(RepositorioUsuarios.new, RepositorioPeliculas.new,
-                                  RepositorioSeries.new, RepositorioVisualizaciones.new)
+                                  RepositorioSeries.new, RepositorioVisualizaciones.new,
+                                  RepositorioMiLista.new)
   Sinatra::Application.set :sistema, Sistema.new(repositorios, @notificador, @proveedor_de_fecha,
                                                  @proveedor_de_detalles)
 end

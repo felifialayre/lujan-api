@@ -5,6 +5,7 @@ require_relative 'visualizaciones/visualizaciones'
 require_relative 'novedades/novedades'
 require_relative 'likes/likes_de_la_semana'
 require_relative 'sugerencias/sugerencias'
+require_relative 'mi_lista/listas'
 
 class Sistema
   def initialize(repositorios, notificador, proveedor_de_fecha, proveedor_de_detalles)
@@ -17,6 +18,7 @@ class Sistema
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
     @sugerencias = Sugerencias.new(@catalogo, @visualizaciones, @novedades, proveedor_de_fecha)
     @detalles = Detalles.new(@catalogo, proveedor_de_detalles)
+    @listas = Listas.new(repositorios.mi_lista, @clientes, @catalogo)
   end
 
   def detalles_de(identificador)
@@ -33,6 +35,10 @@ class Sistema
 
   def sugerencias(chat_id)
     @sugerencias.para(@clientes.registrado_con_chat_id(chat_id))
+  end
+
+  def agregar_a_lista_de_cliente(chat_id, identificador)
+    @listas.agregar_a_lista_de_cliente(chat_id, identificador)
   end
 
   def crear_usuario(email, chat_id)
