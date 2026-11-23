@@ -1,0 +1,18 @@
+require_relative 'mi_lista'
+
+class Listas
+  def initialize(repositorio_mi_lista, clientes, catalogo)
+    @repositorio_mi_lista = repositorio_mi_lista
+    @clientes = clientes
+    @catalogo = catalogo
+  end
+
+  def agregar_a_lista_de_cliente(chat_id, identificador)
+    cliente = @clientes.registrado_con_chat_id(chat_id)
+    contenido = @catalogo.contenido_con_identificador(identificador)
+    mi_lista = @repositorio_mi_lista.de_cliente(cliente)
+    mi_lista.agregar(contenido)
+    @repositorio_mi_lista.save(mi_lista)
+    contenido
+  end
+end
