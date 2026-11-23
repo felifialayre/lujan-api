@@ -51,4 +51,11 @@ describe MiLista do
       .to raise_error(ContenidoYaVisto, 'El cliente ya vio el contenido')
     expect(mi_lista.contenidos).to be_empty
   end
+
+  it 'informa contenido_ya_visto como motivo del rechazo' do
+    expect { mi_lista.agregar(pelicula, historial_con([pelicula])) }
+      .to raise_error(ContenidoYaVisto) do |error|
+        expect(error.motivo).to eq 'contenido_ya_visto'
+      end
+  end
 end

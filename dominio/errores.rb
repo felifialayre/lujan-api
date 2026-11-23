@@ -76,6 +76,10 @@ class ContenidoYaVisto < StandardError
   def initialize(mensaje = 'El cliente ya vio el contenido')
     super
   end
+
+  def motivo
+    'contenido_ya_visto'
+  end
 end
 
 # ------  Errores de visualización ------
