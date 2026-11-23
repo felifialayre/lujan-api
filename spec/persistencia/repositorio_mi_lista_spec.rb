@@ -12,4 +12,13 @@ describe RepositorioMiLista, :integration do
 
     expect(mi_lista.id).not_to be_nil
   end
+
+  it 'deberia cargar mi lista guardada de un cliente' do
+    guardada = repositorio.save(MiLista.new(cliente))
+
+    cargada = repositorio.de_cliente(cliente)
+
+    expect(cargada.id).to eq guardada.id
+    expect(cargada.cliente.id).to eq cliente.id
+  end
 end
