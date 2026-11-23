@@ -2,7 +2,7 @@
     "openapi": "3.0.0",
     "servers": [
         {
-            "url": "http://0.0.0.0:3000",
+            "url": "http://localhost:3000",
             "description": ""
         },
         {
@@ -16,7 +16,7 @@
     ],
     "info": {
         "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.9.2",
+        "version": "0.10.0",
         "title": "Servidor REST",
         "termsOfService": "",
         "contact": {
@@ -1556,9 +1556,9 @@
                     "$ref": "#/components/schemas/Serie"
                 }
             },
-            "Novedad": {
+            "Contenido": {
                 "type": "object",
-                "description": "Película, serie o miniserie que se le muestra al usuario como novedad",
+                "description": "Película, serie o miniserie del catálogo",
                 "properties": {
                     "identificador": {
                         "type": "string",
@@ -1584,6 +1584,14 @@
                     }
                 }
             },
+            "Novedad": {
+                "description": "Película, serie o miniserie que se le muestra al usuario como novedad",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Contenido"
+                    }
+                ]
+            },
             "Response200Novedades": {
                 "type": "object",
                 "properties": {
@@ -1602,7 +1610,7 @@
                         "type": "array",
                         "maxItems": 3,
                         "items": {
-                            "$ref": "#/components/schemas/Novedad"
+                            "$ref": "#/components/schemas/Contenido"
                         }
                     }
                 }
