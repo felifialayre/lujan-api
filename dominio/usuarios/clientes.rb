@@ -24,6 +24,10 @@ class Clientes
     cliente_con_chat_id(chat_id) || raise(UsuarioNoRegistrado)
   end
 
+  def registrado_con_mail(mail)
+    con_mail(mail) || raise(UsuarioNoRegistrado)
+  end
+
   def todos
     @repositorio_usuarios.all
   end

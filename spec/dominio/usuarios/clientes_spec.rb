@@ -66,4 +66,11 @@ describe Clientes do
 
     expect(clientes.todos).to eq usuarios
   end
+
+  it 'deberia rechazar un mail que no esta registrado' do
+    allow(repositorio).to receive(:buscar_con_email).with('nadie@test.com').and_return(nil)
+
+    expect { clientes.registrado_con_mail('nadie@test.com') }
+      .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
+  end
 end
