@@ -298,6 +298,9 @@ get '/usuarios/:chat_id/lista' do
   mi_lista = sistema.lista_de_cliente(entero(params, :chat_id))
   status 200
   json({ contenidos: mi_lista.contenidos.map { |contenido| contenido_a_json(contenido) } })
+rescue UsuarioNoRegistrado => e
+  status 404
+  json(error_con_motivo(e))
 end
 
 post '/peliculas' do

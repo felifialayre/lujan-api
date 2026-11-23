@@ -64,4 +64,10 @@ describe Listas do
     expect { listas.agregar_a_lista_de_cliente(999, 'pel-001') }
       .to raise_error(UsuarioNoRegistrado)
   end
+
+  it 'deberia rechazar la lista de un cliente no registrado' do
+    allow(clientes).to receive(:registrado_con_chat_id).with(999).and_raise(UsuarioNoRegistrado)
+
+    expect { listas.lista_de_cliente(999) }.to raise_error(UsuarioNoRegistrado)
+  end
 end
