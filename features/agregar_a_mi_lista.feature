@@ -23,7 +23,7 @@ Característica: US15 - Agregar a mi lista
       Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1
       Cuando agrego "min-001" a mi lista
       Entonces "min-001" se agrega a mi lista
-    @wip
+
     Escenario: ML4 - No se puede agregar un capítulo a mi lista
       Dado que existe la serie con identificador "ser-001" que tiene 1 capítulos con identificador "cap-001-01" en la temporada 1
       Cuando agrego "cap-001-01" a mi lista
