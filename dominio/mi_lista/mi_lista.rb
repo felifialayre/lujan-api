@@ -1,9 +1,9 @@
 class MiLista
   attr_reader :cliente, :contenidos
 
-  def initialize(cliente)
+  def initialize(cliente, contenidos = [])
     @cliente = cliente
-    @contenidos = []
+    @contenidos = contenidos
   end
 
   def agregar(contenido)

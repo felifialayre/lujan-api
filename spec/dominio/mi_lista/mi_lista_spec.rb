@@ -13,4 +13,13 @@ describe MiLista do
 
     expect(mi_lista.contenidos).to eq [pelicula]
   end
+
+  it 'deberia conservar los contenidos que ya tenia al agregar uno nuevo' do
+    alien = Pelicula.new('Alien', 'pel-002', 1979, 'Terror')
+    mi_lista = described_class.new(cliente, [alien])
+
+    mi_lista.agregar(pelicula)
+
+    expect(mi_lista.contenidos).to eq [alien, pelicula]
+  end
 end
