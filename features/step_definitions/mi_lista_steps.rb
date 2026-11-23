@@ -4,6 +4,13 @@ def agregar_a_mi_lista(identificador)
   post_json "/usuarios/#{CHAT_ID_DE_PRUEBA}/lista", { identificador: identificador }
 end
 
+def veces_en_mi_lista(identificador)
+  cliente = RepositorioUsuarios.new.buscar_con_chat_id(CHAT_ID_DE_PRUEBA)
+  RepositorioMiLista.new.de_cliente(cliente).contenidos.count do |contenido|
+    contenido.identificador == identificador
+  end
+end
+
 Cuando('agrego {string} a mi lista') do |identificador|
   agregar_a_mi_lista(identificador)
 end
@@ -13,4 +20,5 @@ Entonces('{string} se agrega a mi lista') do |identificador|
   contenido = JSON.parse(last_response.body)
   expect(contenido['identificador']).to eq identificador
   expect(contenido.keys).to contain_exactly('identificador', 'titulo', 'tipo', 'genero')
+  expect(veces_en_mi_lista(identificador)).to eq 1
 end
