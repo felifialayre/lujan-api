@@ -42,7 +42,6 @@ describe Visualizaciones do
   end
 
   def preparar_visualizacion
-    preparar_cliente_registrado
     preparar_pelicula_existente
     preparar_guardado
   end
@@ -51,19 +50,11 @@ describe Visualizaciones do
     Visualizacion.new(usuario, pelicula, 10)
   end
 
-  it 'deberia rechazar una visualizacion de un usuario no registrado' do
-    allow(clientes).to receive(:con_mail).with('desconocido@test.com').and_return(nil)
-
-    expect { visualizaciones.registrar('desconocido@test.com', 'pel-001') }
-      .to raise_error(UsuarioNoRegistrado, 'El usuario no está registrado')
-  end
-
   it 'deberia rechazar una visualizacion de un visualizable inexistente' do
-    preparar_cliente_registrado
     allow(catalogo).to receive(:buscar_visualizable_con_identificador)
       .with('pel-999').and_return(nil)
 
-    expect { visualizaciones.registrar('juan@test.com', 'pel-999') }
+    expect { visualizaciones.registrar(usuario, 'pel-999') }
       .to raise_error(VisualizableInexistente, 'Visualizable inexistente')
   end
 
@@ -71,7 +62,7 @@ describe Visualizaciones do
     preparar_visualizacion
     allow(notificador).to receive(:pedir_calificacion)
 
-    visualizacion = visualizaciones.registrar('juan@test.com', 'pel-001')
+    visualizacion = visualizaciones.registrar(usuario, 'pel-001')
 
     expect(visualizacion.usuario).to eq usuario
     expect(visualizacion.visualizable).to eq pelicula
@@ -81,13 +72,12 @@ describe Visualizaciones do
 
   it 'deberia registrar la visualizacion de un capitulo' do
     capitulo = Capitulo.new('cap-001-01', 'Capitulo 1')
-    preparar_cliente_registrado
     allow(catalogo).to receive(:buscar_visualizable_con_identificador)
       .with('cap-001-01').and_return(capitulo)
     preparar_guardado
     allow(notificador).to receive(:pedir_calificacion)
 
-    visualizacion = visualizaciones.registrar('juan@test.com', 'cap-001-01')
+    visualizacion = visualizaciones.registrar(usuario, 'cap-001-01')
 
     expect(visualizacion.visualizable).to eq capitulo
     expect(repositorio).to have_received(:save).with(visualizacion)
@@ -102,7 +92,7 @@ describe Visualizaciones do
       id_al_pedir = pedido.visualizacion.id
     end
 
-    visualizacion = visualizaciones.registrar('juan@test.com', 'pel-001')
+    visualizacion = visualizaciones.registrar(usuario, 'pel-001')
 
     expect(pedido_recibido.visualizacion).to eq visualizacion
     expect(pedido_recibido.chat_id).to eq 123
@@ -113,7 +103,7 @@ describe Visualizaciones do
     preparar_visualizacion
     allow(notificador).to receive(:pedir_calificacion).and_raise(ErrorAlNotificar)
 
-    visualizacion = visualizaciones.registrar('juan@test.com', 'pel-001')
+    visualizacion = visualizaciones.registrar(usuario, 'pel-001')
 
     expect(visualizacion.id).to eq 10
     expect(repositorio).to have_received(:save).with(visualizacion)
@@ -126,7 +116,7 @@ describe Visualizaciones do
     allow(repositorio).to receive(:buscar_de).and_return([anterior])
     allow(notificador).to receive(:pedir_calificacion)
 
-    visualizaciones.registrar('juan@test.com', 'pel-001')
+    visualizaciones.registrar(usuario, 'pel-001')
 
     expect(notificador).not_to have_received(:pedir_calificacion)
   end

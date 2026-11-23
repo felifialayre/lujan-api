@@ -11,10 +11,7 @@ class Visualizaciones
     @proveedor_de_fecha = proveedor_de_fecha
   end
 
-  def registrar(email, identificador)
-    usuario = @clientes.con_mail(email)
-    raise UsuarioNoRegistrado if usuario.nil?
-
+  def registrar(usuario, identificador)
     visualizable = @catalogo.buscar_visualizable_con_identificador(identificador)
     raise VisualizableInexistente, 'Visualizable inexistente' if visualizable.nil?
 

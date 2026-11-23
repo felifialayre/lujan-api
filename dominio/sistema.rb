@@ -52,7 +52,7 @@ class Sistema
   end
 
   def registrar_visualizacion(email, identificador)
-    @visualizaciones.registrar(email, identificador)
+    @visualizaciones.registrar(@clientes.registrado_con_mail(email), identificador)
   end
 
   def registrar_calificacion(visualizacion_id, respuesta)
