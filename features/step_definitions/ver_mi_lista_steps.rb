@@ -11,6 +11,10 @@ def expect_mi_lista_con(*identificadores)
   expect(identificadores_en_mi_lista).to contain_exactly(*identificadores)
 end
 
+Dado('que no hay nada en mi lista') do
+  expect(contenidos_de_mi_lista).to be_empty
+end
+
 Dado('que otro cliente agregó {string} a su lista') do |identificador|
   registrar_usuario('otro@test.com', CHAT_ID_DE_OTRO_CLIENTE)
   post_json "/usuarios/#{CHAT_ID_DE_OTRO_CLIENTE}/lista", { identificador: identificador }
@@ -36,4 +40,9 @@ end
 
 Entonces('no veo {string} en mi lista') do |identificador|
   expect(identificadores_en_mi_lista).not_to include identificador
+end
+
+Entonces('se me avisa que no hay nada en mi lista') do
+  expect(last_response.status).to eq 200
+  expect(identificadores_en_mi_lista).to be_empty
 end
