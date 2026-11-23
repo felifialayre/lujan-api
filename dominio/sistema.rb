@@ -13,7 +13,7 @@ class Sistema
                                             proveedor_de_fecha)
     @visualizaciones = Visualizaciones.new(repositorios.visualizaciones, @clientes,
                                            @catalogo, notificador, proveedor_de_fecha)
-    @novedades = Novedades.new(@catalogo, @clientes, proveedor_de_fecha)
+    @novedades = Novedades.new(@catalogo, proveedor_de_fecha)
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
     @sugerencias = Sugerencias.new(@catalogo, @visualizaciones, @novedades, proveedor_de_fecha)
     @detalles = Detalles.new(@catalogo, proveedor_de_detalles)
@@ -28,7 +28,7 @@ class Sistema
   end
 
   def novedades(chat_id)
-    @novedades.recientes(chat_id)
+    @novedades.recientes(@clientes.registrado_con_chat_id(chat_id))
   end
 
   def sugerencias(chat_id)

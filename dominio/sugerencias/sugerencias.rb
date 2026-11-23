@@ -15,7 +15,7 @@ class Sugerencias
   def para(cliente)
     historial = HistorialDeVisualizaciones.new(@visualizaciones.de_usuario(cliente))
     sugerencia = Sugerencia.new(historial)
-    novedades = @novedades.recientes(cliente.chat_id)
+    novedades = @novedades.recientes(cliente)
     sugerencia.elegir_de(novedades)
     sugerencia.elegir_de(mas_likeados_en(Semana.terminada_el(@proveedor_de_fecha.hoy)))
     sugerencia.elegir_de(mas_likeados_en(Historico.new(@proveedor_de_fecha.hoy)))

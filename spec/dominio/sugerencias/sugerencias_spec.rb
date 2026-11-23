@@ -7,7 +7,6 @@ require_relative '../../../dominio/visualizaciones/visualizaciones'
 require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Sugerencias do
-  let(:chat_id) { 123 }
   let(:catalogo) { instance_double(Catalogo) }
   let(:visualizaciones) { instance_double(Visualizaciones) }
   let(:novedades) { instance_double(Novedades) }
@@ -28,7 +27,7 @@ describe Sugerencias do
   it 'sugiere una novedad, el mas likeado de la semana y el mas likeado historico' do
     calificadas = [calificada(ana, dark, 5), calificada(juan, matrix, 5, hace_un_mes),
                    calificada(ana, matrix, 5, hace_un_mes)]
-    allow(novedades).to receive(:recientes).with(chat_id).and_return([stranger])
+    allow(novedades).to receive(:recientes).with(juan).and_return([stranger])
     allow(catalogo).to receive(:todos_los_contenidos).and_return([stranger, dark, matrix])
     allow(visualizaciones).to receive(:calificadas).and_return(calificadas)
 
@@ -36,7 +35,7 @@ describe Sugerencias do
   end
 
   it 'no sugiere lo que ya vio' do
-    allow(novedades).to receive(:recientes).with(chat_id).and_return([stranger])
+    allow(novedades).to receive(:recientes).with(juan).and_return([stranger])
     allow(catalogo).to receive(:todos_los_contenidos).and_return([stranger, dark])
     allow(visualizaciones).to receive(:calificadas).and_return([calificada(ana, dark, 5)])
     vio_dark = Visualizacion.new(juan, dark)
@@ -46,7 +45,7 @@ describe Sugerencias do
   end
 
   it 'sin calificaciones sugiere novedades' do
-    allow(novedades).to receive(:recientes).with(chat_id).and_return([stranger, gambito, up])
+    allow(novedades).to receive(:recientes).with(juan).and_return([stranger, gambito, up])
     allow(catalogo).to receive(:todos_los_contenidos).and_return([stranger, gambito, up])
     allow(visualizaciones).to receive(:calificadas).and_return([])
 
