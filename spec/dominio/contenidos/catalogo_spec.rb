@@ -154,7 +154,7 @@ describe Catalogo do
       allow(repositorio_series).to receive(:buscar_con_identificador).and_return(nil)
 
       expect { catalogo.contenido_con_identificador('no-existe') }
-        .to raise_error ContenidoInexistente
+        .to raise_error(ContenidoInexistente, 'El contenido no existe')
     end
   end
 end

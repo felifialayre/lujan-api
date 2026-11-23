@@ -45,6 +45,10 @@ class IdentificadorExistente < ContenidoInvalido
 end
 
 class ContenidoInexistente < ContenidoInvalido
+  def initialize(mensaje = 'El contenido no existe')
+    super
+  end
+
   def motivo
     'contenido_inexistente'
   end
