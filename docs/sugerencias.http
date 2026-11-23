@@ -1,0 +1,313 @@
+# Como probar US18 - Sugerencia basica
+#
+# El cliente le pide sugerencias al bot ("sugerime algo") y se le sugieren
+# hasta 3 contenidos que NO vio, todos distintos:
+#    - una novedad (cargada en los ultimos 7 dias);
+#    - el contenido con mas likes de la semana (hoy y los 7 dias anteriores);
+#    - el contenido con mas likes a nivel historico.
+# Si para algun criterio no hay nada, se completa con novedades. Si no hay
+# nada para sugerir, el bot avisa "No hay nada más por ver en este momento".
+#
+# ------------------------------------------------------------------
+# COMO SE USA ESTE ARCHIVO
+#
+# La prueba se hace desde TELEGRAM. Los requests de este archivo solo preparan
+# lo que no es parte de esta US: vacian la base, mueven el "hoy" (POST /fecha,
+# solo en el ambiente de test, ver test.http) y cargan usuarios, contenidos,
+# visualizaciones y calificaciones.
+#
+# Los pasos marcados [TELEGRAM] no tienen request: dicen que mensaje mandarle
+# al bot y que te tiene que responder. Estan escritos como comentario al
+# principio del bloque que sigue.
+#
+# Correr de a un paso, en orden. El paso 1 vacia la base, asi que el archivo
+# se puede correr tantas veces como quieras.
+# ------------------------------------------------------------------
+#
+# Antes de empezar, completar las variables de abajo
+#    - chatId: tu chat_id de Telegram. Para saber cual es:
+#        1. Mandale cualquier mensaje al bot. Te va a pedir tu mail.
+#        2. Dale tu mail. El bot crea el usuario con tu chat_id.
+#        3. Corre el ultimo paso de este archivo (listar los usuarios) y copia
+#           tu chat_id.
+#      El paso 1 BORRA los usuarios; el paso 3 vuelve a crear el tuyo con ese
+#      chat_id, asi el bot te sigue reconociendo sin registrarte de nuevo.
+#    - email: tu mail, el mismo que le diste al bot.
+#    - visualizacion...: el "id" que devuelve el paso indicado, para poder
+#      calificar esa visualizacion. Los ids no se reinician con /reset.
+#
+# Lo que se arma
+#    Hace un mes (2026-10-15) se cargan "Matrix", "Alien" y "Dark". Juan y Ana
+#    (dos clientes de mentira) le ponen 5 a "Matrix" (2 likes) y Ana le pone 1
+#    a "Alien" (un dislike, no cuenta). El 2026-11-10 Juan le pone 4 a "Dark"
+#    (1 like de la semana). Hoy (2026-11-15) se carga "Stranger" (la novedad).
+#    Despues vos vas viendo contenidos y las sugerencias bajan de 3 a ninguna.
+#
+# A tener en cuenta
+#    - Cada sugerencia llega en su propio mensaje con un boton + abajo, que
+#      abre el detalle del contenido (eso es otra US, no hace falta probarlo).
+#    - Cuando registras que viste algo (pasos 20, 22 y 24), la API te manda por
+#      Telegram el pedido de calificacion. No hace falta responderlo: lo que ya
+#      viste no se te sugiere, lo califiques o no.
+#    - A Juan y Ana tambien les pide calificar, pero sus chat_id no existen en
+#      Telegram: el pedido falla y no pasa nada.
+#    - Una serie o miniserie cuenta como vista solo si viste TODOS sus
+#      capitulos. Aca se usan solo peliculas para que se vea clara cada regla.
+#    - La fecha fijada vale para todo el ambiente. Si cortas a mitad de camino,
+#      corre el paso 26 para devolverlo al reloj real.
+
+# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
+# @urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000
+@chatId = 44444444
+@email = felipe@gmail.com
+
+# Completar con el "id" que devuelve el paso indicado
+@visualizacionMatrixJuan = 1
+@visualizacionMatrixAna = 2
+@visualizacionAlienAna = 3
+@visualizacionDarkJuan = 4
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Fijar el "hoy" hace un mes
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-10-15"
+}
+
+###
+# 3. Registrar tu usuario
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "chat_id": {{chatId}}
+}
+
+###
+# 4. Registrar a Juan
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "chat_id": 1818001
+}
+
+###
+# 5. Registrar a Ana
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "ana@gmail.com",
+  "chat_id": 1818002
+}
+
+###
+# 6. Cargar las peliculas "Matrix", "Alien" y "Dark" (quedan con fecha 2026-10-15)
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Alien", "identificador": "alien", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Dark", "identificador": "dark", "anio": 2017, "genero": "Misterio" }
+  ]
+}
+
+###
+# 7. [TELEGRAM] Sin calificaciones se sugieren las novedades
+#    Escribile al bot "sugerime algo". Te tiene que responder 4 mensajes:
+#        Te sugiero estas 3 para ver:
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [+]
+#        🎬 Alien
+#        Película - Terror                          [+]
+#        🎬 Dark
+#        Película - Misterio                        [+]
+#    Son las tres novedades de ese dia.
+#
+# 8. Juan ve "Matrix"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "matrix"
+}
+
+###
+# 9. Juan la califica con 5 (like) (usa visualizacionMatrixJuan, el id del paso 8)
+POST {{urlBase}}/visualizaciones/{{visualizacionMatrixJuan}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 5
+}
+
+###
+# 10. Ana ve "Matrix"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "ana@gmail.com",
+  "identificador": "matrix"
+}
+
+###
+# 11. Ana la califica con 5 (like) (usa visualizacionMatrixAna, el id del paso 10)
+POST {{urlBase}}/visualizaciones/{{visualizacionMatrixAna}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 5
+}
+
+###
+# 12. Ana ve "Alien"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "ana@gmail.com",
+  "identificador": "alien"
+}
+
+###
+# 13. Ana la califica con 1 (dislike) (usa visualizacionAlienAna, el id del paso 12)
+POST {{urlBase}}/visualizaciones/{{visualizacionAlienAna}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 1
+}
+
+###
+# 14. Adelantar el "hoy" a 2026-11-10
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-10"
+}
+
+###
+# 15. Juan ve "Dark"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "juan@gmail.com",
+  "identificador": "dark"
+}
+
+###
+# 16. Juan la califica con 4 (like) (usa visualizacionDarkJuan, el id del paso 15)
+POST {{urlBase}}/visualizaciones/{{visualizacionDarkJuan}}/calificacion
+Content-Type: application/json
+
+{
+  "calificacion": 4
+}
+
+###
+# 17. Adelantar el "hoy" a 2026-11-15: ya nada de octubre es novedad
+POST {{urlBase}}/fecha
+Content-Type: application/json
+
+{
+  "fecha": "2026-11-15"
+}
+
+###
+# 18. Cargar la pelicula "Stranger" (queda con fecha 2026-11-15: es la novedad)
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Stranger", "identificador": "stranger", "anio": 2016, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 19. [TELEGRAM] Una novedad, el mas likeado de la semana y el mas likeado historico
+#    Escribile al bot "sugerime algo". Te tiene que responder:
+#        Te sugiero estas 3 para ver:
+#        🎬 Stranger
+#        Película - Ciencia ficción                 [+]
+#        🎬 Dark
+#        Película - Misterio                        [+]
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [+]
+#    "Stranger" es la novedad, "Dark" la de mas likes de la semana y "Matrix"
+#    la de mas likes historico. "Alien" no aparece: no es novedad y solo tiene
+#    un dislike.
+#
+# 20. Ves "Dark"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "identificador": "dark"
+}
+
+###
+# 21. [TELEGRAM] No se sugiere lo que ya viste
+#    Escribile al bot "sugerime algo". Te tiene que responder:
+#        Te sugiero estas 2 para ver:
+#        🎬 Stranger
+#        Película - Ciencia ficción                 [+]
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [+]
+#    "Dark" ya no aparece, y no hay otra novedad para ocupar su lugar.
+#
+# 22. Ves "Matrix"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "identificador": "matrix"
+}
+
+###
+# 23. [TELEGRAM] Queda una sola
+#    Escribile al bot "sugerime algo". Te tiene que responder:
+#        Te sugiero esta para ver:
+#        🎬 Stranger
+#        Película - Ciencia ficción                 [+]
+#    Lo mas likeado que queda sin ver seria "Alien", pero un dislike no es un
+#    like.
+#
+# 24. Ves "Stranger"
+POST {{urlBase}}/visualizaciones
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "identificador": "stranger"
+}
+
+###
+# 25. [TELEGRAM] Ya viste todo lo que se podria sugerir, incluidas las novedades
+#    Escribile al bot "sugerime algo". Te tiene que responder un solo mensaje:
+#        No hay nada más por ver en este momento
+#
+# 26. Volver al reloj real. Correr siempre al terminar.
+DELETE {{urlBase}}/fecha
+
+###
+# 27. Listar los usuarios (para copiar tu chat_id)
+GET {{urlBase}}/usuarios
