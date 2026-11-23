@@ -16,7 +16,6 @@ Característica: US16 - Ver mi lista
       Cuando pido ver mi lista
       Entonces veo "pel-001" y "pel-002" en mi lista
 
-    @wip
     Escenario: VL2 - En mi lista veo películas, series y miniseries
       Dado que existe la película con identificador "pel-001"
       Y que existe la serie con identificador "ser-001" que tiene 9 capítulos en la temporada 1
