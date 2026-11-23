@@ -11,6 +11,12 @@ class RepositorioMiLista < AbstractRepository
     @repositorio_usuarios = repositorio_usuarios
   end
 
+  def save(mi_lista)
+    super
+    guardar_contenidos(mi_lista)
+    mi_lista
+  end
+
   def de_cliente(cliente)
     load_object(dataset.where(usuario_id: cliente.id).first)
   end
@@ -23,5 +29,14 @@ class RepositorioMiLista < AbstractRepository
 
   def changeset(mi_lista)
     { usuario_id: mi_lista.cliente.id }
+  end
+
+  private
+
+  def guardar_contenidos(mi_lista)
+    DB[:contenidos_en_listas].multi_insert(mi_lista.contenidos.map do |contenido|
+      { lista_id: mi_lista.id, identificador_contenido: contenido.identificador,
+        created_on: Date.today }
+    end)
   end
 end
