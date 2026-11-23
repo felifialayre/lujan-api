@@ -18,6 +18,10 @@ class Listas
     contenido
   end
 
+  def lista_de_cliente(chat_id)
+    @repositorio_mi_lista.de_cliente(@clientes.registrado_con_chat_id(chat_id))
+  end
+
   private
 
   def historial_de(cliente)

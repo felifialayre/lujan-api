@@ -50,6 +50,14 @@ describe Listas do
     expect(repositorio).not_to have_received(:save)
   end
 
+  it 'deberia devolver mi lista del cliente' do
+    mi_lista = MiLista.new(cliente, [pelicula])
+    allow(clientes).to receive(:registrado_con_chat_id).with(123).and_return(cliente)
+    allow(repositorio).to receive(:de_cliente).with(cliente).and_return(mi_lista)
+
+    expect(listas.lista_de_cliente(123)).to eq mi_lista
+  end
+
   it 'deberia rechazar a un cliente no registrado' do
     allow(clientes).to receive(:registrado_con_chat_id).with(999).and_raise(UsuarioNoRegistrado)
 
