@@ -100,6 +100,7 @@ describe Sistema do
     allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(cliente)
     allow(repositorio_peliculas).to receive(:buscar_con_identificador)
       .with('pel-001').and_return(pelicula)
+    allow(repositorio_visualizaciones).to receive(:de_usuario).with(cliente).and_return([])
     allow(repositorio_mi_lista).to receive(:de_cliente)
       .with(cliente).and_return(MiLista.new(cliente))
     allow(repositorio_mi_lista).to receive(:save)

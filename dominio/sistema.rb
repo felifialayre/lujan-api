@@ -18,7 +18,7 @@ class Sistema
     @likes_de_la_semana = LikesDeLaSemana.new(@catalogo, @visualizaciones, proveedor_de_fecha)
     @sugerencias = Sugerencias.new(@catalogo, @visualizaciones, @novedades, proveedor_de_fecha)
     @detalles = Detalles.new(@catalogo, proveedor_de_detalles)
-    @listas = Listas.new(repositorios.mi_lista, @clientes, @catalogo)
+    @listas = Listas.new(repositorios.mi_lista, @clientes, @catalogo, @visualizaciones)
   end
 
   def detalles_de(identificador)
