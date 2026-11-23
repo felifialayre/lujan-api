@@ -31,3 +31,17 @@ end
 Entonces('{string} no se agrega a mi lista') do |identificador|
   expect(veces_en_mi_lista(identificador)).to eq 0
 end
+
+Dado('que {string} ya está en mi lista') do |identificador|
+  agregar_a_mi_lista(identificador)
+  expect(last_response.status).to eq 201
+end
+
+Entonces('se me avisa que el contenido ya estaba en mi lista') do
+  expect(last_response.status).to eq 409
+  expect(JSON.parse(last_response.body)['error']).to eq 'El contenido ya está en mi lista'
+end
+
+Entonces('{string} está una sola vez en mi lista') do |identificador|
+  expect(veces_en_mi_lista(identificador)).to eq 1
+end
