@@ -60,6 +60,14 @@ class SerieInexistente < ContenidoInvalido
   end
 end
 
+# ------  Errores de mi lista ------
+
+class ContenidoYaEnMiLista < StandardError
+  def initialize(mensaje = 'El contenido ya está en mi lista')
+    super
+  end
+end
+
 # ------  Errores de visualización ------
 
 class UsuarioNoRegistrado < StandardError

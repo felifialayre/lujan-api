@@ -1,3 +1,5 @@
+require_relative '../errores'
+
 class MiLista
   attr_reader :cliente, :contenidos, :created_on, :updated_on
   attr_accessor :id
@@ -9,7 +11,15 @@ class MiLista
   end
 
   def agregar(contenido)
+    raise ContenidoYaEnMiLista if incluye?(contenido)
+
     @contenidos << contenido
     contenido
+  end
+
+  private
+
+  def incluye?(contenido)
+    @contenidos.any? { |agregado| agregado.identificador == contenido.identificador }
   end
 end

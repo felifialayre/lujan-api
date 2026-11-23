@@ -22,4 +22,12 @@ describe MiLista do
 
     expect(mi_lista.contenidos).to eq [alien, pelicula]
   end
+
+  it 'deberia rechazar un contenido que ya esta en mi lista' do
+    mi_lista = described_class.new(cliente, [pelicula])
+
+    expect { mi_lista.agregar(pelicula) }
+      .to raise_error(ContenidoYaEnMiLista, 'El contenido ya está en mi lista')
+    expect(mi_lista.contenidos).to eq [pelicula]
+  end
 end
