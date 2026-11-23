@@ -24,7 +24,10 @@ class RepositorioMiLista < AbstractRepository
   end
 
   def de_cliente(cliente)
-    load_object(dataset.where(usuario_id: cliente.id).first)
+    registro = dataset.where(usuario_id: cliente.id).first
+    return MiLista.new(cliente) if registro.nil?
+
+    load_object(registro)
   end
 
   protected

@@ -55,4 +55,11 @@ describe RepositorioMiLista, :integration do
       having_attributes(identificador: 'ser-001', titulo: 'Dark')
     )
   end
+
+  it 'deberia cargar una lista vacia para un cliente que nunca agrego nada' do
+    mi_lista = repositorio.de_cliente(cliente)
+
+    expect(mi_lista.cliente).to eq cliente
+    expect(mi_lista.contenidos).to be_empty
+  end
 end
