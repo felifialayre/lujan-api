@@ -30,7 +30,6 @@ Característica: US25 - Sacar de mi lista
 
   Regla: Solo un cliente registrado puede sacar ítems de su lista
 
-    @wip
     Escenario: SL4 - Un cliente no registrado intenta sacar un ítem y se rechaza
       Cuando un cliente no registrado saca "pel-001" de su lista
       Entonces la operación falla por usuario no registrado

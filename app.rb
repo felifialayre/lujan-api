@@ -307,6 +307,9 @@ delete '/usuarios/:chat_id/lista/:identificador' do
   logger.debug("DELETE #{request.path_info}")
   sistema.sacar_de_lista_de_cliente(entero(params, :chat_id), params[:identificador])
   status 204
+rescue UsuarioNoRegistrado => e
+  status 404
+  json({ error: e.message })
 end
 
 post '/peliculas' do
