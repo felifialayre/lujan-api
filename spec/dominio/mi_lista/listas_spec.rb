@@ -81,4 +81,11 @@ describe Listas do
 
     expect(repositorio).to have_received(:save).with(having_attributes(contenidos: []))
   end
+
+  it 'deberia rechazar que un cliente no registrado saque de su lista' do
+    allow(clientes).to receive(:registrado_con_chat_id).with(999).and_raise(UsuarioNoRegistrado)
+
+    expect { listas.sacar_de_lista_de_cliente(999, 'pel-001') }
+      .to raise_error(UsuarioNoRegistrado)
+  end
 end
