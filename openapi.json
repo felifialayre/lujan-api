@@ -1135,6 +1135,64 @@
                     }
                 }
             }
+        },
+        "/usuarios/{chat_id}/lista/{identificador}": {
+            "delete": {
+                "summary": "Sacar un contenido de mi lista",
+                "description": "Saca una película, una serie o una miniserie de la lista del cliente. La operación es idempotente: si el contenido no estaba en la lista, o no existe, también responde 204 y la lista queda igual. Un contenido que se sacó se puede volver a agregar. El chat_id debe ser un número entero, si no, se devuelve 400. El cliente debe estar registrado, si no, se devuelve 404.",
+                "operationId": "Sacar de mi lista",
+                "tags": [
+                    "mi lista"
+                ],
+                "parameters": [
+                    {
+                        "name": "chat_id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Chat ID del cliente",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    },
+                    {
+                        "name": "identificador",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador del contenido a sacar",
+                        "schema": {
+                            "type": "string",
+                            "example": "pel-001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "El contenido ya no está en la lista del cliente (también si no estaba o no existe)"
+                    },
+                    "400": {
+                        "description": "El chat_id no es un número entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400ChatIdInvalido"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El cliente no está registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404UsuarioNoRegistrado"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
