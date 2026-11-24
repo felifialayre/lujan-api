@@ -44,3 +44,20 @@ Entonces('la cantidad de miniseries dadas de alta es {int}') do |cantidad|
   miniseries = RepositorioSeries.new.all.select { |contenido| contenido.is_a?(Miniserie) }
   expect(miniseries.size).to eq cantidad
 end
+
+Cuando('agrego a la miniserie {string} un capítulo nuevo') do |identificador|
+  @identificador_capitulo = "#{identificador}-t1-c-nuevo"
+  post_json "/miniseries/#{identificador}/capitulos",
+            { identificador: @identificador_capitulo, titulo: 'Capitulo nuevo' }
+end
+
+Entonces('el agregado del capítulo falla por límite de miniserie superado') do
+  expect(last_response.status).to eq 409
+  cuerpo = JSON.parse(last_response.body)
+  expect(cuerpo['motivo']).to eq 'limite_de_miniserie_superado'
+end
+
+Entonces('la miniserie {string} tiene {int} capítulos') do |identificador, cantidad|
+  miniserie = RepositorioSeries.new.buscar_con_identificador(identificador)
+  expect(miniserie.cantidad_de_capitulos).to eq cantidad
+end
