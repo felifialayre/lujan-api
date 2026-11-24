@@ -70,4 +70,15 @@ describe Listas do
 
     expect { listas.lista_de_cliente(999) }.to raise_error(UsuarioNoRegistrado)
   end
+
+  it 'deberia sacar el contenido de mi lista del cliente y guardarla' do
+    allow(clientes).to receive(:registrado_con_chat_id).with(123).and_return(cliente)
+    allow(repositorio).to receive(:de_cliente)
+      .with(cliente).and_return(MiLista.new(cliente, [pelicula]))
+    allow(repositorio).to receive(:save)
+
+    listas.sacar_de_lista_de_cliente(123, 'pel-001')
+
+    expect(repositorio).to have_received(:save).with(having_attributes(contenidos: []))
+  end
 end

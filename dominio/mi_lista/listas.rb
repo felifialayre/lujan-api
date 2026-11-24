@@ -18,6 +18,12 @@ class Listas
     contenido
   end
 
+  def sacar_de_lista_de_cliente(chat_id, identificador)
+    mi_lista = lista_de_cliente(chat_id)
+    mi_lista.sacar(identificador)
+    @repositorio_mi_lista.save(mi_lista)
+  end
+
   def lista_de_cliente(chat_id)
     @repositorio_mi_lista.de_cliente(@clientes.registrado_con_chat_id(chat_id))
   end
