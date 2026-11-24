@@ -29,14 +29,12 @@ Característica: US31 - Rechazar miniseries que superen su límite
 
   Regla: No se le puede agregar a una miniserie un capítulo que la haga superar el límite
 
-    @wip
     Escenario: RM4 - Se agrega un capítulo a una miniserie que no llegó al límite
       Dado que existe la miniserie con identificador "min-004" que tiene 7 capítulos
       Cuando agrego a la miniserie "min-004" un capítulo nuevo
       Entonces el capítulo se da de alta exitosamente
       Y la miniserie "min-004" tiene 8 capítulos
 
-    @wip
     Escenario: RM5 - No se puede agregar un capítulo a una miniserie que ya tiene 8
       Dado que existe la miniserie con identificador "min-005" que tiene 8 capítulos
       Cuando agrego a la miniserie "min-005" un capítulo nuevo
