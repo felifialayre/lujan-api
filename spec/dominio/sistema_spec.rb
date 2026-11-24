@@ -215,6 +215,14 @@ describe Sistema do
     expect(sistema.buscar_serie_por_identificador('ser-001')).to eq(serie)
   end
 
+  it 'deberia buscar una miniserie por su identificador' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', 2020, 'Drama', [])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('min-001').and_return(miniserie)
+
+    expect(sistema.buscar_miniserie_por_identificador('min-001')).to eq(miniserie)
+  end
+
   it 'deberia rechazar la busqueda de una serie inexistente' do
     allow(repositorio_series).to receive(:buscar_con_identificador)
       .with('ser-999').and_return(nil)

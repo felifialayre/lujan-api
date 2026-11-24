@@ -97,6 +97,10 @@ class Sistema
     @catalogo.serie_con_identificador(identificador_serie)
   end
 
+  def buscar_miniserie_por_identificador(identificador_miniserie)
+    @catalogo.miniserie_con_identificador(identificador_miniserie)
+  end
+
   def usuarios
     @clientes.todos
   end
