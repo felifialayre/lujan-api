@@ -25,21 +25,13 @@ class Catalogo
   end
 
   def registrar_serie(datos)
-    serie = Serie.desde_datos(datos)
-    raise IdentificadorExistente unless @series.serie_con_identificador(serie.identificador).nil?
-
-    validar_disponibilidad_de(serie.capitulos)
-    serie.cargada_el(@proveedor_de_fecha.hoy)
-    @series.guardar(serie)
-    serie
+    registrar(Serie.desde_datos(datos))
   end
 
   def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
     serie = serie_con_identificador(identificador_serie)
-    capitulo = Capitulo.desde_datos(datos_de_capitulo)
-    capitulo.cargado_el(@proveedor_de_fecha.hoy)
+    capitulo = capitulo_disponible(datos_de_capitulo)
     serie.agregar_capitulo_en_temporada(numero_temporada, capitulo)
-    validar_disponibilidad_de([capitulo])
     @series.guardar(serie)
     capitulo
   end
@@ -83,5 +75,24 @@ class Catalogo
 
   def todos_los_contenidos
     todas_las_peliculas + todas_las_series
+  end
+
+  private
+
+  def registrar(contenido)
+    existente = @series.serie_con_identificador(contenido.identificador)
+    raise IdentificadorExistente unless existente.nil?
+
+    validar_disponibilidad_de(contenido.capitulos)
+    contenido.cargada_el(@proveedor_de_fecha.hoy)
+    @series.guardar(contenido)
+    contenido
+  end
+
+  def capitulo_disponible(datos_de_capitulo)
+    capitulo = Capitulo.desde_datos(datos_de_capitulo)
+    validar_disponibilidad_de([capitulo])
+    capitulo.cargado_el(@proveedor_de_fecha.hoy)
+    capitulo
   end
 end
