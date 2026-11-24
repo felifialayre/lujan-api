@@ -8,7 +8,7 @@ class PedidoDeCalificacion
   end
 
   def chat_id
-    visualizacion.usuario.chat_id
+    visualizacion.chat_id_del_usuario
   end
 
   def titulo

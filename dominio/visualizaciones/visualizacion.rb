@@ -19,6 +19,10 @@ class Visualizacion
     @calificacion = calificacion
   end
 
+  def chat_id_del_usuario
+    usuario.chat_id
+  end
+
   def calificar(puntaje, fecha)
     @calificacion = Calificada.new(puntaje, fecha)
   end
