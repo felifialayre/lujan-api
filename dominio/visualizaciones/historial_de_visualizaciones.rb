@@ -1,8 +1,6 @@
 class HistorialDeVisualizaciones
   def initialize(visualizaciones)
-    @identificadores_vistos = visualizaciones.map do |visualizacion|
-      visualizacion.visualizable.identificador
-    end
+    @identificadores_vistos = visualizaciones.map(&:identificador_del_visualizable)
   end
 
   def vio?(contenido)

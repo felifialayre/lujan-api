@@ -31,6 +31,6 @@ class CalificacionesDelCliente
   end
 
   def capitulos_calificados
-    @visualizaciones.map { |visualizacion| visualizacion.visualizable.identificador }.uniq.size
+    @visualizaciones.map(&:identificador_del_visualizable).uniq.size
   end
 end

@@ -27,6 +27,10 @@ class Visualizacion
     visualizable.titulo
   end
 
+  def identificador_del_visualizable
+    visualizable.identificador
+  end
+
   def calificar(puntaje, fecha)
     @calificacion = Calificada.new(puntaje, fecha)
   end

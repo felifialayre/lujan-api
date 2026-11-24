@@ -46,7 +46,7 @@ class RepositorioVisualizaciones < AbstractRepository
   def changeset(visualizacion)
     {
       usuario_id: visualizacion.usuario.id,
-      identificador_visualizable: visualizacion.visualizable.identificador,
+      identificador_visualizable: visualizacion.identificador_del_visualizable,
       calificacion: visualizacion.calificacion,
       fecha_calificacion: visualizacion.fecha_de_calificacion
     }
