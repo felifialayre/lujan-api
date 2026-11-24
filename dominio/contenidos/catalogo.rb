@@ -38,7 +38,7 @@ class Catalogo
     serie = serie_con_identificador(identificador_serie)
     capitulo = Capitulo.desde_datos(datos_de_capitulo)
     capitulo.cargado_el(@proveedor_de_fecha.hoy)
-    serie.agregar_capitulo(numero_temporada, capitulo)
+    serie.agregar_capitulo_en_temporada(numero_temporada, capitulo)
     validar_disponibilidad_de([capitulo])
     @series.guardar(serie)
     capitulo

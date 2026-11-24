@@ -57,7 +57,7 @@ describe Serie do
     serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio',
                                 [Temporada.new(1, [primero])])
 
-    serie.agregar_capitulo(1, segundo)
+    serie.agregar_capitulo_en_temporada(1, segundo)
 
     expect(serie.temporadas.first.capitulos).to eq [primero, segundo]
   end
@@ -68,7 +68,7 @@ describe Serie do
     serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio',
                                 [Temporada.new(1, [primero])])
 
-    serie.agregar_capitulo(2, nuevo)
+    serie.agregar_capitulo_en_temporada(2, nuevo)
 
     expect(serie.temporadas.map(&:numero)).to eq [1, 2]
     expect(serie.temporadas.last.capitulos).to eq [nuevo]
@@ -152,7 +152,7 @@ describe Serie do
       serie = described_class.new('Dark', 'ser-012', '2017', 'Misterio',
                                   [Temporada.new(1, [Capitulo.new('cap-012-01', 'Capitulo 1')])])
 
-      expect { serie.agregar_capitulo(1, Capitulo.new('cap-012-01', 'Otro capitulo')) }
+      expect { serie.agregar_capitulo_en_temporada(1, Capitulo.new('cap-012-01', 'Otro capitulo')) }
         .to raise_error(CapituloRepetido)
     end
 

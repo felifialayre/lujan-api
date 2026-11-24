@@ -59,7 +59,7 @@ describe RepositorioSeries, :integration do
 
     capitulo_nuevo = Capitulo.new('ser-001-t1-c2', 'Capitulo 2')
     capitulo_nuevo.cargado_el(Date.new(2026, 11, 10))
-    serie.agregar_capitulo(1, capitulo_nuevo)
+    serie.agregar_capitulo_en_temporada(1, capitulo_nuevo)
     repositorio.save(serie)
 
     capitulos = repositorio.buscar_con_identificador('ser-001').temporadas.first.capitulos
@@ -71,7 +71,7 @@ describe RepositorioSeries, :integration do
     serie = crear_serie
     repositorio.save(serie)
 
-    serie.agregar_capitulo(1, Capitulo.new('ser-001-t1-c2', 'Capitulo 2'))
+    serie.agregar_capitulo_en_temporada(1, Capitulo.new('ser-001-t1-c2', 'Capitulo 2'))
     repositorio.save(serie)
 
     recuperada = repositorio.buscar_con_identificador('ser-001')
