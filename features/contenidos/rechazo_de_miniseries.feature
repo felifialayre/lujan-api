@@ -20,7 +20,6 @@ Característica: US31 - Rechazar miniseries que superen su límite
       Entonces el alta de la miniserie se da exitosamente
       Y se identifica como "miniserie"
 
-    @wip
     Escenario: RM3 - Una miniserie con 9 capítulos se rechaza
       Dado una miniserie con identificador "min-003", título "Contenido", año "2020" y género "Drama"
       Y con 9 capítulos
