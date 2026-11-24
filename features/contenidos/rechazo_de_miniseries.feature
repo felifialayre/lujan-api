@@ -52,7 +52,6 @@ Característica: US31 - Rechazar miniseries que superen su límite
       Entonces el alta de la serie se da exitosamente
       Y se identifica como "serie"
 
-    @wip
     Escenario: RM7 - A una serie de una temporada con 8 capítulos se le agrega uno y sigue siendo serie
       Dado que existe la serie con identificador "ser-007" que tiene 8 capítulos en la temporada 1
       Cuando agrego a la serie "ser-007" un capítulo nuevo en la temporada 1
