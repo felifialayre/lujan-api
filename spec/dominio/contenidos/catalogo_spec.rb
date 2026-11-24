@@ -97,6 +97,14 @@ describe Catalogo do
       .to raise_error SerieInexistente
   end
 
+  it 'no deberia encontrar una miniserie cuando el identificador no existe' do
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('no-existe').and_return(nil)
+
+    expect { catalogo.miniserie_con_identificador('no-existe') }
+      .to raise_error MiniserieInexistente
+  end
+
   it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
     capitulo_viejo = Capitulo.new('dark-t1-c1', 'Capitulo 1')
     serie = Serie.new('Dark', 'dark', '2017', 'Misterio', [Temporada.new(1, [capitulo_viejo])])
