@@ -37,7 +37,6 @@ Característica: US25 - Sacar de mi lista
 
   Regla: Un contenido que se sacó se puede volver a agregar
 
-    @wip
     Escenario: SL5 - Vuelvo a agregar un contenido que saqué
       Dado que "pel-001" ya está en mi lista
       Y que saqué "pel-001" de mi lista
