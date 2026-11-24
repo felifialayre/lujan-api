@@ -6,7 +6,7 @@ class Serie < ContenidoConTemporadas
     temporadas = datos.datos_de_temporadas.map do |datos_temporada|
       Temporada.desde_datos(datos_temporada)
     end
-    new(datos.titulo, datos.identificador, datos.anio, datos.genero, temporadas)
+    super(datos, temporadas)
   end
 
   def tipo

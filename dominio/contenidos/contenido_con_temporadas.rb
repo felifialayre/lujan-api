@@ -3,6 +3,10 @@ require_relative 'detalle'
 require_relative '../errores'
 
 class ContenidoConTemporadas
+  def self.desde_datos(datos, partes)
+    new(datos.titulo, datos.identificador, datos.anio, datos.genero, partes)
+  end
+
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
   attr_accessor :id, :created_on, :updated_on
 

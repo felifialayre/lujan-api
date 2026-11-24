@@ -11,7 +11,7 @@ class Miniserie < ContenidoConTemporadas
     capitulos = datos.datos_de_capitulos.map do |datos_capitulo|
       Capitulo.desde_datos(datos_capitulo)
     end
-    new(datos.titulo, datos.identificador, datos.anio, datos.genero, capitulos)
+    super(datos, capitulos)
   end
 
   def initialize(titulo, identificador, anio, genero, capitulos)
