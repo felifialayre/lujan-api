@@ -22,7 +22,6 @@ Característica: US25 - Sacar de mi lista
       Cuando saco "pel-001" de mi lista
       Entonces mi lista queda vacía
 
-    @wip
     Escenario: SL3 - Saco un contenido que no estaba en mi lista y la operación es exitosa
       Dado que "ser-001" ya está en mi lista
       Cuando saco "pel-001" de mi lista
