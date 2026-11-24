@@ -375,6 +375,22 @@ post '/miniseries' do
   end
 end
 
+post '/miniseries/:identificador_miniserie/capitulos' do
+  logger.debug("POST #{request.path_info}: #{@params}")
+  begin
+    capitulo = sistema.agregar_capitulo_a_miniserie(params[:identificador_miniserie],
+                                                    DatosDeCapitulo.desde_hash(@params))
+    status 201
+    json(capitulo_a_json(capitulo))
+  rescue MiniserieInexistente => e
+    status 404
+    json({ motivo: e.motivo })
+  rescue CapituloRepetido, LimiteDeMiniserieSuperado => e
+    status 409
+    json({ motivo: e.motivo })
+  end
+end
+
 get '/miniseries/:identificador' do
   logger.debug("GET #{request.path_info}")
   begin
