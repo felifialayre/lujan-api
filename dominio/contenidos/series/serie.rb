@@ -13,6 +13,10 @@ class Serie < ContenidoConTemporadas
     :serie
   end
 
+  def miniserie?
+    false
+  end
+
   def agregar_capitulo_en_temporada(numero_temporada, capitulo)
     incorporar(numero_temporada, capitulo)
   end
