@@ -124,6 +124,12 @@ def temporada_a_json(temporada)
   { numero: temporada.numero, capitulos: temporada.capitulos.map { |cap| capitulo_a_json(cap) } }
 end
 
+def miniserie_con_capitulos_a_json(miniserie)
+  serie_con_tipo_a_json(miniserie).merge(capitulos: miniserie.capitulos.map do |capitulo|
+    capitulo_a_json(capitulo)
+  end)
+end
+
 def serie_con_temporadas_a_json(serie)
   serie_con_tipo_a_json(serie).merge(temporadas: serie.temporadas.map do |temp|
     temporada_a_json(temp)
@@ -365,6 +371,18 @@ post '/miniseries' do
     json({ motivo: e.motivo })
   rescue CapituloRepetido, IdentificadorExistente => e
     status 409
+    json({ motivo: e.motivo })
+  end
+end
+
+get '/miniseries/:identificador' do
+  logger.debug("GET #{request.path_info}")
+  begin
+    miniserie = sistema.buscar_miniserie_por_identificador(params[:identificador])
+    status 200
+    json(miniserie_con_capitulos_a_json(miniserie))
+  rescue MiniserieInexistente => e
+    status 404
     json({ motivo: e.motivo })
   end
 end
