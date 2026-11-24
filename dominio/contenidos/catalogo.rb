@@ -48,6 +48,14 @@ class Catalogo
     serie
   end
 
+  def agregar_capitulo_a_miniserie(identificador_miniserie, datos_de_capitulo)
+    miniserie = miniserie_con_identificador(identificador_miniserie)
+    capitulo = capitulo_disponible(datos_de_capitulo)
+    miniserie.agregar_capitulo(capitulo)
+    @series.guardar(miniserie)
+    capitulo
+  end
+
   def miniserie_con_identificador(identificador)
     serie = @series.serie_con_identificador(identificador)
     raise MiniserieInexistente if serie.nil? || !serie.miniserie?

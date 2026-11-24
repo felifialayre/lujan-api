@@ -105,6 +105,23 @@ describe Catalogo do
       .to raise_error MiniserieInexistente
   end
 
+  it 'deberia guardar el capitulo agregado a una miniserie con la fecha de hoy' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama',
+                              [Capitulo.new('min-001-t1-c1', 'Aperturas')])
+    miniserie.cargada_el(Date.new(2026, 10, 1))
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive_messages(buscar_con_identificador: miniserie,
+                                                  buscar_capitulo_con_identificador: nil)
+    guardada = nil
+    allow(repositorio_series).to receive(:save) { |contenido| guardada = contenido }
+    datos = DatosDeCapitulo.new('min-001-t1-c2', 'Intercambios')
+
+    catalogo.agregar_capitulo_a_miniserie('min-001', datos)
+
+    expect(guardada.cantidad_de_capitulos).to eq 2
+    expect(guardada.capitulos.last.created_on).to eq Date.new(2026, 11, 10)
+  end
+
   it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
     capitulo_viejo = Capitulo.new('dark-t1-c1', 'Capitulo 1')
     serie = Serie.new('Dark', 'dark', '2017', 'Misterio', [Temporada.new(1, [capitulo_viejo])])
