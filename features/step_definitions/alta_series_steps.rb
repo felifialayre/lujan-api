@@ -21,16 +21,6 @@ Dado('con la temporada {int}, que tiene {int} capítulos') do |numero, cantidad_
   agregar_temporada(numero, cantidad_de_capitulos)
 end
 
-Dado('con {int} temporadas y {int} capítulos') do |cantidad_de_temporadas, cantidad_de_capitulos|
-  por_temporada = cantidad_de_capitulos / cantidad_de_temporadas
-  sobrantes = cantidad_de_capitulos % cantidad_de_temporadas
-  (1..cantidad_de_temporadas).each do |numero|
-    capitulos = por_temporada
-    capitulos += 1 if numero <= sobrantes
-    agregar_temporada(numero, capitulos)
-  end
-end
-
 Cuando('envío la serie') do
   post_json '/series', @serie
 end

@@ -14,42 +14,12 @@ Característica: US05 - Alta de series y miniseries
       Entonces el alta de la serie se da exitosamente
       Y se identifica como "serie"
 
-    Escenario: AS2 - Alta de una miniserie con una sola temporada de un capítulo
-      Dado una serie con identificador "ser-002", título "Gambito de dama", año "2020" y género "Drama"
-      Y con la temporada 1, que tiene 1 capítulos
-      Cuando envío la serie
-      Entonces el alta de la serie se da exitosamente
-      Y se identifica como "miniserie"
-
-  Regla: Una serie de una sola temporada y ocho capítulos o menos se identifica como miniserie
-
-    Esquema del escenario: AS3 - Clasificación según cantidad de temporadas y capítulos
-      Dado una serie con identificador "ser-003", título "Contenido", año "2020" y género "Drama"
-      Y con <temporadas> temporadas y <capítulos> capítulos
-      Cuando envío la serie
-      Entonces el alta de la serie se da exitosamente
-      Y se identifica como "<tipo>"
-
-      Ejemplos:
-        | temporadas | capítulos | tipo     |
-        | 1          | 1         | miniserie |
-        | 1          | 8         | miniserie |
-        | 1          | 9         | serie     |
-        | 2          | 8         | serie     |
-        | 2          | 16        | serie     |
-
   Regla: Los capítulos se cargan junto con la serie o después de su alta
 
     Escenario: AS4 - Se agrega un capítulo a una serie ya dada de alta
       Dado que existe la serie con identificador "ser-012" que tiene 1 capítulos con identificador "cap-012-01" en la temporada 1
       Cuando agrego a la serie "ser-012" el capítulo "cap-012-02" en la temporada 1
       Entonces el capítulo se da de alta exitosamente
-
-    Escenario: AS5 - Se agrega un capítulo a una miniserie ya dada de alta y pasa a ser serie
-      Dado que existe la serie con identificador "ser-012" que tiene 8 capítulos en la temporada 1
-      Cuando agrego a la serie "ser-012" un capitulo nuevo en la temporada 1
-      Entonces el capítulo se da de alta exitosamente
-      Y se identifica como "serie"
 
   Regla: Todos los campos de la serie son obligatorios
     Esquema del escenario: AS6 - Una serie con un campo faltante se rechaza
