@@ -106,4 +106,17 @@ describe RepositorioMiLista, :integration do
     expect(DB[:contenidos_en_listas].where(lista_id: mi_lista.id)
       .select_map(:identificador_contenido)).to eq ['ser-001']
   end
+
+  it 'deberia poder guardar de nuevo un contenido que se saco' do
+    repositorio.save(MiLista.new(cliente, [pelicula]))
+    mi_lista = repositorio.de_cliente(cliente)
+    mi_lista.sacar('pel-001')
+    repositorio.save(mi_lista)
+    mi_lista.agregar(pelicula, HistorialDeVisualizaciones.new([]))
+
+    repositorio.save(mi_lista)
+
+    expect(repositorio.de_cliente(cliente).contenidos)
+      .to contain_exactly(having_attributes(identificador: 'pel-001'))
+  end
 end
