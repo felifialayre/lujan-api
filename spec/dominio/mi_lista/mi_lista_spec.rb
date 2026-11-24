@@ -67,4 +67,12 @@ describe MiLista do
 
     expect(mi_lista.contenidos).to eq [alien]
   end
+
+  it 'deberia dejar mi lista igual al sacar un contenido que no estaba' do
+    mi_lista = described_class.new(cliente, [pelicula])
+
+    mi_lista.sacar('pel-002')
+
+    expect(mi_lista.contenidos).to eq [pelicula]
+  end
 end
