@@ -354,6 +354,21 @@ post '/series' do
   end
 end
 
+post '/miniseries' do
+  logger.debug("POST /miniseries: #{@params}")
+  begin
+    miniserie = sistema.registrar_miniserie(DatosDeMiniserie.desde_hash(@params))
+    status 201
+    json(serie_a_json(miniserie))
+  rescue CamposFaltantes, LimiteDeMiniserieSuperado => e
+    status 400
+    json({ motivo: e.motivo })
+  rescue CapituloRepetido, IdentificadorExistente => e
+    status 409
+    json({ motivo: e.motivo })
+  end
+end
+
 get '/series' do
   logger.debug('GET /series')
   status 200
