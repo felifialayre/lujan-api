@@ -314,6 +314,23 @@ describe Sistema do
     expect(repositorio_series).to have_received(:save).with(miniserie)
   end
 
+  it 'deberia agregar un capitulo a una miniserie existente' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama',
+                              [Capitulo.new('min-001-t1-c1', 'Aperturas')])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('min-001').and_return(miniserie)
+    allow(repositorio_series).to receive(:buscar_capitulo_con_identificador).and_return(nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive(:save) { |una_miniserie| una_miniserie }
+    datos = DatosDeCapitulo.new('min-001-t1-c2', 'Intercambios')
+
+    sistema.agregar_capitulo_a_miniserie('min-001', datos)
+
+    expect(miniserie.capitulos.map(&:identificador))
+      .to eq %w[min-001-t1-c1 min-001-t1-c2]
+    expect(repositorio_series).to have_received(:save).with(miniserie)
+  end
+
   it 'deberia agregar un capitulo a una serie existente' do
     serie = Serie.new('Dark', 'ser-012', '2017', 'Misterio',
                       [Temporada.new(1, [Capitulo.new('cap-012-01', 'Capitulo 1')])])
