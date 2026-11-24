@@ -45,6 +45,10 @@ class Catalogo
     @series.serie_con_identificador(identificador) || raise(SerieInexistente)
   end
 
+  def miniserie_con_identificador(identificador)
+    @series.serie_con_identificador(identificador)
+  end
+
   def pelicula_con_identificador(identificador)
     @peliculas.pelicula_con_identificador(identificador)
   end

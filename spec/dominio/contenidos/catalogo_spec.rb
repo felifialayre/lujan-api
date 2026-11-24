@@ -70,6 +70,15 @@ describe Catalogo do
     expect(guardada.created_on).to eq Date.new(2026, 11, 10)
   end
 
+  it 'deberia encontrar una miniserie por su identificador' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama',
+                              [Capitulo.new('min-001-t1-c1', 'Aperturas')])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('min-001').and_return(miniserie)
+
+    expect(catalogo.miniserie_con_identificador('min-001')).to be miniserie
+  end
+
   it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
     capitulo_viejo = Capitulo.new('dark-t1-c1', 'Capitulo 1')
     serie = Serie.new('Dark', 'dark', '2017', 'Misterio', [Temporada.new(1, [capitulo_viejo])])
