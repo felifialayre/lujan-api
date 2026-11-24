@@ -46,7 +46,10 @@ class Catalogo
   end
 
   def miniserie_con_identificador(identificador)
-    @series.serie_con_identificador(identificador)
+    serie = @series.serie_con_identificador(identificador)
+    raise MiniserieInexistente unless serie.miniserie?
+
+    serie
   end
 
   def pelicula_con_identificador(identificador)

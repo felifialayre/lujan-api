@@ -66,6 +66,12 @@ class SerieInexistente < ContenidoInvalido
   end
 end
 
+class MiniserieInexistente < ContenidoInvalido
+  def motivo
+    'miniserie_inexistente'
+  end
+end
+
 # ------  Errores de mi lista ------
 
 class ContenidoYaEnMiLista < StandardError
