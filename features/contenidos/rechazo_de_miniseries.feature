@@ -13,7 +13,6 @@ Característica: US31 - Rechazar miniseries que superen su límite
       Entonces el alta de la miniserie se da exitosamente
       Y se identifica como "miniserie"
 
-    @wip
     Escenario: RM2 - Una miniserie con 8 capítulos se da de alta
       Dado una miniserie con identificador "min-002", título "Chernobyl", año "2019" y género "Drama"
       Y con 8 capítulos
