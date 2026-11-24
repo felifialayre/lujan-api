@@ -18,6 +18,10 @@ class MiLista
     contenido
   end
 
+  def sacar(identificador)
+    @contenidos.reject! { |agregado| agregado.identificador == identificador }
+  end
+
   private
 
   def incluye?(contenido)

@@ -58,4 +58,13 @@ describe MiLista do
         expect(error.motivo).to eq 'contenido_ya_visto'
       end
   end
+
+  it 'deberia sacar un contenido de mi lista y dejar el resto igual' do
+    alien = Pelicula.new('Alien', 'pel-002', 1979, 'Terror')
+    mi_lista = described_class.new(cliente, [pelicula, alien])
+
+    mi_lista.sacar('pel-001')
+
+    expect(mi_lista.contenidos).to eq [alien]
+  end
 end
