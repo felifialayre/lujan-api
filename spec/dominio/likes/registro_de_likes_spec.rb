@@ -22,6 +22,12 @@ describe RegistroDeLikes do
     visualizacion
   end
 
+  it 'deberia informar el identificador de su contenido' do
+    registro = described_class.new(matrix, [calificada(juan, matrix, 4)], semana)
+
+    expect(registro.identificador_de_contenido).to eq 'pel-001'
+  end
+
   it 'cuenta como like una pelicula calificada con 4' do
     registro = described_class.new(matrix, [calificada(juan, matrix, 4)], semana)
 

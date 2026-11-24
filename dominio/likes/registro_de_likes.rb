@@ -18,6 +18,10 @@ class RegistroDeLikes
     raise RegistroDeLikesVacio if (likes + dislikes + neutrales).zero?
   end
 
+  def identificador_de_contenido
+    contenido.identificador
+  end
+
   private
 
   def por_cliente(visualizaciones)
