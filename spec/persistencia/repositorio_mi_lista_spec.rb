@@ -95,4 +95,15 @@ describe RepositorioMiLista, :integration do
     expect(creada_el).not_to be_nil
     expect(DB[:listas].where(usuario_id: cliente.id).get(:created_on)).to eq creada_el
   end
+
+  it 'deberia borrar los contenidos sacados desde que se cargo mi lista' do
+    repositorio.save(MiLista.new(cliente, [pelicula, serie]))
+    mi_lista = repositorio.de_cliente(cliente)
+    mi_lista.sacar('pel-001')
+
+    repositorio.save(mi_lista)
+
+    expect(DB[:contenidos_en_listas].where(lista_id: mi_lista.id)
+      .select_map(:identificador_contenido)).to eq ['ser-001']
+  end
 end

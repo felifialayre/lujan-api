@@ -60,6 +60,7 @@ class RepositorioMiLista < AbstractRepository
   end
 
   def guardar_contenidos(mi_lista)
+    borrar_sacados(mi_lista)
     guardados = contenidos_en_listas.where(lista_id: mi_lista.id)
                                     .select_map(:identificador_contenido)
     nuevos = mi_lista.contenidos.reject { |contenido| guardados.include?(contenido.identificador) }
@@ -67,5 +68,11 @@ class RepositorioMiLista < AbstractRepository
       { lista_id: mi_lista.id, identificador_contenido: contenido.identificador,
         created_on: Date.today }
     end)
+  end
+
+  def borrar_sacados(mi_lista)
+    identificadores = mi_lista.contenidos.map(&:identificador)
+    contenidos_en_listas.where(lista_id: mi_lista.id)
+                        .exclude(identificador_contenido: identificadores).delete
   end
 end
