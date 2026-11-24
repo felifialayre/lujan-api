@@ -25,10 +25,10 @@ Característica: US25 - Sacar de mi lista
       Entonces mi lista queda vacía
 
     @wip
-    Escenario: SL3 - Saco un contenido que no estaba en mi lista y la operacion es exitosa
+    Escenario: SL3 - Saco un contenido que no estaba en mi lista y la operación es exitosa
       Dado que "ser-001" ya está en mi lista
       Cuando saco "pel-001" de mi lista
-      Entonces sacarlo de mi lista es exitoso
+      Entonces la operación de sacar es exitosa
       Y mi lista tiene solo "ser-001"
 
   Regla: Solo un cliente registrado puede sacar ítems de su lista
