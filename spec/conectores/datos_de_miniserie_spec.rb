@@ -14,4 +14,18 @@ describe DatosDeMiniserie do
     expect(datos.genero).to eq 'Drama'
     expect(datos.datos_de_capitulos).to eq datos_de_capitulos
   end
+
+  it 'deberia construirse desde el hash del request con sus capitulos' do
+    hash = { titulo: 'Gambito de dama', identificador: 'min-001', anio: '2020', genero: 'Drama',
+             capitulos: [{ identificador: 'min-001-c1', titulo: 'Aperturas' }] }
+
+    datos = described_class.desde_hash(hash)
+
+    expect(datos.titulo).to eq 'Gambito de dama'
+    expect(datos.identificador).to eq 'min-001'
+    expect(datos.anio).to eq '2020'
+    expect(datos.genero).to eq 'Drama'
+    expect(datos.datos_de_capitulos.first.identificador).to eq 'min-001-c1'
+    expect(datos.datos_de_capitulos.first.titulo).to eq 'Aperturas'
+  end
 end
