@@ -110,6 +110,19 @@ describe Sistema do
       .with(having_attributes(contenidos: [pelicula]))
   end
 
+  it 'deberia sacar un contenido de mi lista de un cliente registrado' do
+    cliente = Usuario.new('juan@test.com', 123, 1)
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(cliente)
+    allow(repositorio_mi_lista).to receive(:de_cliente)
+      .with(cliente).and_return(MiLista.new(cliente, [pelicula]))
+    allow(repositorio_mi_lista).to receive(:save)
+
+    sistema.sacar_de_lista_de_cliente(123, 'pel-001')
+
+    expect(repositorio_mi_lista).to have_received(:save).with(having_attributes(contenidos: []))
+  end
+
   it 'deberia devolver mi lista de un cliente registrado' do
     cliente = Usuario.new('juan@test.com', 123, 1)
     pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')

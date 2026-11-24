@@ -41,6 +41,10 @@ class Sistema
     @listas.agregar_a_lista_de_cliente(chat_id, identificador)
   end
 
+  def sacar_de_lista_de_cliente(chat_id, identificador)
+    @listas.sacar_de_lista_de_cliente(chat_id, identificador)
+  end
+
   def lista_de_cliente(chat_id)
     @listas.lista_de_cliente(chat_id)
   end
