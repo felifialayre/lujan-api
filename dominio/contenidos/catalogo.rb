@@ -33,27 +33,11 @@ class Catalogo
     registrar(Miniserie.desde_datos(datos))
   end
 
-  def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
-    serie = serie_con_identificador(identificador_serie)
-    capitulo = capitulo_disponible(datos_de_capitulo)
-    serie.agregar_capitulo_en_temporada(numero_temporada, capitulo)
-    @series.guardar(serie)
-    capitulo
-  end
-
   def serie_con_identificador(identificador)
     serie = @series.serie_con_identificador(identificador)
     raise SerieInexistente if serie.nil? || serie.miniserie?
 
     serie
-  end
-
-  def agregar_capitulo_a_miniserie(identificador_miniserie, datos_de_capitulo)
-    miniserie = miniserie_con_identificador(identificador_miniserie)
-    capitulo = capitulo_disponible(datos_de_capitulo)
-    miniserie.agregar_capitulo(capitulo)
-    @series.guardar(miniserie)
-    capitulo
   end
 
   def miniserie_con_identificador(identificador)
@@ -100,7 +84,28 @@ class Catalogo
     todas_las_peliculas + todas_las_series
   end
 
+  def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
+    serie = serie_con_identificador(identificador_serie)
+    agregar_capitulo_a(serie, datos_de_capitulo) do |capitulo|
+      serie.agregar_capitulo_en_temporada(numero_temporada, capitulo)
+    end
+  end
+
+  def agregar_capitulo_a_miniserie(identificador_miniserie, datos_de_capitulo)
+    miniserie = miniserie_con_identificador(identificador_miniserie)
+    agregar_capitulo_a(miniserie, datos_de_capitulo) do |capitulo|
+      miniserie.agregar_capitulo(capitulo)
+    end
+  end
+
   private
+
+  def agregar_capitulo_a(contenido, datos_de_capitulo)
+    capitulo = capitulo_disponible(datos_de_capitulo)
+    yield capitulo
+    @series.guardar(contenido)
+    capitulo
+  end
 
   def registrar(contenido)
     existente = @series.serie_con_identificador(contenido.identificador)
