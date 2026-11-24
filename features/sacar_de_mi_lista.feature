@@ -17,7 +17,6 @@ Característica: US25 - Sacar de mi lista
       Cuando saco "pel-001" de mi lista
       Entonces mi lista tiene solo "ser-001"
 
-    @wip
     Escenario: SL2 - Saco el único ítem de mi lista y queda vacía
       Dado que "pel-001" ya está en mi lista
       Cuando saco "pel-001" de mi lista
