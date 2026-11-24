@@ -21,7 +21,7 @@ class RegistroDeLikes
   private
 
   def por_cliente(visualizaciones)
-    visualizaciones.group_by { |visualizacion| visualizacion.usuario.id }.values
+    visualizaciones.group_by(&:id_del_usuario).values
   end
 
   def considerar(calificaciones)
