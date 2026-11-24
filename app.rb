@@ -303,6 +303,12 @@ rescue UsuarioNoRegistrado => e
   json(error_con_motivo(e))
 end
 
+delete '/usuarios/:chat_id/lista/:identificador' do
+  logger.debug("DELETE #{request.path_info}")
+  sistema.sacar_de_lista_de_cliente(entero(params, :chat_id), params[:identificador])
+  status 204
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   begin

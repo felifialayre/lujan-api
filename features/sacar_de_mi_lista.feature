@@ -11,7 +11,6 @@ Característica: US25 - Sacar de mi lista
 
   Regla: Al sacar un ítem, deja de aparecer en la lista y el resto queda igual
 
-    @wip
     Escenario: SL1 - Saco un ítem y el resto de mi lista queda igual
       Dado que "pel-001" ya está en mi lista
       Y que "ser-001" ya está en mi lista
