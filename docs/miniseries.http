@@ -1,0 +1,282 @@
+# Como probar el alta de miniseries y sus capitulos
+#
+# Una miniserie tiene una sola temporada y 8 capitulos como maximo, y lo es
+## porque se dio de alta por este recurso: no deja de serlo nunca ni se
+## convierte en serie. Por eso el payload no lleva temporadas, solo la lista
+## de capitulos.
+##
+## Los pasos 1 y 13 dan de alta una pelicula y una serie, para mostrar que un
+# capitulo no puede usar el identificador de una pelicula y que por
+# /miniseries no se puede tocar una serie.
+#
+# 1. Completar la variable de abajo
+#    - sufijo: se agrega al final de todos los identificadores. Usa uno que
+#      no hayas usado antes (por ejemplo la fecha y un numero).
+#
+# 2. Correr todo el archivo
+#
+# 3. Que deberias ver en cada paso
+#    1. 201 con procesadas: 1.
+#    2. 201 con la miniserie creada (8 capitulos, el maximo).
+#    3. 400 con motivo "limite_de_miniserie_superado" (9 capitulos).
+#    4. 400 con motivo "campos_faltantes".
+#    5. 409 con motivo "identificador_existente".
+#    6. 409 con motivo "capitulo_repetido" (dos capitulos con el mismo
+#       identificador en la misma miniserie).
+#    7. 409 con motivo "capitulo_repetido" (el capitulo usa el identificador
+#       de la pelicula del paso 1).
+#    8. 201 con la miniserie creada, con 7 capitulos.
+#    9. 201 con el capitulo agregado: la del paso 8 queda con 8.
+#    10. 409 con motivo "limite_de_miniserie_superado" (ya tiene 8).
+#    11. 409 con motivo "capitulo_repetido".
+#    12. 404 con motivo "miniserie_inexistente".
+#    13. 201 con la serie creada.
+#    14. 404 con motivo "miniserie_inexistente" (es una serie, no una
+#        miniserie).
+#    15. 404 con motivo "serie_inexistente" (el espejo del 14: por /series una
+#        miniserie no existe).
+#    16. 200 con la miniserie del paso 8 y sus 8 capitulos.
+#    17. 404 con motivo "miniserie_inexistente".
+#    18. 200 con el listado de todo el contenido con temporadas, cada uno con
+#        su tipo: ahi aparecen las miniseries de los pasos 2 y 8 con tipo
+#        "miniserie" y la serie del paso 13 con tipo "serie".
+#
+# A tener en cuenta
+#    - Los capitulos se agregan de a uno, igual que en las series. La carga
+#      masiva es el alta.
+#    - No hay forma de pedir una segunda temporada: el recurso no la acepta.
+#    - Un identificador no se puede repetir. Para correr el archivo de nuevo,
+#      cambia sufijo.
+
+#@urlBase = https://api.9521.com.ar/lujan-test
+@urlBase = http://localhost:3000/
+@sufijo = 2026-11-24-1
+
+###
+# 1. Alta de una pelicula
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "identificador": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
+  ]
+}
+
+###
+# 2. Alta de una miniserie con 8 capitulos (el maximo)
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "Chernobyl",
+  "identificador": "chernobyl-{{sufijo}}",
+  "anio": 2019,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "chernobyl-c1-{{sufijo}}", "titulo": "1:23:45" },
+    { "identificador": "chernobyl-c2-{{sufijo}}", "titulo": "Please Remain Calm" },
+    { "identificador": "chernobyl-c3-{{sufijo}}", "titulo": "Open Wide, O Earth" },
+    { "identificador": "chernobyl-c4-{{sufijo}}", "titulo": "The Happiness of All Mankind" },
+    { "identificador": "chernobyl-c5-{{sufijo}}", "titulo": "Vichnaya Pamyat" },
+    { "identificador": "chernobyl-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "identificador": "chernobyl-c7-{{sufijo}}", "titulo": "Capitulo 7" },
+    { "identificador": "chernobyl-c8-{{sufijo}}", "titulo": "Capitulo 8" }
+  ]
+}
+
+###
+# 3. Alta de una miniserie con 9 capitulos
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "Nueve capitulos",
+  "identificador": "nueve-{{sufijo}}",
+  "anio": 2020,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "nueve-c1-{{sufijo}}", "titulo": "Capitulo 1" },
+    { "identificador": "nueve-c2-{{sufijo}}", "titulo": "Capitulo 2" },
+    { "identificador": "nueve-c3-{{sufijo}}", "titulo": "Capitulo 3" },
+    { "identificador": "nueve-c4-{{sufijo}}", "titulo": "Capitulo 4" },
+    { "identificador": "nueve-c5-{{sufijo}}", "titulo": "Capitulo 5" },
+    { "identificador": "nueve-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "identificador": "nueve-c7-{{sufijo}}", "titulo": "Capitulo 7" },
+    { "identificador": "nueve-c8-{{sufijo}}", "titulo": "Capitulo 8" },
+    { "identificador": "nueve-c9-{{sufijo}}", "titulo": "Capitulo 9" }
+  ]
+}
+
+###
+# 4. Alta de una miniserie sin titulo
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "identificador": "sin-titulo-{{sufijo}}",
+  "anio": 2020,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "sin-titulo-c1-{{sufijo}}", "titulo": "Capitulo 1" }
+  ]
+}
+
+###
+# 5. Alta de una miniserie con un identificador ya existente
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "Chernobyl (otra)",
+  "identificador": "chernobyl-{{sufijo}}",
+  "anio": 2019,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "chernobyl-otra-c1-{{sufijo}}", "titulo": "Capitulo 1" }
+  ]
+}
+
+###
+# 6. Alta de una miniserie con dos capitulos con el mismo identificador
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "Gambito de dama",
+  "identificador": "gambito-{{sufijo}}",
+  "anio": 2020,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "gambito-c1-{{sufijo}}", "titulo": "Aperturas" },
+    { "identificador": "gambito-c1-{{sufijo}}", "titulo": "Intercambios" }
+  ]
+}
+
+###
+# 7. Alta de una miniserie con un capitulo que usa el identificador de una pelicula
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "Band of Brothers",
+  "identificador": "bob-{{sufijo}}",
+  "anio": 2001,
+  "genero": "Drama",
+  "capitulos": [
+    { "identificador": "matrix-{{sufijo}}", "titulo": "Currahee" }
+  ]
+}
+
+###
+# 8. Alta de una miniserie con 7 capitulos, para agregarle uno
+POST {{urlBase}}/miniseries
+Content-Type: application/json
+
+{
+  "titulo": "The Night Of",
+  "identificador": "night-{{sufijo}}",
+  "anio": 2016,
+  "genero": "Policial",
+  "capitulos": [
+    { "identificador": "night-c1-{{sufijo}}", "titulo": "The Beach" },
+    { "identificador": "night-c2-{{sufijo}}", "titulo": "Subtle Beast" },
+    { "identificador": "night-c3-{{sufijo}}", "titulo": "A Dark Crate" },
+    { "identificador": "night-c4-{{sufijo}}", "titulo": "Capitulo 4" },
+    { "identificador": "night-c5-{{sufijo}}", "titulo": "Capitulo 5" },
+    { "identificador": "night-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "identificador": "night-c7-{{sufijo}}", "titulo": "Capitulo 7" }
+  ]
+}
+
+###
+# 9. Agregar un capitulo a una miniserie que no llego al limite
+POST {{urlBase}}/miniseries/night-{{sufijo}}/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "night-c8-{{sufijo}}",
+  "titulo": "Capitulo 8"
+}
+
+###
+# 10. Agregar un capitulo a una miniserie que ya tiene 8
+POST {{urlBase}}/miniseries/night-{{sufijo}}/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "night-c9-{{sufijo}}",
+  "titulo": "Capitulo 9"
+}
+
+###
+# 11. Agregar un capitulo con un identificador ya existente
+POST {{urlBase}}/miniseries/chernobyl-{{sufijo}}/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "chernobyl-c1-{{sufijo}}",
+  "titulo": "1:23:45"
+}
+
+###
+# 12. Agregar un capitulo a una miniserie inexistente
+POST {{urlBase}}/miniseries/inexistente-{{sufijo}}/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "inexistente-c1-{{sufijo}}",
+  "titulo": "Capitulo 1"
+}
+
+###
+# 13. Alta de una serie, para probar que los dos recursos no se mezclan
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "titulo": "Dark",
+  "identificador": "dark-{{sufijo}}",
+  "anio": 2017,
+  "genero": "Misterio",
+  "temporadas": [
+    {
+      "numero": 1,
+      "capitulos": [
+        { "identificador": "dark-s01e01-{{sufijo}}", "titulo": "Secretos" }
+      ]
+    }
+  ]
+}
+
+###
+# 14. Agregar un capitulo por /miniseries a algo que es una serie
+POST {{urlBase}}/miniseries/dark-{{sufijo}}/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "dark-colado-{{sufijo}}",
+  "titulo": "Capitulo colado"
+}
+
+###
+# 15. Agregar un capitulo por /series a algo que es una miniserie
+POST {{urlBase}}/series/night-{{sufijo}}/temporadas/2/capitulos
+Content-Type: application/json
+
+{
+  "identificador": "night-t2-c1-{{sufijo}}",
+  "titulo": "Capitulo de la temporada 2"
+}
+
+###
+# 16. Ver una miniserie con sus capitulos
+GET {{urlBase}}/miniseries/night-{{sufijo}}
+
+###
+# 17. Ver una miniserie inexistente
+GET {{urlBase}}/miniseries/inexistente-{{sufijo}}
+
+###
+# 18. Listar todo el contenido con temporadas, con su tipo
+GET {{urlBase}}/series
