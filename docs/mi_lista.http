@@ -43,8 +43,8 @@
 
 # Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
 # @urlBase = https://api.9521.com.ar/lujan-test
-@urlBase = http://localhost:3000
-@chatId = 44444444
+@urlBase = https://api.9521.com.ar/lujan-test
+@chatId = 1522024668
 @email = felipe@gmail.com
 
 ###
@@ -211,5 +211,23 @@ Content-Type: application/json
 }
 
 ###
-# 15. Listar los usuarios (para copiar tu chat_id)
+# 15. Ver mi lista (US16). Tiene que responder 200 con los cuatro contenidos
+#     que agregaste en los pasos 7 y 11, en cualquier orden:
+#        { "contenidos": [
+#            { "identificador": "matrix", "titulo": "Matrix", "tipo": "Película", "genero": "Ciencia ficción" },
+#            { "identificador": "dark", "titulo": "Dark", "tipo": "Serie", "genero": "Misterio" },
+#            { "identificador": "gambito", "titulo": "Gambito de dama", "tipo": "Miniserie", "genero": "Drama" },
+#            { "identificador": "alien", "titulo": "Alien", "tipo": "Película", "genero": "Terror" }
+#        ] }
+#     Si el cliente no agrego nada, responde 200 con { "contenidos": [] }: la
+#     lista vacia no es un error, el aviso lo arma el bot.
+GET {{urlBase}}/usuarios/{{chatId}}/lista
+
+###
+# 16. Ver la lista de un cliente no registrado. Tiene que responder 404 con:
+#        { "error": "El usuario no está registrado", "motivo": "usuario_no_registrado" }
+GET {{urlBase}}/usuarios/999999999/lista
+
+###
+# 17. Listar los usuarios (para copiar tu chat_id)
 GET {{urlBase}}/usuarios
