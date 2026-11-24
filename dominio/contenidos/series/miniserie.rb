@@ -19,6 +19,10 @@ class Miniserie < ContenidoConTemporadas
     validar_limite(cantidad_de_capitulos)
   end
 
+  def agregar_capitulo(capitulo)
+    incorporar(TEMPORADA_UNICA, capitulo)
+  end
+
   private
 
   def validar_limite(cantidad_de_capitulos)

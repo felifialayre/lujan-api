@@ -34,4 +34,14 @@ describe Miniserie do
     expect { described_class.new('Contenido', 'min-003', '2020', 'Drama', capitulos(9)) }
       .to raise_error LimiteDeMiniserieSuperado
   end
+
+  it 'deberia agregar un capitulo a su unica temporada' do
+    miniserie = described_class.new('Chernobyl', 'min-002', '2019', 'Drama', capitulos(7))
+    nuevo = Capitulo.new('min-002-c8', 'Vichnaya Pamyat')
+
+    miniserie.agregar_capitulo(nuevo)
+
+    expect(miniserie.cantidad_de_capitulos).to eq 8
+    expect(miniserie.temporadas.size).to eq 1
+  end
 end
