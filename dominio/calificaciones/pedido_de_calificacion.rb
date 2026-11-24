@@ -12,7 +12,7 @@ class PedidoDeCalificacion
   end
 
   def titulo
-    visualizacion.visualizable.titulo
+    visualizacion.titulo_del_visualizable
   end
 
   def opciones
