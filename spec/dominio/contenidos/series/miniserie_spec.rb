@@ -44,4 +44,12 @@ describe Miniserie do
     expect(miniserie.cantidad_de_capitulos).to eq 8
     expect(miniserie.temporadas.size).to eq 1
   end
+
+  it 'no deberia agregar un capitulo que la haria superar el limite' do
+    miniserie = described_class.new('Chernobyl', 'min-002', '2019', 'Drama', capitulos(8))
+    nuevo = Capitulo.new('min-002-c9', 'Un capitulo de mas')
+
+    expect { miniserie.agregar_capitulo(nuevo) }.to raise_error LimiteDeMiniserieSuperado
+    expect(miniserie.cantidad_de_capitulos).to eq 8
+  end
 end
