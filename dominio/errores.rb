@@ -38,6 +38,12 @@ class CapituloRepetido < ContenidoInvalido
   end
 end
 
+class LimiteDeMiniserieSuperado < ContenidoInvalido
+  def motivo
+    'limite_de_miniserie_superado'
+  end
+end
+
 class IdentificadorExistente < ContenidoInvalido
   def motivo
     'identificador_existente'

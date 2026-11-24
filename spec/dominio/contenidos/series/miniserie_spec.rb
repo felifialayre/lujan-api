@@ -3,8 +3,13 @@ require_relative '../../../../dominio/contenidos/series/miniserie'
 require_relative '../../../../dominio/contenidos/series/capitulo'
 require_relative '../../../../conectores/datos_de_miniserie'
 require_relative '../../../../conectores/datos_de_capitulo'
+require_relative '../../../../dominio/errores'
 
 describe Miniserie do
+  def capitulos(cantidad)
+    (1..cantidad).map { |orden| Capitulo.new("min-001-c#{orden}", "Capitulo #{orden}") }
+  end
+
   it 'deberia armar una sola temporada con los capitulos que recibe' do
     capitulo = Capitulo.new('min-001-c1', 'Aperturas')
 
@@ -23,5 +28,10 @@ describe Miniserie do
     expect(miniserie.identificador).to eq 'min-001'
     expect(miniserie.temporadas.size).to eq 1
     expect(miniserie.capitulos.first.identificador).to eq 'min-001-c1'
+  end
+
+  it 'no deberia dejarse construir con mas de ocho capitulos' do
+    expect { described_class.new('Contenido', 'min-003', '2020', 'Drama', capitulos(9)) }
+      .to raise_error LimiteDeMiniserieSuperado
   end
 end
