@@ -1,6 +1,8 @@
 require 'spec_helper'
 require_relative '../../../../dominio/contenidos/series/miniserie'
 require_relative '../../../../dominio/contenidos/series/capitulo'
+require_relative '../../../../conectores/datos_de_miniserie'
+require_relative '../../../../conectores/datos_de_capitulo'
 
 describe Miniserie do
   it 'deberia armar una sola temporada con los capitulos que recibe' do
@@ -10,5 +12,16 @@ describe Miniserie do
 
     expect(miniserie.temporadas.size).to eq 1
     expect(miniserie.capitulos).to eq [capitulo]
+  end
+
+  it 'deberia construirse desde sus datos con sus capitulos en una sola temporada' do
+    datos_de_capitulos = [DatosDeCapitulo.new('min-001-c1', 'Aperturas')]
+    datos = DatosDeMiniserie.new('Gambito de dama', 'min-001', '2020', 'Drama', datos_de_capitulos)
+
+    miniserie = described_class.desde_datos(datos)
+
+    expect(miniserie.identificador).to eq 'min-001'
+    expect(miniserie.temporadas.size).to eq 1
+    expect(miniserie.capitulos.first.identificador).to eq 'min-001-c1'
   end
 end
