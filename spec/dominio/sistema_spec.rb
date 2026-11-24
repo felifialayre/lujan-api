@@ -6,9 +6,11 @@ require_relative '../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../conectores/datos_de_pelicula'
 require_relative '../../persistencia/repositorio_peliculas'
 require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/miniserie'
 require_relative '../../dominio/contenidos/series/temporada'
 require_relative '../../dominio/contenidos/series/capitulo'
 require_relative '../../conectores/datos_de_serie'
+require_relative '../../conectores/datos_de_miniserie'
 require_relative '../../conectores/datos_de_temporada'
 require_relative '../../conectores/datos_de_capitulo'
 require_relative '../../persistencia/repositorio_series'
@@ -287,6 +289,21 @@ describe Sistema do
     expect(serie.temporadas.first.numero).to eq 1
     expect(serie.temporadas.first.capitulos.first.identificador).to eq 'ser-001-t1-c1'
     expect(repositorio_series).to have_received(:save).with(serie)
+  end
+
+  it 'deberia registrar una miniserie con sus capitulos' do
+    allow(repositorio_series).to receive(:save) { |miniserie| miniserie }
+    allow(repositorio_series).to receive_messages(buscar_con_identificador: nil,
+                                                  buscar_capitulo_con_identificador: nil)
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    capitulos = [DatosDeCapitulo.new('min-001-c1', 'Aperturas')]
+    datos = DatosDeMiniserie.new('Gambito de dama', 'min-001', '2020', 'Drama', capitulos)
+
+    miniserie = sistema.registrar_miniserie(datos)
+
+    expect(miniserie.titulo).to eq 'Gambito de dama'
+    expect(miniserie.capitulos.first.identificador).to eq 'min-001-c1'
+    expect(repositorio_series).to have_received(:save).with(miniserie)
   end
 
   it 'deberia agregar un capitulo a una serie existente' do
