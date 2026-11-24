@@ -49,6 +49,10 @@ class RepositorioMiLista < AbstractRepository
     DB[:contenidos_en_listas]
   end
 
+  def contenidos_de(mi_lista)
+    contenidos_en_listas.where(lista_id: mi_lista.id)
+  end
+
   def cargar_contenidos(lista_id)
     contenidos_en_listas.where(lista_id: lista_id).select_map(:identificador_contenido)
                         .map { |identificador| buscar_contenido(identificador) }
@@ -61,8 +65,7 @@ class RepositorioMiLista < AbstractRepository
 
   def guardar_contenidos(mi_lista)
     borrar_sacados(mi_lista)
-    guardados = contenidos_en_listas.where(lista_id: mi_lista.id)
-                                    .select_map(:identificador_contenido)
+    guardados = contenidos_de(mi_lista).select_map(:identificador_contenido)
     nuevos = mi_lista.contenidos.reject { |contenido| guardados.include?(contenido.identificador) }
     contenidos_en_listas.multi_insert(nuevos.map do |contenido|
       { lista_id: mi_lista.id, identificador_contenido: contenido.identificador,
@@ -72,7 +75,6 @@ class RepositorioMiLista < AbstractRepository
 
   def borrar_sacados(mi_lista)
     identificadores = mi_lista.contenidos.map(&:identificador)
-    contenidos_en_listas.where(lista_id: mi_lista.id)
-                        .exclude(identificador_contenido: identificadores).delete
+    contenidos_de(mi_lista).exclude(identificador_contenido: identificadores).delete
   end
 end
