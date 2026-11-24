@@ -45,7 +45,6 @@ Característica: US31 - Rechazar miniseries que superen su límite
 
   Regla: Lo que se da de alta como serie es siempre una serie
 
-    @wip
     Escenario: RM6 - Una serie de una temporada y un capítulo sigue siendo serie
       Dado una serie con identificador "ser-006", título "Dark", año "2017" y género "Misterio"
       Y con la temporada 1, que tiene 1 capítulo
