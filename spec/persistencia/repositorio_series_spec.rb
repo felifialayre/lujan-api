@@ -1,5 +1,6 @@
 require 'integration_helper'
 require_relative '../../dominio/contenidos/series/serie'
+require_relative '../../dominio/contenidos/series/miniserie'
 require_relative '../../dominio/contenidos/series/temporada'
 require_relative '../../dominio/contenidos/series/capitulo'
 require_relative '../../persistencia/repositorio_series'
@@ -30,6 +31,18 @@ describe RepositorioSeries, :integration do
     expect(recuperada.temporadas.first.capitulos.first.identificador).to eq 'ser-001-t1-c1'
     expect(recuperada.temporadas.first.capitulos.first.titulo).to eq 'Capitulo 1'
     expect(recuperada.temporadas.last.numero).to eq 2
+  end
+
+  it 'recupera como miniserie lo que se guardo como miniserie' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama',
+                              [Capitulo.new('min-001-t1-c1', 'Aperturas')])
+
+    repositorio.save(miniserie)
+
+    recuperada = repositorio.find(miniserie.id)
+    expect(recuperada).to be_a Miniserie
+    expect(recuperada.tipo).to eq :miniserie
+    expect(recuperada.capitulos.first.identificador).to eq 'min-001-t1-c1'
   end
 
   it 'guarda una serie nueva con la fecha de carga que trae' do

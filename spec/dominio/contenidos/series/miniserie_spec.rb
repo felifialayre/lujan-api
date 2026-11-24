@@ -4,6 +4,7 @@ require_relative '../../../../dominio/contenidos/series/capitulo'
 require_relative '../../../../conectores/datos_de_miniserie'
 require_relative '../../../../conectores/datos_de_capitulo'
 require_relative '../../../../dominio/errores'
+require_relative '../../../../dominio/contenidos/informacion_de_omdb'
 
 describe Miniserie do
   def capitulos(cantidad)
@@ -51,5 +52,20 @@ describe Miniserie do
 
     expect { miniserie.agregar_capitulo(nuevo) }.to raise_error LimiteDeMiniserieSuperado
     expect(miniserie.cantidad_de_capitulos).to eq 8
+  end
+
+  it 'deberia tener tipo miniserie' do
+    miniserie = described_class.new('Gambito de dama', 'min-001', '2020', 'Drama', capitulos(1))
+
+    expect(miniserie.tipo).to eq :miniserie
+  end
+
+  it 'su detalle lleva los mismos datos que el de una serie' do
+    miniserie = described_class.new('Gambito de dama', 'min-001', '2020', 'Drama', capitulos(7))
+
+    detalle = miniserie.detalle_con(InformacionDeOmdb.new('Scott Frank', 'Inglés', nil, 1, 7))
+
+    expect(detalle.tipo).to eq :miniserie
+    expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
   end
 end

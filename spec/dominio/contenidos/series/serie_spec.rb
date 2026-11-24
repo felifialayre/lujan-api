@@ -90,41 +90,9 @@ describe Serie do
   end
 
   describe 'clasificacion' do
-    def temporada_con(numero, cantidad_de_capitulos)
-      capitulos = (1..cantidad_de_capitulos).map do |orden|
-        Capitulo.new("ser-003-t#{numero}-c#{orden}", "Capitulo #{orden}")
-      end
-      Temporada.new(numero, capitulos)
-    end
-
-    it 'deberia ser miniserie si tiene una temporada con ocho capitulos' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 8)])
-
-      expect(serie.miniserie?).to be true
-    end
-
-    it 'no deberia ser miniserie si tiene una temporada con nueve capitulos' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 9)])
-
-      expect(serie.miniserie?).to be false
-    end
-
-    it 'no deberia ser miniserie si tiene mas de una temporada' do
-      primera = Temporada.new(1, [Capitulo.new('ser-001-t1-c1', 'Capitulo 1')])
-      segunda = Temporada.new(2, [Capitulo.new('ser-001-t2-c1', 'Capitulo 1')])
-      serie = described_class.new('Dark', 'ser-001', '2017', 'Misterio', [primera, segunda])
-
-      expect(serie.miniserie?).to be false
-    end
-
-    it 'deberia tener tipo miniserie si es una miniserie' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 8)])
-
-      expect(serie.tipo).to eq :miniserie
-    end
-
-    it 'deberia tener tipo serie si no es una miniserie' do
-      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada_con(1, 9)])
+    it 'deberia tener tipo serie, no importa cuantas temporadas y capitulos tenga' do
+      temporada = Temporada.new(1, [Capitulo.new('ser-003-t1-c1', 'Capitulo 1')])
+      serie = described_class.new('Dark', 'ser-003', '2017', 'Misterio', [temporada])
 
       expect(serie.tipo).to eq :serie
     end
@@ -202,17 +170,6 @@ describe Serie do
 
       expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
       expect(detalle.datos.map(&:valor)).to eq ['Baran bo Odar', 'Alemán', 3, 26]
-    end
-
-    it 'de una miniserie lleva los mismos datos' do
-      capitulos = (1..7).map { |orden| Capitulo.new("cap-#{orden}", "Capitulo #{orden}") }
-      gambito = Serie.new('Gambito de dama', 'ser-002', '2020', 'Drama',
-                          [Temporada.new(1, capitulos)])
-
-      detalle = gambito.detalle_con(InformacionDeOmdb.new('Scott Frank', 'Inglés', nil, 1, 7))
-
-      expect(detalle.tipo).to eq :miniserie
-      expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
     end
   end
 end

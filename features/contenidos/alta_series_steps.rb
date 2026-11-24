@@ -7,7 +7,7 @@ end
 
 def esperar_tipo(tipo)
   serie = RepositorioSeries.new.buscar_con_identificador(@identificador_serie)
-  expect(serie.miniserie?).to eq(tipo == 'miniserie')
+  expect(serie.tipo.to_s).to eq tipo
 end
 
 Dado('una serie con identificador {string}, título {string}, año {string} y género {string}') do

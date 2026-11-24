@@ -9,6 +9,10 @@ class Serie < ContenidoConTemporadas
     new(datos.titulo, datos.identificador, datos.anio, datos.genero, temporadas)
   end
 
+  def tipo
+    :serie
+  end
+
   def agregar_capitulo_en_temporada(numero_temporada, capitulo)
     incorporar(numero_temporada, capitulo)
   end

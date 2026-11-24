@@ -3,8 +3,6 @@ require_relative 'detalle'
 require_relative '../errores'
 
 class ContenidoConTemporadas
-  MAXIMO_CAPITULOS_MINISERIE = 8
-
   attr_reader :titulo, :identificador, :anio, :genero, :temporadas
   attr_accessor :id, :created_on, :updated_on
 
@@ -38,12 +36,8 @@ class ContenidoConTemporadas
     ([created_on] + capitulos.map(&:created_on)).compact.max
   end
 
-  def miniserie?
-    temporadas.size == 1 && cantidad_de_capitulos <= MAXIMO_CAPITULOS_MINISERIE
-  end
-
   def tipo
-    miniserie? ? :miniserie : :serie
+    raise 'Subclass must implement'
   end
 
   def detalle_con(informacion)
