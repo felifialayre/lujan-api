@@ -1,0 +1,17 @@
+require 'spec_helper'
+require_relative '../../conectores/datos_de_capitulo'
+require_relative '../../conectores/datos_de_miniserie'
+
+describe DatosDeMiniserie do
+  it 'deberia exponer los datos de la miniserie y sus capitulos' do
+    datos_de_capitulos = [DatosDeCapitulo.new('min-001-c1', 'Aperturas')]
+
+    datos = described_class.new('Gambito de dama', 'min-001', '2020', 'Drama', datos_de_capitulos)
+
+    expect(datos.titulo).to eq 'Gambito de dama'
+    expect(datos.identificador).to eq 'min-001'
+    expect(datos.anio).to eq '2020'
+    expect(datos.genero).to eq 'Drama'
+    expect(datos.datos_de_capitulos).to eq datos_de_capitulos
+  end
+end
