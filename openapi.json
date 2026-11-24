@@ -37,6 +37,10 @@
             "description": "Operaciones sobre las series y sus capítulos"
         },
         {
+            "name": "miniseries",
+            "description": "Operaciones sobre las miniseries y sus capítulos. Una miniserie tiene una sola temporada y 8 capítulos como máximo, y lo es porque se dio de alta por este recurso: no deja de serlo ni se convierte en serie."
+        },
+        {
             "name": "visualizaciones",
             "description": "Operaciones sobre las visualizaciones de contenidos (películas o capítulos)"
         },
@@ -365,7 +369,7 @@
         "/series": {
             "post": {
                 "summary": "Alta de una serie",
-                "description": "Registra una serie con sus temporadas y capítulos. Los números de temporada no se pueden repetir dentro de la serie, y los identificadores de los capítulos no se pueden repetir ni coincidir con el de otro capítulo o película ya registrados.",
+                "description": "Registra una serie con sus temporadas y capítulos. Los números de temporada no se pueden repetir dentro de la serie, y los identificadores de los capítulos no se pueden repetir ni coincidir con el de otro capítulo o película ya registrados. Lo que se da de alta por este recurso es siempre una serie, aunque tenga una sola temporada y pocos capítulos: las miniseries tienen su propio recurso.",
                 "operationId": "Alta de serie",
                 "tags": [
                     "series"
@@ -415,7 +419,7 @@
             },
             "get": {
                 "summary": "Listar series",
-                "description": "Devuelve todas las series dadas de alta, con sus datos básicos. Para ver sus temporadas y capítulos se consulta cada serie por su identificador.",
+                "description": "Devuelve todas las series y miniseries dadas de alta, con sus datos básicos y su tipo. Para ver las temporadas y capítulos de una serie se la consulta por su identificador.",
                 "operationId": "Listar series",
                 "tags": [
                     "series"
@@ -486,7 +490,7 @@
                         }
                     },
                     "404": {
-                        "description": "La serie no existe (motivo: serie_inexistente)",
+                        "description": "No hay una serie con ese identificador, o es el de una miniserie (motivo: serie_inexistente)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -665,7 +669,7 @@
         "/series/{identificador}": {
             "get": {
                 "summary": "Obtener una serie",
-                "description": "Devuelve la serie con ese identificador, con sus temporadas y los capítulos de cada una.",
+                "description": "Devuelve la serie con ese identificador, con sus temporadas y los capítulos de cada una. Si el identificador es de una miniserie devuelve 404: las miniseries se consultan por /miniseries/{identificador}.",
                 "operationId": "Obtener serie",
                 "tags": [
                     "series"
@@ -694,7 +698,167 @@
                         }
                     },
                     "404": {
-                        "description": "La serie no existe (motivo: serie_inexistente)",
+                        "description": "No hay una serie con ese identificador, o es el de una miniserie (motivo: serie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries": {
+            "post": {
+                "summary": "Alta de una miniserie",
+                "description": "Registra una miniserie con sus capítulos. No lleva temporadas: tiene una sola y la arma el sistema. Acepta hasta 8 capítulos; si el alta trae más se rechaza y no se guarda nada. Los identificadores de los capítulos no se pueden repetir ni coincidir con el de otro capítulo o película ya registrados.",
+                "operationId": "Alta de miniserie",
+                "tags": [
+                    "miniseries"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestAltaMiniserie"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Miniserie registrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Miniserie"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Faltan campos obligatorios, o la miniserie supera los 8 capítulos (motivo: campos_faltantes o limite_de_miniserie_superado)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflicto: capítulo repetido o identificador de miniserie existente (motivo: capitulo_repetido o identificador_existente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/{identificador}": {
+            "get": {
+                "summary": "Obtener una miniserie",
+                "description": "Devuelve la miniserie con ese identificador y sus capítulos. Si el identificador es de una serie, devuelve 404: las series se consultan por /series/{identificador}.",
+                "operationId": "Obtener miniserie",
+                "tags": [
+                    "miniseries"
+                ],
+                "parameters": [
+                    {
+                        "name": "identificador",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador de la miniserie",
+                        "schema": {
+                            "type": "string",
+                            "example": "chernobyl"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Miniserie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MiniserieConCapitulos"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay una miniserie con ese identificador (motivo: miniserie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/{identificador_miniserie}/capitulos": {
+            "post": {
+                "summary": "Agregar un capítulo a una miniserie",
+                "description": "Agrega un capítulo a la única temporada de la miniserie, de a uno. Si el capítulo la haría superar los 8, se rechaza y no se guarda nada. No se elige temporada: a una miniserie no se le puede agregar una segunda.",
+                "operationId": "Agregar capítulo a miniserie",
+                "tags": [
+                    "miniseries"
+                ],
+                "parameters": [
+                    {
+                        "name": "identificador_miniserie",
+                        "in": "path",
+                        "required": true,
+                        "description": "Identificador de la miniserie",
+                        "schema": {
+                            "type": "string",
+                            "example": "chernobyl"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CapituloInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Capítulo agregado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Capitulo"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay una miniserie con ese identificador (motivo: miniserie_inexistente)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseErrorMotivo"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "El identificador del capítulo ya está en uso, o la miniserie ya tiene 8 capítulos (motivo: capitulo_repetido o limite_de_miniserie_superado)",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1608,7 +1772,9 @@
                             "temporada_repetida",
                             "capitulo_repetido",
                             "identificador_existente",
-                            "serie_inexistente"
+                            "serie_inexistente",
+                            "miniserie_inexistente",
+                            "limite_de_miniserie_superado"
                         ],
                         "example": "campos_faltantes"
                     }
@@ -1744,7 +1910,7 @@
             "SerieConTemporadas": {
                 "allOf": [
                     {
-                        "$ref": "#/components/schemas/Serie"
+                        "$ref": "#/components/schemas/SerieConTipo"
                     },
                     {
                         "type": "object",
@@ -1762,8 +1928,69 @@
             "Response200TodasSeries": {
                 "type": "array",
                 "items": {
-                    "$ref": "#/components/schemas/Serie"
+                    "$ref": "#/components/schemas/SerieConTipo"
                 }
+            },
+            "RequestAltaMiniserie": {
+                "type": "object",
+                "required": [
+                    "titulo",
+                    "identificador",
+                    "anio",
+                    "genero"
+                ],
+                "properties": {
+                    "titulo": {
+                        "type": "string",
+                        "example": "Chernobyl"
+                    },
+                    "identificador": {
+                        "type": "string",
+                        "description": "Identificador único de la miniserie",
+                        "example": "chernobyl"
+                    },
+                    "anio": {
+                        "type": "integer",
+                        "example": 2019
+                    },
+                    "genero": {
+                        "type": "string",
+                        "example": "Drama"
+                    },
+                    "capitulos": {
+                        "type": "array",
+                        "description": "Hasta 8 capítulos. Si no viene, la miniserie se da de alta sin capítulos y se le agregan después",
+                        "items": {
+                            "$ref": "#/components/schemas/CapituloInput"
+                        }
+                    }
+                }
+            },
+            "Miniserie": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Serie"
+                    }
+                ],
+                "description": "Una miniserie expone los mismos datos que una serie"
+            },
+            "MiniserieConCapitulos": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/SerieConTipo"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "capitulos": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Capitulo"
+                                }
+                            }
+                        }
+                    }
+                ]
             },
             "Contenido": {
                 "type": "object",
@@ -2015,6 +2242,27 @@
                         "example": "contenido_ya_en_mi_lista"
                     }
                 }
+            },
+            "SerieConTipo": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Serie"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "tipo": {
+                                "type": "string",
+                                "description": "Se declara en el alta y no cambia",
+                                "enum": [
+                                    "serie",
+                                    "miniserie"
+                                ],
+                                "example": "serie"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "requestBodies": {},
