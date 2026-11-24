@@ -48,6 +48,6 @@ class NotificadorTelegram < Notificador
   end
 
   def identificador_de(pedido, valor)
-    "#{PREFIJO_CALIFICACION}:#{pedido.visualizacion.id}:#{valor}"
+    "#{PREFIJO_CALIFICACION}:#{pedido.visualizacion_id}:#{valor}"
   end
 end

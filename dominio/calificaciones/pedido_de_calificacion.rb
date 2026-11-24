@@ -7,6 +7,10 @@ class PedidoDeCalificacion
     @visualizacion = visualizacion
   end
 
+  def visualizacion_id
+    visualizacion.id
+  end
+
   def chat_id
     visualizacion.chat_id_del_usuario
   end
