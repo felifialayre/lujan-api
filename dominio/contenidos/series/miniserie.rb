@@ -23,6 +23,10 @@ class Miniserie < ContenidoConTemporadas
     :miniserie
   end
 
+  def miniserie?
+    true
+  end
+
   def agregar_capitulo(capitulo)
     validar_limite(cantidad_de_capitulos + 1)
     incorporar(TEMPORADA_UNICA, capitulo)

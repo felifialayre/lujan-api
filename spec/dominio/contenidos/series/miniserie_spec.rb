@@ -68,4 +68,10 @@ describe Miniserie do
     expect(detalle.tipo).to eq :miniserie
     expect(detalle.datos.map(&:nombre)).to eq %w[director idioma_original temporadas episodios]
   end
+
+  it 'deberia saber que es una miniserie' do
+    miniserie = described_class.new('Gambito de dama', 'min-001', '2020', 'Drama', capitulos(1))
+
+    expect(miniserie.miniserie?).to be true
+  end
 end
