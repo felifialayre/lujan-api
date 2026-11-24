@@ -42,7 +42,10 @@ class Catalogo
   end
 
   def serie_con_identificador(identificador)
-    @series.serie_con_identificador(identificador) || raise(SerieInexistente)
+    serie = @series.serie_con_identificador(identificador)
+    raise SerieInexistente if serie.nil? || serie.miniserie?
+
+    serie
   end
 
   def miniserie_con_identificador(identificador)

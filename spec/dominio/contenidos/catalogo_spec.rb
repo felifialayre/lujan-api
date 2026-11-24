@@ -88,6 +88,15 @@ describe Catalogo do
       .to raise_error MiniserieInexistente
   end
 
+  it 'no deberia encontrar una serie cuando el identificador es de una miniserie' do
+    miniserie = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama', [])
+    allow(repositorio_series).to receive(:buscar_con_identificador)
+      .with('min-001').and_return(miniserie)
+
+    expect { catalogo.serie_con_identificador('min-001') }
+      .to raise_error SerieInexistente
+  end
+
   it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
     capitulo_viejo = Capitulo.new('dark-t1-c1', 'Capitulo 1')
     serie = Serie.new('Dark', 'dark', '2017', 'Misterio', [Temporada.new(1, [capitulo_viejo])])
