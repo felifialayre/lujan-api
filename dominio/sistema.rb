@@ -65,8 +65,8 @@ class Sistema
     @catalogo.registrar_miniserie(datos)
   end
 
-  def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
-    @catalogo.agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
+  def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
+    @catalogo.agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
   end
 
   def registrar_visualizacion(email, identificador)

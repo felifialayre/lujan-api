@@ -135,7 +135,7 @@ describe Catalogo do
       serie_guardada.capitulos.each { |uno| fechas_guardadas[uno.identificador] = uno.created_on }
     end
 
-    catalogo.agregar_capitulo('dark', 1, DatosDeCapitulo.new('dark-t1-c2', 'Capitulo 2'))
+    catalogo.agregar_capitulo_a_serie('dark', 1, DatosDeCapitulo.new('dark-t1-c2', 'Capitulo 2'))
 
     expect(fechas_guardadas).to eq('dark' => Date.new(2026, 10, 1),
                                    'dark-t1-c1' => Date.new(2026, 10, 1),

@@ -408,8 +408,9 @@ end
 post '/series/:identificador_serie/temporadas/:numero/capitulos' do
   logger.debug("POST #{request.path_info}: #{@params}")
   begin
-    capitulo = sistema.agregar_capitulo(params[:identificador_serie], params[:numero].to_i,
-                                        DatosDeCapitulo.desde_hash(@params))
+    capitulo = sistema.agregar_capitulo_a_serie(params[:identificador_serie],
+                                                params[:numero].to_i,
+                                                DatosDeCapitulo.desde_hash(@params))
     status 201
     json(capitulo_a_json(capitulo))
   rescue SerieInexistente => e

@@ -33,7 +33,7 @@ class Catalogo
     registrar(Miniserie.desde_datos(datos))
   end
 
-  def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)
+  def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
     serie = serie_con_identificador(identificador_serie)
     capitulo = capitulo_disponible(datos_de_capitulo)
     serie.agregar_capitulo_en_temporada(numero_temporada, capitulo)

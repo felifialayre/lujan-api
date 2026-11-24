@@ -323,7 +323,7 @@ describe Sistema do
     allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
     allow(repositorio_series).to receive(:save) { |una_serie| una_serie }
 
-    sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-012-02', 'Capitulo 2'))
+    sistema.agregar_capitulo_a_serie('ser-012', 1, DatosDeCapitulo.new('cap-012-02', 'Capitulo 2'))
 
     expect(serie.temporadas.first.capitulos.map(&:identificador))
       .to eq %w[cap-012-01 cap-012-02]
@@ -341,7 +341,8 @@ describe Sistema do
     allow(repositorio_series).to receive(:save)
 
     expect do
-      sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('cap-compartido', 'Capitulo 2'))
+      datos = DatosDeCapitulo.new('cap-compartido', 'Capitulo 2')
+      sistema.agregar_capitulo_a_serie('ser-012', 1, datos)
     end.to raise_error CapituloRepetido
     expect(repositorio_series).not_to have_received(:save)
   end
@@ -357,7 +358,7 @@ describe Sistema do
     allow(repositorio_series).to receive(:save)
 
     expect do
-      sistema.agregar_capitulo('ser-012', 1, DatosDeCapitulo.new('nf-0001', 'Capitulo 2'))
+      sistema.agregar_capitulo_a_serie('ser-012', 1, DatosDeCapitulo.new('nf-0001', 'Capitulo 2'))
     end.to raise_error CapituloRepetido
     expect(repositorio_series).not_to have_received(:save)
   end
@@ -368,7 +369,8 @@ describe Sistema do
     allow(repositorio_series).to receive(:save)
 
     expect do
-      sistema.agregar_capitulo('ser-inexistente', 1, DatosDeCapitulo.new('cap-999-01', 'Cap 1'))
+      datos = DatosDeCapitulo.new('cap-999-01', 'Cap 1')
+      sistema.agregar_capitulo_a_serie('ser-inexistente', 1, datos)
     end.to raise_error SerieInexistente
     expect(repositorio_series).not_to have_received(:save)
   end
