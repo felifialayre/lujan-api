@@ -5,8 +5,8 @@ def agregar_temporada(numero, cantidad_de_capitulos)
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end
 
-def esperar_tipo(tipo)
-  serie = RepositorioSeries.new.buscar_con_identificador(@identificador_serie)
+def esperar_tipo(identificador, tipo)
+  serie = RepositorioSeries.new.buscar_con_identificador(identificador)
   expect(serie.tipo.to_s).to eq tipo
 end
 
@@ -17,7 +17,7 @@ Dado('una serie con identificador {string}, título {string}, año {string} y g�
              temporadas: [] }
 end
 
-Dado('con la temporada {int}, que tiene {int} capítulos') do |numero, cantidad_de_capitulos|
+Dado('con la temporada {int}, que tiene {int} capítulo/capítulos') do |numero, cantidad_de_capitulos|
   agregar_temporada(numero, cantidad_de_capitulos)
 end
 
@@ -30,7 +30,11 @@ Entonces('el alta de la serie se da exitosamente') do
 end
 
 Entonces('se identifica como {string}') do |tipo|
-  esperar_tipo(tipo)
+  esperar_tipo(@identificador_serie, tipo)
+end
+
+Entonces('la serie {string} se identifica como {string}') do |identificador, tipo|
+  esperar_tipo(identificador, tipo)
 end
 
 Dado('sin el campo {string}') do |campo|
@@ -121,7 +125,7 @@ Cuando('agrego a la serie {string} el capítulo {string} en la temporada {int}')
   agregar_capitulo(identificador_serie, identificador_capitulo, numero)
 end
 
-Cuando('agrego a la serie {string} un capitulo nuevo en la temporada {int}') do
+Cuando('agrego a la serie {string} un capítulo nuevo en la temporada {int}') do
 |identificador_serie, numero|
   agregar_capitulo(identificador_serie, "#{identificador_serie}-nuevo", numero)
 end
