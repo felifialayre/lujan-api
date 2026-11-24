@@ -6,7 +6,6 @@ Característica: US31 - Rechazar miniseries que superen su límite
 
   Regla: Una miniserie tiene una sola temporada y 8 capítulos como máximo
 
-    @wip
     Escenario: RM1 - Una miniserie con 1 capítulo se da de alta
       Dado una miniserie con identificador "min-001", título "Gambito de dama", año "2020" y género "Drama"
       Y con 1 capítulo
