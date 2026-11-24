@@ -125,7 +125,7 @@ Característica: US17 - Likes y dislikes semanales
   Regla: Una miniserie sigue la misma regla que una serie
 
     Escenario: LD13 - Una miniserie sigue la misma regla que una serie
-      Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1
+      Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos
       Y que hoy es "2026-10-18"
       Y que el cliente "juan@gmail.com" calificó con 1 el capítulo 1 de "min-001"
       Y que hoy es "2026-11-17"

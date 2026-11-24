@@ -20,7 +20,7 @@ Característica: US15 - Agregar a mi lista
       Entonces "ser-001" se agrega a mi lista
 
     Escenario: ML3 - Agrego una miniserie a mi lista
-      Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1
+      Dado que existe la miniserie con identificador "min-001" que tiene 8 capítulos
       Cuando agrego "min-001" a mi lista
       Entonces "min-001" se agrega a mi lista
 

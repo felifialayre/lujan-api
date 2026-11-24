@@ -19,7 +19,7 @@ Característica: US16 - Ver mi lista
     Escenario: VL2 - En mi lista veo películas, series y miniseries
       Dado que existe la película con identificador "pel-001"
       Y que existe la serie con identificador "ser-001" que tiene 9 capítulos en la temporada 1
-      Y que existe la miniserie con identificador "min-001" que tiene 8 capítulos en la temporada 1
+      Y que existe la miniserie con identificador "min-001" que tiene 8 capítulos
       Y que "pel-001" ya está en mi lista
       Y que "ser-001" ya está en mi lista
       Y que "min-001" ya está en mi lista

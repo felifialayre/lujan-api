@@ -43,6 +43,16 @@ def alta_de_serie(titulo, genero, fecha, cantidad_de_temporadas, capitulos_por_t
   end
 end
 
+def alta_de_miniserie(titulo, genero, fecha, cantidad_de_capitulos)
+  identificador = identificador_de(titulo)
+  cargado_el(fecha) do
+    post_json '/miniseries', { identificador: identificador, titulo: titulo, anio: '2020',
+                               genero: genero,
+                               capitulos: capitulos_de(identificador, 1, cantidad_de_capitulos) }
+    expect(last_response.status).to eq 201
+  end
+end
+
 def agregar_capitulo_a(titulo, identificador_capitulo, numero_de_temporada, fecha)
   ruta = "/series/#{identificador_de(titulo)}/temporadas/#{numero_de_temporada}/capitulos"
   cargado_el(fecha) do
@@ -69,6 +79,11 @@ end
 
 Dado('existe la serie {string} de género {string} cargada el {string} con {int} temporada/temporadas de {int} capítulos') do |titulo, genero, fecha, temporadas, capitulos|
   alta_de_serie(titulo, genero, fecha, temporadas, capitulos)
+end
+
+Dado('existe la miniserie {string} de género {string} cargada el {string} con {int} capítulos') do
+|titulo, genero, fecha, capitulos|
+  alta_de_miniserie(titulo, genero, fecha, capitulos)
 end
 
 Dado('se le agregó a la serie {string} el capítulo {string} en la temporada {int} el {string}') do |titulo, identificador, temporada, fecha|

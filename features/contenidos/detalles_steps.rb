@@ -28,7 +28,7 @@ Dado('que existe la serie {string} de género {string}') do |titulo, genero|
 end
 
 Dado('que existe la miniserie {string} de género {string}') do |titulo, genero|
-  alta_de_contenido(titulo, genero, 1, 7)
+  alta_de_miniserie(titulo, genero, @proveedor_de_fecha.hoy.to_s, 7)
 end
 
 Dado('que OMDB tiene para {string} el director {string}, el idioma original {string} y la duración {string}') do |titulo, director, idioma, duracion|
