@@ -3,6 +3,7 @@ require_relative 'peliculas/peliculas'
 require_relative 'peliculas/resultado_lote'
 require_relative 'series/series'
 require_relative 'series/serie'
+require_relative 'series/miniserie'
 require_relative 'series/capitulo'
 
 class Catalogo
@@ -26,6 +27,10 @@ class Catalogo
 
   def registrar_serie(datos)
     registrar(Serie.desde_datos(datos))
+  end
+
+  def registrar_miniserie(datos)
+    registrar(Miniserie.desde_datos(datos))
   end
 
   def agregar_capitulo(identificador_serie, numero_temporada, datos_de_capitulo)

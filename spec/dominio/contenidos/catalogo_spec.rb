@@ -3,11 +3,13 @@ require_relative '../../../dominio/contenidos/catalogo'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
 require_relative '../../../dominio/contenidos/series/serie'
+require_relative '../../../dominio/contenidos/series/miniserie'
 require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
 require_relative '../../../persistencia/repositorio_series'
 require_relative '../../../conectores/datos_de_pelicula'
 require_relative '../../../conectores/datos_de_serie'
+require_relative '../../../conectores/datos_de_miniserie'
 require_relative '../../../doubles/proveedor_de_fecha_fijo'
 
 describe Catalogo do
@@ -51,6 +53,21 @@ describe Catalogo do
     catalogo.registrar_serie(datos)
 
     expect(fechas_guardadas).to eq [Date.new(2026, 11, 10)] * 3
+  end
+
+  it 'deberia guardar la miniserie registrada con la fecha de carga de hoy' do
+    allow(repositorio_peliculas).to receive(:buscar_con_identificador).and_return(nil)
+    allow(repositorio_series).to receive_messages(buscar_con_identificador: nil,
+                                                  buscar_capitulo_con_identificador: nil)
+    guardada = nil
+    allow(repositorio_series).to receive(:save) { |miniserie| guardada = miniserie }
+    capitulos = [DatosDeCapitulo.new('min-001-c1', 'Aperturas')]
+    datos = DatosDeMiniserie.new('Gambito de dama', 'min-001', '2020', 'Drama', capitulos)
+
+    catalogo.registrar_miniserie(datos)
+
+    expect(guardada).to be_a Miniserie
+    expect(guardada.created_on).to eq Date.new(2026, 11, 10)
   end
 
   it 'deberia guardar el capitulo agregado con la fecha de hoy sin cambiar la de la serie' do
