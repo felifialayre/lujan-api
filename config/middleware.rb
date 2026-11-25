@@ -23,7 +23,8 @@ class LogMiddleware
   private
 
   def registrar_request(request)
-    @logger.info("request: #{request.request_method} #{request.fullpath}")
+    linea = "request: #{request.request_method} #{request.fullpath} #{request.body&.read}"
+    @logger.info(linea.strip)
   end
 
   def contenido_de(body)
