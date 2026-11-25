@@ -15,7 +15,9 @@ class NotificadorTelegram < Notificador
     @token = token
     @url_base = url_base
     @conexion = Faraday.new do |faraday|
-      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info
+      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info do |log|
+        log.filter(%r{(/bot)[^/]+}, '\1[FILTRADO]')
+      end
     end
   end
 

@@ -80,4 +80,14 @@ describe NotificadorTelegram do
 
     expect(log.string).to include('response: {"ok":true}')
   end
+
+  it 'deberia registrar el pedido a Telegram sin mostrar el token' do
+    log = StringIO.new
+    stub_request(:post, url_send_message).to_return(status: 200, body: { ok: true }.to_json)
+
+    described_class.new(token, logger: Logger.new(log)).pedir_calificacion(pedido)
+
+    expect(log.string).to include('/bot[FILTRADO]/sendMessage')
+    expect(log.string).not_to include(token)
+  end
 end
