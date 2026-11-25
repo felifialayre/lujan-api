@@ -92,9 +92,13 @@ def rechazo_a_json(rechazo)
   { posicion: rechazo.posicion, identificador: rechazo.identificador, motivo: rechazo.motivo }
 end
 
+def pelicula_registrada_a_json(pelicula)
+  { id_contenido_visualizable: pelicula.identificador }
+end
+
 def resultado_a_json(resultado)
   { procesadas: resultado.aceptadas.size,
-    registradas: resultado.aceptadas.map(&:identificador),
+    registradas: resultado.aceptadas.map { |pelicula| pelicula_registrada_a_json(pelicula) },
     rechazadas: resultado.rechazadas.map { |rechazo| rechazo_a_json(rechazo) } }
 end
 
