@@ -25,7 +25,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Y la respuesta no informa el campo "id"
 
   Regla: El identificador de una serie se llama id_contenido y el de sus capítulos id_visualizable
-    @wip
+
     Escenario: NI4 - Alta de serie
       Cuando envío la serie "Dark" con id_contenido "dark" y una temporada 1 con el capítulo con id_visualizable "dark-1x01"
       Entonces el alta se da exitosamente
