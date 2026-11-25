@@ -437,4 +437,10 @@ describe Sistema do
 
     expect(sistema.buscar_contenidos(123, 'matrix')).to eq [matrix]
   end
+
+  it 'deberia rechazar la busqueda de un cliente no registrado' do
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(999).and_return(nil)
+
+    expect { sistema.buscar_contenidos(999, 'matrix') }.to raise_error(UsuarioNoRegistrado)
+  end
 end
