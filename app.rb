@@ -108,7 +108,7 @@ def usuario_a_json(usuario)
 end
 
 def pelicula_a_json(pelicula)
-  { id: pelicula.id, id_contenido_visualizable: pelicula.identificador, titulo: pelicula.titulo,
+  { id_contenido_visualizable: pelicula.identificador, titulo: pelicula.titulo,
     anio: pelicula.anio, genero: pelicula.genero }
 end
 
