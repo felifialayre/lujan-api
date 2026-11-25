@@ -14,7 +14,7 @@ Cuando('el cliente busca el título {string}') do |titulo|
   get "/contenidos?titulo=#{CGI.escape(titulo)}&chat_id=#{CHAT_ID_DE_PRUEBA}"
 end
 
-Entonces('se le muestra {int} resultado') do |cantidad|
+Entonces('se le muestra/muestran {int} resultado/resultados') do |cantidad|
   expect(last_response.status).to eq 200
   expect(resultados.size).to eq cantidad
 end
@@ -24,4 +24,8 @@ Entonces('se le muestra el resultado {string} de tipo {string} y género {string
   expect(resultado_mostrado).not_to be_nil
   expect(resultado_mostrado['tipo']).to eq tipo
   expect(resultado_mostrado['genero']).to eq genero
+end
+
+Entonces('no se le muestra el resultado {string}') do |titulo|
+  expect(resultados.map { |contenido| contenido['titulo'] }).not_to include titulo
 end
