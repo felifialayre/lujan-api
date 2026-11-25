@@ -41,4 +41,9 @@ describe Busqueda do
 
     expect(busqueda.encuentra?(matrix)).to be true
   end
+
+  it 'deberia rechazar una busqueda sin titulo' do
+    expect { described_class.new('') }.to raise_error TituloDeBusquedaFaltante
+    expect { described_class.new(nil) }.to raise_error TituloDeBusquedaFaltante
+  end
 end

@@ -60,6 +60,12 @@ class ContenidoInexistente < ContenidoInvalido
   end
 end
 
+class TituloDeBusquedaFaltante < ContenidoInvalido
+  def motivo
+    'titulo_faltante'
+  end
+end
+
 class SerieInexistente < ContenidoInvalido
   def motivo
     'serie_inexistente'
