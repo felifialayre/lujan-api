@@ -18,9 +18,9 @@ describe DatosDeSerie do
   end
 
   it 'deberia construirse desde el hash del request con sus temporadas' do
-    hash = { titulo: 'Dark', identificador: 'ser-001', anio: '2017', genero: 'Misterio',
+    hash = { titulo: 'Dark', id_contenido: 'ser-001', anio: '2017', genero: 'Misterio',
              temporadas: [{ numero: 1,
-                            capitulos: [{ identificador: 'cap-001', titulo: 'Secretos' }] }] }
+                            capitulos: [{ id_visualizable: 'cap-001', titulo: 'Secretos' }] }] }
 
     datos = described_class.desde_hash(hash)
 

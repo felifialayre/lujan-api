@@ -1,6 +1,6 @@
 def agregar_temporada(numero, cantidad_de_capitulos)
   capitulos = (1..cantidad_de_capitulos).map do |orden|
-    { identificador: "#{@identificador_serie}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
+    { id_visualizable: "#{@identificador_serie}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
   end
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end
@@ -13,7 +13,7 @@ end
 Dado('una serie con identificador {string}, título {string}, año {string} y género {string}') do
 |identificador, titulo, anio, genero|
   @identificador_serie = identificador
-  @serie = { identificador: identificador, titulo: titulo, anio: anio, genero: genero,
+  @serie = { id_contenido: identificador, titulo: titulo, anio: anio, genero: genero,
              temporadas: [] }
 end
 
@@ -56,7 +56,7 @@ end
 
 Dado('que existe la serie con identificador {string}, título {string}, año {string} y género {string}') do
 |identificador, titulo, anio, genero|
-  post_json '/series', { identificador: identificador, titulo: titulo, anio: anio,
+  post_json '/series', { id_contenido: identificador, titulo: titulo, anio: anio,
                          genero: genero, temporadas: [] }
   expect(last_response.status).to eq 201
 end
@@ -64,9 +64,9 @@ end
 Dado('que existe la serie con identificador {string} que tiene {int} capítulos con identificador {string} en la temporada {int}') do
 |identificador, cantidad, identificador_capitulo, numero|
   capitulos = (1..cantidad).map do |orden|
-    { identificador: identificador_capitulo, titulo: "Capitulo #{orden}" }
+    { id_visualizable: identificador_capitulo, titulo: "Capitulo #{orden}" }
   end
-  post_json '/series', { identificador: identificador, titulo: 'Serie existente', anio: '2017',
+  post_json '/series', { id_contenido: identificador, titulo: 'Serie existente', anio: '2017',
                          genero: 'Misterio',
                          temporadas: [{ numero: numero, capitulos: capitulos }] }
   expect(last_response.status).to eq 201
@@ -75,7 +75,7 @@ end
 Dado('que existe la serie con identificador {string} que tiene {int} capítulos en la temporada {int}') do
 |identificador, cantidad, numero|
   @identificador_serie = identificador
-  @serie = { identificador: identificador, titulo: 'Serie existente', anio: '2017',
+  @serie = { id_contenido: identificador, titulo: 'Serie existente', anio: '2017',
              genero: 'Misterio', temporadas: [] }
   agregar_temporada(numero, cantidad)
   post_json '/series', @serie
@@ -85,14 +85,14 @@ end
 Dado('con la temporada {int}, que tiene {int} capítulos con identificador {string}') do
 |numero, cantidad, identificador_capitulo|
   capitulos = (1..cantidad).map do |orden|
-    { identificador: identificador_capitulo, titulo: "Capitulo #{orden}" }
+    { id_visualizable: identificador_capitulo, titulo: "Capitulo #{orden}" }
   end
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end
 
 Dado('con la temporada {int}, que tiene el capitulo con identificador {string}') do
 |numero, identificador_capitulo|
-  capitulos = [{ identificador: identificador_capitulo, titulo: 'Capitulo 1' }]
+  capitulos = [{ id_visualizable: identificador_capitulo, titulo: 'Capitulo 1' }]
   @serie[:temporadas] << { numero: numero, capitulos: capitulos }
 end
 
@@ -117,7 +117,7 @@ end
 def agregar_capitulo(identificador_serie, identificador_capitulo, numero)
   @identificador_capitulo = identificador_capitulo
   post_json "/series/#{identificador_serie}/temporadas/#{numero}/capitulos",
-            { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
+            { id_visualizable: identificador_capitulo, titulo: 'Capitulo nuevo' }
 end
 
 Cuando('agrego a la serie {string} el capítulo {string} en la temporada {int}') do

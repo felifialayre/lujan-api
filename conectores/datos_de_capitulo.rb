@@ -2,7 +2,7 @@ class DatosDeCapitulo
   attr_reader :identificador, :titulo
 
   def self.desde_hash(datos)
-    new(datos[:identificador], datos[:titulo])
+    new(datos[:id_visualizable], datos[:titulo])
   end
 
   def initialize(identificador, titulo)

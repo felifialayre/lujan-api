@@ -2,7 +2,7 @@ require_relative '../../dominio/contenidos/series/miniserie'
 
 def capitulos_de_la_miniserie(identificador, cantidad)
   (1..cantidad).map do |orden|
-    { identificador: "#{identificador}-t1-c#{orden}", titulo: "Capitulo #{orden}" }
+    { id_visualizable: "#{identificador}-t1-c#{orden}", titulo: "Capitulo #{orden}" }
   end
 end
 
@@ -48,7 +48,7 @@ end
 Cuando('agrego a la miniserie {string} un capítulo nuevo') do |identificador|
   @identificador_capitulo = "#{identificador}-t1-c-nuevo"
   post_json "/miniseries/#{identificador}/capitulos",
-            { identificador: @identificador_capitulo, titulo: 'Capitulo nuevo' }
+            { id_visualizable: @identificador_capitulo, titulo: 'Capitulo nuevo' }
 end
 
 Entonces('el agregado del capítulo falla por límite de miniserie superado') do

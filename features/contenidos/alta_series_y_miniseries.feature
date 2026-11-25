@@ -32,11 +32,11 @@ Característica: US05 - Alta de series y miniseries
       Y la cantidad de series dadas de alta es 0
 
       Ejemplos:
-        | campo         |
-        | titulo        |
-        | identificador |
-        | anio          |
-        | genero        |
+        | campo        |
+        | titulo       |
+        | id_contenido |
+        | anio         |
+        | genero       |
 
   Regla: Los identificadores son únicos por contenido y por capítulo
 

@@ -27,7 +27,7 @@ end
 
 def capitulos_de(identificador, numero, cantidad)
   (1..cantidad).map do |orden|
-    { identificador: "#{identificador}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
+    { id_visualizable: "#{identificador}-t#{numero}-c#{orden}", titulo: "Capitulo #{orden}" }
   end
 end
 
@@ -37,7 +37,7 @@ def alta_de_serie(titulo, genero, fecha, cantidad_de_temporadas, capitulos_por_t
     { numero: numero, capitulos: capitulos_de(identificador, numero, capitulos_por_temporada) }
   end
   cargado_el(fecha) do
-    post_json '/series', { identificador: identificador, titulo: titulo, anio: '2017',
+    post_json '/series', { id_contenido: identificador, titulo: titulo, anio: '2017',
                            genero: genero, temporadas: temporadas }
     expect(last_response.status).to eq 201
   end
@@ -56,7 +56,7 @@ end
 def agregar_capitulo_a(titulo, identificador_capitulo, numero_de_temporada, fecha)
   ruta = "/series/#{identificador_de(titulo)}/temporadas/#{numero_de_temporada}/capitulos"
   cargado_el(fecha) do
-    post_json ruta, { identificador: identificador_capitulo, titulo: 'Capitulo nuevo' }
+    post_json ruta, { id_visualizable: identificador_capitulo, titulo: 'Capitulo nuevo' }
     expect(last_response.status).to eq 201
   end
 end

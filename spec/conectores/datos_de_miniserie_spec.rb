@@ -17,7 +17,7 @@ describe DatosDeMiniserie do
 
   it 'deberia construirse desde el hash del request con sus capitulos' do
     hash = { titulo: 'Gambito de dama', identificador: 'min-001', anio: '2020', genero: 'Drama',
-             capitulos: [{ identificador: 'min-001-c1', titulo: 'Aperturas' }] }
+             capitulos: [{ id_visualizable: 'min-001-c1', titulo: 'Aperturas' }] }
 
     datos = described_class.desde_hash(hash)
 

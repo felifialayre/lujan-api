@@ -7,7 +7,7 @@ class DatosDeSerie
     datos_de_temporadas = datos[:temporadas].map do |datos_temporada|
       DatosDeTemporada.desde_hash(datos_temporada)
     end
-    new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero], datos_de_temporadas)
+    new(datos[:titulo], datos[:id_contenido], datos[:anio], datos[:genero], datos_de_temporadas)
   end
 
   def initialize(titulo, identificador, anio, genero, datos_de_temporadas)

@@ -14,8 +14,8 @@ describe DatosDeTemporada do
 
   it 'deberia construirse desde el hash del request con sus capitulos' do
     hash = { numero: 1,
-             capitulos: [{ identificador: 'cap-001', titulo: 'Secretos' },
-                         { identificador: 'cap-002', titulo: 'Mentiras' }] }
+             capitulos: [{ id_visualizable: 'cap-001', titulo: 'Secretos' },
+                         { id_visualizable: 'cap-002', titulo: 'Mentiras' }] }
 
     datos = described_class.desde_hash(hash)
 
