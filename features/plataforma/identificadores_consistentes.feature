@@ -31,7 +31,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Entonces el alta se da exitosamente
       Y la respuesta informa la serie con id_contenido "dark"
       Y la respuesta no informa el campo "id"
-    @wip
+
     Escenario: NI5 - Consulta de serie
       Dado que existe la serie con id_contenido "dark" con el capítulo con id_visualizable "dark-1x01" en la temporada 1
       Cuando consulto la serie con id_contenido "dark"

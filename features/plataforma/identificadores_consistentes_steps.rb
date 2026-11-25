@@ -69,15 +69,34 @@ def enviar(ruta, cuerpo)
   Faraday.post(ruta, cuerpo.to_json, { 'Content-Type' => 'application/json' })
 end
 
-Cuando('envío la serie {string} con id_contenido {string} y una temporada {int} con el capítulo con id_visualizable {string}') do
-|titulo, id_contenido, numero, id_visualizable|
+def serie_con_un_capitulo(titulo, id_contenido, numero, id_visualizable)
   capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => 'Secretos' }
   temporada = { 'numero' => numero, 'capitulos' => [capitulo] }
-  serie = { 'titulo' => titulo, 'id_contenido' => id_contenido, 'anio' => 2017,
-            'genero' => 'Misterio', 'temporadas' => [temporada] }
+  { 'titulo' => titulo, 'id_contenido' => id_contenido, 'anio' => 2017,
+    'genero' => 'Misterio', 'temporadas' => [temporada] }
+end
+
+Cuando('envío la serie {string} con id_contenido {string} y una temporada {int} con el capítulo con id_visualizable {string}') do
+|titulo, id_contenido, numero, id_visualizable|
+  serie = serie_con_un_capitulo(titulo, id_contenido, numero, id_visualizable)
   @response = enviar('/series', serie)
 end
 
 Entonces('la respuesta informa la serie con id_contenido {string}') do |id_contenido|
   expect(JSON.parse(@response.body)).to include('id_contenido' => id_contenido)
+end
+
+Dado('que existe la serie con id_contenido {string} con el capítulo con id_visualizable {string} en la temporada {int}') do
+|id_contenido, id_visualizable, numero|
+  serie = serie_con_un_capitulo('Dark', id_contenido, numero, id_visualizable)
+  expect(enviar('/series', serie).status).to eq 201
+end
+
+Cuando('consulto la serie con id_contenido {string}') do |id_contenido|
+  @response = Faraday.get("/series/#{id_contenido}")
+end
+
+Entonces('la temporada {int} informa el capítulo con id_visualizable {string}') do |numero, id_visualizable|
+  temporada = JSON.parse(@response.body)['temporadas'].find { |una| una['numero'] == numero }
+  expect(temporada['capitulos']).to include(a_hash_including('id_visualizable' => id_visualizable))
 end
