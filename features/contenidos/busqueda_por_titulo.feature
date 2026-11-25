@@ -13,7 +13,6 @@ Característica: US09 - Buscar por título
       Entonces se le muestra 1 resultado
       Y se le muestra el resultado "Matrix" de tipo "Película" y género "Ciencia ficción"
 
-    @wip
     Escenario: BT2 - Busco una serie por su título y la plataforma me responde que la tiene
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la serie "Dark" de género "Misterio"
