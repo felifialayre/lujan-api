@@ -1813,7 +1813,7 @@
             "Response200Calificacion": {
                 "type": "object",
                 "properties": {
-                    "id": {
+                    "id_visualizacion": {
                         "type": "integer",
                         "example": 1
                     },
