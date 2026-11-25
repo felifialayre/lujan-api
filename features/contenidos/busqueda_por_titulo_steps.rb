@@ -38,3 +38,12 @@ end
 Entonces('no se le muestran resultados') do
   expect(resultados).to be_empty
 end
+
+Cuando('el cliente busca sin indicar un título') do
+  get "/contenidos?chat_id=#{CHAT_ID_DE_PRUEBA}"
+end
+
+Entonces('se rechaza la búsqueda') do
+  expect(last_response.status).to eq 400
+  expect(JSON.parse(last_response.body)['motivo']).to eq 'titulo_faltante'
+end
