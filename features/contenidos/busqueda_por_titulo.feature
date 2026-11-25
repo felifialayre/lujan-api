@@ -53,7 +53,6 @@ Característica: US09 - Buscar por título
 
   Regla: Si el título coincide con varios contenidos, se muestran todos
 
-    @wip
     Escenario: BT6 - Busco un título que coincide con varios contenidos y la plataforma me responde con todos
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
