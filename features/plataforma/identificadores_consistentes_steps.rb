@@ -221,3 +221,72 @@ end
 Entonces('las novedades incluyen los id_contenido {string}, {string} y {string}') do |*ids_contenido|
   expect(novedades.map { |novedad| novedad['id_contenido'] }).to include(*ids_contenido)
 end
+
+Dado('que el cliente con mail {string} calificó con {int} el contenido con id_contenido {string}') do
+|email, nota, id_contenido|
+  calificar_contenido(email, id_contenido, nota)
+end
+
+Entonces('el informe contiene un registro con id_contenido {string} con {int} like(s), {int} dislike(s) y {int} neutral(es)') do
+|id_contenido, likes, dislikes, neutrales|
+  expect(registros).to include({ 'id_contenido' => id_contenido, 'likes' => likes,
+                                 'dislikes' => dislikes, 'neutral' => neutrales })
+end
+
+Entonces('ningún registro informa el campo {string}') do |campo|
+  registros.each do |registro|
+    expect(registro).not_to include(campo)
+  end
+end
+
+def ids_de_contenido(contenidos)
+  contenidos.map { |contenido| contenido['id_contenido'] }
+end
+
+Cuando('el cliente con mail {string} agrega a su lista el id_contenido {string}') do |email, id_contenido|
+  @chat_id_de_la_lista = chat_id_del_cliente(email)
+  post_json "/usuarios/#{@chat_id_de_la_lista}/lista", { id_contenido: id_contenido }
+end
+
+Entonces('se agrega a su lista') do
+  expect(last_response.status).to eq 201
+end
+
+Entonces('su lista informa el contenido con id_contenido {string}') do |id_contenido|
+  get "/usuarios/#{@chat_id_de_la_lista}/lista"
+  contenidos = JSON.parse(last_response.body)['contenidos']
+  expect(ids_de_contenido(contenidos)).to include id_contenido
+end
+
+Cuando('el cliente con mail {string} pide sugerencias') do |email|
+  get "/sugerencias?chat_id=#{chat_id_del_cliente(email)}"
+end
+
+Entonces('cada sugerencia se informa con su id_contenido') do
+  sugerencias = JSON.parse(last_response.body)['sugerencias']
+  expect(sugerencias).not_to be_empty
+  expect(sugerencias).to all(include('id_contenido'))
+end
+
+Entonces('las sugerencias incluyen el id_contenido {string}') do |id_contenido|
+  sugerencias = JSON.parse(last_response.body)['sugerencias']
+  expect(ids_de_contenido(sugerencias)).to include id_contenido
+end
+
+Cuando('consulto el detalle del contenido con id_contenido {string}') do |id_contenido|
+  get "/contenidos/#{id_contenido}"
+end
+
+Entonces('el detalle informa el contenido con id_contenido {string}') do |id_contenido|
+  expect(last_response.status).to eq 200
+  expect(JSON.parse(last_response.body)).to include('id_contenido' => id_contenido)
+end
+
+Cuando('se registra el cliente con mail {string} y chat_id {int}') do |email, chat_id|
+  @response = enviar('/usuarios', { 'email' => email, 'chat_id' => chat_id })
+end
+
+Entonces('la respuesta informa el usuario con su id_usuario') do
+  expect(@response.status).to eq 201
+  expect(JSON.parse(@response.body)['id_usuario']).to be_a(Integer)
+end

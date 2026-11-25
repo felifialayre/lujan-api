@@ -112,7 +112,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
     Escenario: NI14 - Likes semanales
       Dado que hoy es "2026-11-17"
       Y que el cliente con mail "juan@gmail.com" está registrado
-      Y existe la película con id_contenido_visualizable "matrix"
+      Y que existe la película con id_contenido_visualizable "matrix"
       Y que el cliente con mail "juan@gmail.com" calificó con 4 el contenido con id_contenido "matrix"
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe contiene un registro con id_contenido "matrix" con 1 like, 0 dislikes y 0 neutrales
@@ -120,14 +120,14 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
     @wip
     Escenario: NI15 - Agregar a mi lista
       Dado que el cliente con mail "juan@gmail.com" está registrado
-      Y existe la película con id_contenido_visualizable "matrix"
+      Y que existe la película con id_contenido_visualizable "matrix"
       Cuando el cliente con mail "juan@gmail.com" agrega a su lista el id_contenido "matrix"
       Entonces se agrega a su lista
       Y su lista informa el contenido con id_contenido "matrix"
     @wip
     Escenario: NI16 - Sugerencias
       Dado que el cliente con mail "juan@gmail.com" está registrado
-      Y existe la película con id_contenido_visualizable "matrix"
+      Y que existe la película con id_contenido_visualizable "matrix"
       Cuando el cliente con mail "juan@gmail.com" pide sugerencias
       Entonces cada sugerencia se informa con su id_contenido
       Y las sugerencias incluyen el id_contenido "matrix"
