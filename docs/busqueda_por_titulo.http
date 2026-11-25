@@ -1,49 +1,46 @@
 # Como probar US09 - Buscar por titulo
 #
-# El cliente le pregunta a la plataforma si tiene un contenido ("tienen
-# Matrix?") y se le muestran todos los que coinciden, con su titulo, tipo
-# ("Pelicula", "Serie" o "Miniserie") y genero.
-#
-# Reglas de la busqueda
-#    - Coincide con una PARTE del titulo: "matr" encuentra "Matrix".
-#    - No distingue mayusculas ni tildes: "matrix", "MATRIX" y "Matrix"
-#      encuentran "Matrix"; "amelie" encuentra "Amelie".
-#    - Si coincide con varios contenidos, se devuelven TODOS.
-#    - Busca peliculas, series y miniseries. NO busca en los titulos de los
-#      capitulos, ni en el genero.
-#    - Si no encuentra nada, devuelve 200 con una lista vacia (NO un 404): la
-#      busqueda salio bien y no hubo resultados. El aviso al cliente
-#      ("No tengo ese titulo") lo arma el bot.
-#    - Solo pueden buscar los clientes registrados.
-#
+# El cliente le pregunta al bot si tiene un contenido ("¿tienen Matrix?") y el
+# bot le muestra todos los que coinciden, cada uno con su titulo, tipo y
+# genero y los botones [ℹ️] y [➕]. Si no hay ninguno, le avisa que no lo
+# tiene. La busqueda no distingue mayusculas ni tildes, alcanza con una parte
+# del titulo y no busca en los titulos de los capitulos.
 # ------------------------------------------------------------------
 # COMO SE USA ESTE ARCHIVO
 #
-# Son todos requests a la API: no hace falta Telegram ni mover el "hoy". Cada
-# paso dice que tiene que responder. Correr de a un paso, en orden. El paso 1
-# vacia la base, asi que el archivo se puede correr tantas veces como quieras.
+# La prueba se hace desde TELEGRAM. Los requests de este archivo solo preparan
+# lo que no es parte de esta US: vacian la base y cargan tu usuario y los
+# contenidos. Los ultimos pasos son requests a la API para los casos que no se
+# pueden dar desde el bot.
 #
-# El chat_id de abajo puede ser cualquiera: lo unico que importa es que el
-# paso 2 registre ESE chat_id, porque la busqueda lo exige registrado.
+# Los pasos marcados [TELEGRAM] no tienen request: dicen que escribirle al bot
+# y que te tiene que responder. Estan escritos como comentario al principio
+# del bloque que sigue.
+#
+# Correr de a un paso, en orden. El paso 1 vacia la base, asi que el archivo
+# se puede correr tantas veces como quieras.
 # ------------------------------------------------------------------
 #
-# Lo que se carga (paso 1 al 5)
-#    Peliculas: "The Matrix", "Matrix Reloaded" y "Amelie" (con tilde).
-#    Serie: "Dark", con un capitulo titulado "Secretos".
-#    Miniserie: "Gambito de dama".
+# Antes de empezar, completar las variables de abajo
+#    - chatId: tu chat_id de Telegram. Para saber cual es:
+#        1. Mandale cualquier mensaje al bot. Te va a pedir tu mail.
+#        2. Dale tu mail. El bot crea el usuario con tu chat_id.
+#        3. Corre el ultimo paso de este archivo (listar los usuarios) y copia
+#           tu chat_id.
+#      El paso 1 BORRA los usuarios; el paso 2 vuelve a crear el tuyo con ese
+#      chat_id, asi el bot te sigue reconociendo sin registrarte de nuevo.
+#    - email: tu mail, el mismo que le diste al bot.
 #
-# A tener en cuenta
-#    - El titulo viaja en la URL, asi que los espacios y las tildes van
-#      escapados: "Gambito de dama" es "Gambito%20de%20dama" y "Matrix" con
-#      tilde es "M%C3%A1trix". Sin escapar, la URL no se puede ni formar.
-#    - El orden de los contenidos NO esta garantizado: los pasos que esperan
-#      dos resultados pueden devolverlos en cualquier orden.
+# Lo que se arma
+#    Hoy se cargan las peliculas "Matrix", "Matrix Reloaded" y "Amélie", la
+#    serie "Dark" (con un capitulo titulado "Secretos") y la miniserie
+#    "Gambito de dama".
 
-# Para probar contra el ambiente de test, comentar la de abajo y descomentar esta:
-# @urlBase = https://api.9521.com.ar/lujan-test
-@urlBase = http://localhost:3000
-@chatId = 44444444
-@email = felipe@gmail.com
+# Para probar contra el ambiente local, comentar la de abajo y descomentar esta:
+# @urlBase = http://localhost:3000
+@urlBase = https://api.9521.com.ar/lujan-test
+@chatId = 123456789
+@email = tu_mail@test.com
 
 ###
 # 1. Vaciar la base
@@ -60,13 +57,13 @@ Content-Type: application/json
 }
 
 ###
-# 3. Cargar las peliculas "The Matrix", "Matrix Reloaded" y "Amelie"
+# 3. Cargar las peliculas "Matrix", "Matrix Reloaded" y "Amélie"
 POST {{urlBase}}/peliculas
 Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "The Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
     { "titulo": "Matrix Reloaded", "id_contenido_visualizable": "matrix-reloaded", "anio": 2003, "genero": "Ciencia ficción" },
     { "titulo": "Amélie", "id_contenido_visualizable": "amelie", "anio": 2001, "genero": "Comedia" }
   ]
@@ -83,12 +80,7 @@ Content-Type: application/json
   "anio": "2017",
   "genero": "Misterio",
   "temporadas": [
-    {
-      "numero": 1,
-      "capitulos": [
-        { "id_visualizable": "dark-t1-c1", "titulo": "Secretos" }
-      ]
-    }
+    { "numero": 1, "capitulos": [{ "id_visualizable": "dark-t1-c1", "titulo": "Secretos" }] }
   ]
 }
 
@@ -102,93 +94,90 @@ Content-Type: application/json
   "titulo": "Gambito de dama",
   "anio": "2020",
   "genero": "Drama",
-  "capitulos": [
-    { "id_visualizable": "gambito-t1-c1", "titulo": "Aperturas" }
-  ]
+  "capitulos": [{ "id_visualizable": "gambito-c1", "titulo": "Aperturas" }]
 }
 
 ###
-# 6. BT1 - Buscar una pelicula por su titulo
-#    200 con "The Matrix" y "Matrix Reloaded": las dos tienen "Matrix" en el
-#    titulo, y la regla es que se devuelven TODAS las coincidencias.
-GET {{urlBase}}/contenidos?titulo=Matrix&chat_id={{chatId}}
+# 6. [TELEGRAM] Busco una pelicula por su titulo (BT1)
+#    Escribile al bot "¿tienen Amélie?". Te tiene que responder:
+#        Esto es lo que encontré:
+#        🎬 Amélie
+#        Película - Comedia                         [ℹ️] [➕]
+#
+#    Busco una serie por su titulo (BT2)
+#    Escribile "¿tienen Dark?". Te tiene que responder:
+#        Esto es lo que encontré:
+#        📺 Dark
+#        Serie - Misterio                           [ℹ️] [➕]
+#
+#    Busco una miniserie por su titulo (BT3)
+#    Escribile "¿tienen Gambito de dama?". Te tiene que responder:
+#        Esto es lo que encontré:
+#        📺 Gambito de dama
+#        Miniserie - Drama                          [ℹ️] [➕]
+#
+#    Busco sin respetar mayusculas ni tildes (BT4)
+#    Escribile "¿tienen MATRIX RELOADED?". Te tiene que responder:
+#        Esto es lo que encontré:
+#        🎬 Matrix Reloaded
+#        Película - Ciencia ficción                 [ℹ️] [➕]
+#    Escribile "¿tienen amelie?". Te tiene que responder "Amélie", igual que
+#    en el BT1.
+#
+#    Busco una parte del titulo (BT5)
+#    Escribile "¿tienen gambi?". Te tiene que responder "Gambito de dama",
+#    igual que en el BT3.
+#
+#    Busco un titulo que coincide con varios contenidos (BT6)
+#    Escribile "¿tienen Matrix?". Te tiene que responder (el orden de las
+#    peliculas puede cambiar):
+#        Esto es lo que encontré:
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [ℹ️] [➕]
+#        🎬 Matrix Reloaded
+#        Película - Ciencia ficción                 [ℹ️] [➕]
+#    Toca el ➕ de "Matrix". Te tiene que responder:
+#        ¡Agregado a tu lista! ✅
+#
+#    Busco un titulo que no esta (BT7)
+#    Escribile "¿tienen Alien?". Te tiene que responder:
+#        No tengo ese título 😕
+#    Escribile "¿tienen Secretos?" (es el titulo de un capitulo de "Dark").
+#    Te tiene que responder lo mismo: los capitulos no se buscan.
+#
+# 7. Vaciar la base, para buscar como un cliente no registrado (paso 8)
+POST {{urlBase}}/reset
 
 ###
-# 7. BT2 - Buscar una serie por su titulo
-#    200 con "Dark", de tipo "Serie" y genero "Misterio".
-GET {{urlBase}}/contenidos?titulo=Dark&chat_id={{chatId}}
-
-###
-# 8. BT3 - Buscar una miniserie por su titulo
-#    200 con "Gambito de dama", de tipo "Miniserie" y genero "Drama".
-GET {{urlBase}}/contenidos?titulo=Gambito%20de%20dama&chat_id={{chatId}}
-
-###
-# 9. BT4 - Buscar sin respetar las mayusculas (todo en minuscula)
-#    200 con "The Matrix" y "Matrix Reloaded", igual que el paso 6.
-GET {{urlBase}}/contenidos?titulo=matrix&chat_id={{chatId}}
-
-###
-# 10. BT4 - Buscar sin respetar las mayusculas (todo en mayuscula)
-#     200 con "The Matrix" y "Matrix Reloaded".
-GET {{urlBase}}/contenidos?titulo=MATRIX&chat_id={{chatId}}
-
-###
-# 11. BT4 - Buscar con una tilde que el titulo no tiene ("Mátrix")
-#     200 con "The Matrix" y "Matrix Reloaded". M%C3%A1trix es "Mátrix".
-GET {{urlBase}}/contenidos?titulo=M%C3%A1trix&chat_id={{chatId}}
-
-###
-# 12. Buscar sin la tilde que el titulo SI tiene ("Amelie" encuentra "Amélie")
-#     200 con "Amélie". Es la misma regla que el paso 11, al revés.
-GET {{urlBase}}/contenidos?titulo=amelie&chat_id={{chatId}}
-
-###
-# 13. BT5 - Buscar una parte del titulo
-#     200 con "The Matrix" y "Matrix Reloaded". No hace falta el titulo
-#     completo ni que empiece igual.
-GET {{urlBase}}/contenidos?titulo=matr&chat_id={{chatId}}
-
-###
-# 14. BT7 - Buscar un titulo que no esta
-#     200 con { "contenidos": [] }. NO es un 404.
-GET {{urlBase}}/contenidos?titulo=Alien&chat_id={{chatId}}
-
-###
-# 15. No se busca en los titulos de los capitulos
-#     200 con lista vacia, aunque "Secretos" sea el titulo del capitulo de
-#     "Dark" (paso 4). No devuelve ni el capitulo ni la serie.
-GET {{urlBase}}/contenidos?titulo=Secretos&chat_id={{chatId}}
-
-###
-# 16. Solo se busca en el titulo, no en el genero
-#     200 con lista vacia, aunque haya dos peliculas de "Ciencia ficción".
-GET {{urlBase}}/contenidos?titulo=Ciencia%20ficci%C3%B3n&chat_id={{chatId}}
-
-###
-# 17. BT9 - Buscar sin indicar un titulo
-#     400 con { "motivo": "titulo_faltante" }.
+# 8. [TELEGRAM] Un cliente no registrado busca un titulo (BT8)
+#    Escribile al bot "¿tienen Matrix?". Te tiene que responder con una
+#    presentacion y:
+#        Veo que aún no te registraste. Por favor antes de seguir, decime tu mail 👋 ✨
+#    Respondele con tu mail. Te tiene que responder:
+#        ¡Registrado exitosamente! ☺️ ¿Qué querés hacer hoy?
+#
+# ------------------------------------------------------------------
+# Casos que solo se ven por la API
+#
+# Desde el bot no se puede llegar a estos casos: el bot solo busca si la IA
+# saco un titulo, y siempre manda tu chat_id. Usan el usuario que creaste por
+# el bot en el paso 8.
+# ------------------------------------------------------------------
+#
+# 9. Buscar sin indicar un titulo. Tiene que responder 400 con:
+#        { "motivo": "titulo_faltante" }
 GET {{urlBase}}/contenidos?chat_id={{chatId}}
 
 ###
-# 18. BT9 - Buscar con el titulo vacio
-#     400 con { "motivo": "titulo_faltante" }. Un titulo de solo espacios
-#     (titulo=%20%20) da lo mismo.
+# 10. Buscar con el titulo vacio. Tiene que responder 400 con:
+#        { "motivo": "titulo_faltante" }
 GET {{urlBase}}/contenidos?titulo=&chat_id={{chatId}}
 
 ###
-# 19. El chat_id tiene que ser un numero entero
-#     400 con { "error": "El chat_id debe ser un número entero" }.
-#     Sin el parametro chat_id da lo mismo.
+# 11. Un chat_id que no es un numero. Tiene que responder 400 con:
+#        { "error": "El chat_id debe ser un número entero" }
 GET {{urlBase}}/contenidos?titulo=matrix&chat_id=hola
 
 ###
-# 20. BT8 - Un cliente no registrado busca un titulo
-#     404 con { "error": "El usuario no está registrado",
-#               "motivo": "usuario_no_registrado" }.
-#     El bot usa este 404 para pedirle al cliente que se registre.
-GET {{urlBase}}/contenidos?titulo=matrix&chat_id=999
-
-###
-# 21. Listar los usuarios (para copiar tu chat_id)
+# 12. Listar los usuarios (para copiar tu chat_id)
 GET {{urlBase}}/usuarios
