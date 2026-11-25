@@ -210,6 +210,15 @@ describe Catalogo do
     expect(catalogo.todas_las_series).to contain_exactly(dark)
   end
 
+  it 'deberia reunir las miniseries entre los contenidos' do
+    pelicula = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    gambito = Miniserie.new('Gambito de dama', 'min-001', '2020', 'Drama', [])
+    allow(repositorio_peliculas).to receive(:all).and_return([pelicula])
+    allow(repositorio_series).to receive(:all).and_return([gambito])
+
+    expect(catalogo.todos_los_contenidos).to contain_exactly(pelicula, gambito)
+  end
+
   describe 'buscando un contenido por su identificador' do
     it 'deberia encontrar una pelicula' do
       matrix = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
