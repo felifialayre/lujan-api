@@ -314,9 +314,9 @@ rescue UsuarioNoRegistrado => e
   json(error_con_motivo(e))
 end
 
-delete '/usuarios/:chat_id/lista/:identificador' do
+delete '/usuarios/:chat_id/lista/:id_contenido' do
   logger.debug("DELETE #{request.path_info}")
-  sistema.sacar_de_lista_de_cliente(entero(params, :chat_id), params[:identificador])
+  sistema.sacar_de_lista_de_cliente(entero(params, :chat_id), params[:id_contenido])
   status 204
 rescue UsuarioNoRegistrado => e
   status 404
@@ -380,10 +380,10 @@ post '/miniseries' do
   end
 end
 
-post '/miniseries/:identificador_miniserie/capitulos' do
+post '/miniseries/:id_contenido/capitulos' do
   logger.debug("POST #{request.path_info}: #{@params}")
   begin
-    capitulo = sistema.agregar_capitulo_a_miniserie(params[:identificador_miniserie],
+    capitulo = sistema.agregar_capitulo_a_miniserie(params[:id_contenido],
                                                     DatosDeCapitulo.desde_hash(@params))
     status 201
     json(capitulo_a_json(capitulo))
@@ -402,10 +402,10 @@ get '/miniseries' do
   json(sistema.miniseries.map { |miniserie| serie_con_tipo_a_json(miniserie) })
 end
 
-get '/miniseries/:identificador' do
+get '/miniseries/:id_contenido' do
   logger.debug("GET #{request.path_info}")
   begin
-    miniserie = sistema.buscar_miniserie_por_identificador(params[:identificador])
+    miniserie = sistema.buscar_miniserie_por_identificador(params[:id_contenido])
     status 200
     json(miniserie_con_capitulos_a_json(miniserie))
   rescue MiniserieInexistente => e
@@ -420,10 +420,10 @@ get '/series' do
   json(sistema.series.map { |serie| serie_con_tipo_a_json(serie) })
 end
 
-get '/series/:identificador' do
+get '/series/:id_contenido' do
   logger.debug("GET #{request.path_info}")
   begin
-    serie = sistema.buscar_serie_por_identificador(params[:identificador])
+    serie = sistema.buscar_serie_por_identificador(params[:id_contenido])
     status 200
     json(serie_con_temporadas_a_json(serie))
   rescue SerieInexistente => e
@@ -432,10 +432,10 @@ get '/series/:identificador' do
   end
 end
 
-post '/series/:identificador_serie/temporadas/:numero/capitulos' do
+post '/series/:id_contenido/temporadas/:numero/capitulos' do
   logger.debug("POST #{request.path_info}: #{@params}")
   begin
-    capitulo = sistema.agregar_capitulo_a_serie(params[:identificador_serie],
+    capitulo = sistema.agregar_capitulo_a_serie(params[:id_contenido],
                                                 params[:numero].to_i,
                                                 DatosDeCapitulo.desde_hash(@params))
     status 201
@@ -449,11 +449,11 @@ post '/series/:identificador_serie/temporadas/:numero/capitulos' do
   end
 end
 
-get '/contenidos/:identificador' do
+get '/contenidos/:id_contenido' do
   logger.debug("GET #{request.path_info}")
   begin
     status 200
-    json(detalle_a_json(sistema.detalles_de(params[:identificador])))
+    json(detalle_a_json(sistema.detalles_de(params[:id_contenido])))
   rescue ContenidoInexistente => e
     status 404
     json({ motivo: e.motivo })
@@ -499,10 +499,11 @@ post '/visualizaciones' do
   end
 end
 
-post '/visualizaciones/:id/calificacion' do
-  logger.debug("POST /visualizaciones/#{params[:id]}/calificacion: #{@params}")
+post '/visualizaciones/:id_visualizacion/calificacion' do
+  logger.debug("POST #{request.path_info}: #{@params}")
   begin
-    visualizacion = sistema.registrar_calificacion(params[:id].to_i, @params[:calificacion])
+    visualizacion = sistema.registrar_calificacion(params[:id_visualizacion].to_i,
+                                                   @params[:calificacion])
     status 200
     json({ id_visualizacion: visualizacion.id, calificacion: visualizacion.calificacion })
   rescue ObjectNotFound => e
@@ -520,10 +521,10 @@ get '/visualizaciones' do
   json(visualizaciones.map { |visualizacion| visualizacion_con_calificacion_a_json(visualizacion) })
 end
 
-get '/visualizaciones/:id' do
-  logger.debug("GET /visualizaciones/#{params[:id]}")
+get '/visualizaciones/:id_visualizacion' do
+  logger.debug("GET #{request.path_info}")
   begin
-    visualizacion = sistema.buscar_visualizacion(params[:id].to_i)
+    visualizacion = sistema.buscar_visualizacion(params[:id_visualizacion].to_i)
     status 200
     json(visualizacion_con_calificacion_a_json(visualizacion))
   rescue VisualizacionInexistente => e
