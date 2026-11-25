@@ -110,3 +110,19 @@ end
 Entonces('la respuesta informa el capítulo con id_visualizable {string}') do |id_visualizable|
   expect(JSON.parse(@response.body)).to include('id_visualizable' => id_visualizable)
 end
+
+def miniserie_con_un_capitulo(titulo, id_contenido, id_visualizable)
+  capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => '1:23:45' }
+  { 'titulo' => titulo, 'id_contenido' => id_contenido, 'anio' => 2019,
+    'genero' => 'Drama', 'capitulos' => [capitulo] }
+end
+
+Cuando('envío la miniserie {string} con id_contenido {string} y el capítulo con id_visualizable {string}') do
+|titulo, id_contenido, id_visualizable|
+  miniserie = miniserie_con_un_capitulo(titulo, id_contenido, id_visualizable)
+  @response = enviar('/miniseries', miniserie)
+end
+
+Entonces('la respuesta informa la miniserie con id_contenido {string}') do |id_contenido|
+  expect(JSON.parse(@response.body)).to include('id_contenido' => id_contenido)
+end
