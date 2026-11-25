@@ -29,3 +29,8 @@ end
 Entonces('no se le muestra el resultado {string}') do |titulo|
   expect(resultados.map { |contenido| contenido['titulo'] }).not_to include titulo
 end
+
+Entonces('se le informa que la plataforma no tiene ese título') do
+  expect(last_response.status).to eq 200
+  expect(resultados).to be_empty
+end
