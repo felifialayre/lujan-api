@@ -457,6 +457,9 @@ get '/contenidos' do
 rescue UsuarioNoRegistrado => e
   status 404
   json(error_con_motivo(e))
+rescue TituloDeBusquedaFaltante => e
+  status 400
+  json({ motivo: e.motivo })
 end
 
 get '/contenidos/:id_contenido' do
