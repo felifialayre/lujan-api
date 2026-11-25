@@ -44,7 +44,6 @@ Característica: US09 - Buscar por título
 
   Regla: Alcanza con una parte del título para encontrar el contenido
 
-    @wip
     Escenario: BT5 - Busco una parte del título y la plataforma me responde con el contenido
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
