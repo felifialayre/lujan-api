@@ -189,3 +189,35 @@ Entonces('la respuesta informa la calificación con el id_visualizacion de esa v
   calificacion = JSON.parse(@response.body)
   expect(calificacion).to include('id_visualizacion' => @visualizacion['id_visualizacion'])
 end
+
+def chat_id_del_cliente(email)
+  RepositorioUsuarios.new.buscar_con_email(email).chat_id
+end
+
+Dado('existe la película con id_contenido_visualizable {string} cargada el {string}') do
+|id_contenido_visualizable, fecha|
+  cargado_el(fecha) { registrar_pelicula(id_contenido_visualizable) }
+end
+
+Dado('existe la serie con id_contenido {string} cargada el {string}') do |id_contenido, fecha|
+  serie = serie_con_un_capitulo('Dark', id_contenido, 1, "#{id_contenido}-1x01")
+  cargado_el(fecha) { expect(enviar('/series', serie).status).to eq 201 }
+end
+
+Dado('existe la miniserie con id_contenido {string} cargada el {string}') do |id_contenido, fecha|
+  miniserie = miniserie_con_un_capitulo('Chernobyl', id_contenido, "#{id_contenido}-01")
+  cargado_el(fecha) { expect(enviar('/miniseries', miniserie).status).to eq 201 }
+end
+
+Cuando('el cliente con mail {string} consulta las novedades') do |email|
+  get "/novedades?chat_id=#{chat_id_del_cliente(email)}"
+end
+
+Entonces('cada novedad se informa con su id_contenido') do
+  expect(novedades).not_to be_empty
+  expect(novedades).to all(include('id_contenido'))
+end
+
+Entonces('las novedades incluyen los id_contenido {string}, {string} y {string}') do |*ids_contenido|
+  expect(novedades.map { |novedad| novedad['id_contenido'] }).to include(*ids_contenido)
+end
