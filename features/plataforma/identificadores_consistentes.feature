@@ -96,6 +96,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Dado que la plataforma informó que el cliente con mail "juan@gmail.com" visualizó el id_visualizable "matrix"
       Cuando el cliente califica con 4 esa visualización
       Entonces la respuesta informa la calificación con el id_visualizacion de esa visualización
+      Y la respuesta no informa el campo "id"
 
   Regla: Cuando puede ser una película, una serie o una miniserie, el identificador se llama id_contenido
 

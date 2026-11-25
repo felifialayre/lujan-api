@@ -5,7 +5,7 @@ end
 
 Entonces(/^se le asigna un id$/) do
   parsed_response = JSON.parse(@response.body)
-  id = parsed_response['id']
+  id = parsed_response['id_usuario']
   expect(id.to_i).to be_positive
 end
 

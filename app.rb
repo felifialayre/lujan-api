@@ -104,7 +104,7 @@ def resultado_a_json(resultado)
 end
 
 def usuario_a_json(usuario)
-  { id: usuario.id, email: usuario.email, chat_id: usuario.chat_id }
+  { id_usuario: usuario.id, email: usuario.email, chat_id: usuario.chat_id }
 end
 
 def pelicula_a_json(pelicula)

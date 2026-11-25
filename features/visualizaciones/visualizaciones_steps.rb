@@ -26,7 +26,7 @@ Entonces('la operación es exitosa') do
   visualizacion = JSON.parse(last_response.body)
   expect(visualizacion['id_visualizacion']).not_to be_nil
   expect(visualizacion.keys).to contain_exactly('id_visualizacion', 'usuario', 'visualizable')
-  expect(visualizacion['usuario']).to include('id', 'email', 'chat_id')
+  expect(visualizacion['usuario']).to include('id_usuario', 'email', 'chat_id')
   expect(visualizacion['visualizable'].keys).to contain_exactly('id_visualizable', 'titulo')
 end
 
