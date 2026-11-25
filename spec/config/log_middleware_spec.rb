@@ -15,4 +15,11 @@ describe LogMiddleware do
 
     expect(log.string).to include('response: 200 {"version":"1.1.0"}')
   end
+
+  it 'deberia cerrar el body de la respuesta de la app' do
+    body = Rack::BodyProxy.new(['{}']) {}
+    described_class.new(->(_env) { [200, {}, body] }, logger).call(Rack::MockRequest.env_for('/'))
+
+    expect(body).to be_closed
+  end
 end

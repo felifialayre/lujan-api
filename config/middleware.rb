@@ -25,5 +25,7 @@ class LogMiddleware
     partes = []
     body.each { |parte| partes << parte }
     partes.join
+  ensure
+    body.close if body.respond_to?(:close)
   end
 end
