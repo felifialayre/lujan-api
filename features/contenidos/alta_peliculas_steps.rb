@@ -68,7 +68,7 @@ Entonces('la película con identificador {string} está dada de alta') do |ident
   expect(response.status).to eq 200
 
   parsed_response = JSON.parse(response.body)
-  expect(parsed_response['identificador']).to eq identificador
+  expect(parsed_response['id_contenido_visualizable']).to eq identificador
 end
 
 Entonces('la cantidad de películas dadas de alta es {int}') do |cantidad|
