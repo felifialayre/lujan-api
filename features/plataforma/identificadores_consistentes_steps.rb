@@ -138,3 +138,9 @@ end
 Cuando('consulto la miniserie con id_contenido {string}') do |id_contenido|
   @response = Faraday.get("/miniseries/#{id_contenido}")
 end
+
+Cuando('agrego a la miniserie con id_contenido {string} el capítulo con id_visualizable {string}') do
+|id_contenido, id_visualizable|
+  capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => 'Please Remain Calm' }
+  @response = enviar("/miniseries/#{id_contenido}/capitulos", capitulo)
+end
