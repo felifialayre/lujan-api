@@ -86,7 +86,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
     Antecedentes:
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y que existe la película con id_contenido_visualizable "matrix"
-    @wip
+
     Escenario: NI11 - Visualización registrada
       Cuando la plataforma informa que el cliente con mail "juan@gmail.com" visualizó el id_visualizable "matrix"
       Entonces la respuesta informa la visualización con su id_visualizacion
