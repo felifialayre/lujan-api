@@ -61,15 +61,15 @@ Content-Type: application/json
 
 {
   "titulo": "Breaking Bad",
-  "identificador": "bb-{{sufijo}}",
+  "id_contenido": "bb-{{sufijo}}",
   "anio": 2008,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" },
-        { "identificador": "bb-s01e02-{{sufijo}}", "titulo": "Cat's in the Bag..." }
+        { "id_visualizable": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" },
+        { "id_visualizable": "bb-s01e02-{{sufijo}}", "titulo": "Cat's in the Bag..." }
       ]
     }
   ]
@@ -82,14 +82,14 @@ Content-Type: application/json
 
 {
   "titulo": "Breaking Bad (otra)",
-  "identificador": "bb-{{sufijo}}",
+  "id_contenido": "bb-{{sufijo}}",
   "anio": 2008,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "bb-otra-s01e01-{{sufijo}}", "titulo": "Pilot" }
+        { "id_visualizable": "bb-otra-s01e01-{{sufijo}}", "titulo": "Pilot" }
       ]
     }
   ]
@@ -101,14 +101,14 @@ POST {{urlBase}}/series
 Content-Type: application/json
 
 {
-  "identificador": "sin-titulo-{{sufijo}}",
+  "id_contenido": "sin-titulo-{{sufijo}}",
   "anio": 2010,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "sin-titulo-s01e01-{{sufijo}}", "titulo": "Capitulo 1" }
+        { "id_visualizable": "sin-titulo-s01e01-{{sufijo}}", "titulo": "Capitulo 1" }
       ]
     }
   ]
@@ -121,20 +121,20 @@ Content-Type: application/json
 
 {
   "titulo": "Dark",
-  "identificador": "dark-{{sufijo}}",
+  "id_contenido": "dark-{{sufijo}}",
   "anio": 2017,
   "genero": "Ciencia ficción",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-s01e01-{{sufijo}}", "titulo": "Secretos" }
+        { "id_visualizable": "dark-s01e01-{{sufijo}}", "titulo": "Secretos" }
       ]
     },
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-s01e02-{{sufijo}}", "titulo": "Mentiras" }
+        { "id_visualizable": "dark-s01e02-{{sufijo}}", "titulo": "Mentiras" }
       ]
     }
   ]
@@ -147,15 +147,15 @@ Content-Type: application/json
 
 {
   "titulo": "The Office",
-  "identificador": "office-{{sufijo}}",
+  "id_contenido": "office-{{sufijo}}",
   "anio": 2005,
   "genero": "Comedia",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "office-s01e01-{{sufijo}}", "titulo": "Pilot" },
-        { "identificador": "office-s01e01-{{sufijo}}", "titulo": "Diversity Day" }
+        { "id_visualizable": "office-s01e01-{{sufijo}}", "titulo": "Pilot" },
+        { "id_visualizable": "office-s01e01-{{sufijo}}", "titulo": "Diversity Day" }
       ]
     }
   ]
@@ -168,14 +168,14 @@ Content-Type: application/json
 
 {
   "titulo": "Lost",
-  "identificador": "lost-{{sufijo}}",
+  "id_contenido": "lost-{{sufijo}}",
   "anio": 2004,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "matrix-{{sufijo}}", "titulo": "Pilot" }
+        { "id_visualizable": "matrix-{{sufijo}}", "titulo": "Pilot" }
       ]
     }
   ]
@@ -187,7 +187,7 @@ POST {{urlBase}}/series/bb-{{sufijo}}/temporadas/1/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "bb-s01e03-{{sufijo}}",
+  "id_visualizable": "bb-s01e03-{{sufijo}}",
   "titulo": "...And the Bag's in the River"
 }
 
@@ -197,7 +197,7 @@ POST {{urlBase}}/series/bb-{{sufijo}}/temporadas/2/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "bb-s02e01-{{sufijo}}",
+  "id_visualizable": "bb-s02e01-{{sufijo}}",
   "titulo": "Seven Thirty-Seven"
 }
 
@@ -207,7 +207,7 @@ POST {{urlBase}}/series/bb-{{sufijo}}/temporadas/1/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "bb-s01e01-{{sufijo}}",
+  "id_visualizable": "bb-s01e01-{{sufijo}}",
   "titulo": "Pilot"
 }
 
@@ -217,7 +217,7 @@ POST {{urlBase}}/series/inexistente-{{sufijo}}/temporadas/1/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "inexistente-s01e01-{{sufijo}}",
+  "id_visualizable": "inexistente-s01e01-{{sufijo}}",
   "titulo": "Capitulo 1"
 }
 

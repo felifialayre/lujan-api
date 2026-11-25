@@ -1674,11 +1674,11 @@
             "CapituloInput": {
                 "type": "object",
                 "required": [
-                    "identificador",
+                    "id_visualizable",
                     "titulo"
                 ],
                 "properties": {
-                    "identificador": {
+                    "id_visualizable": {
                         "type": "string",
                         "description": "Identificador único del capítulo. No puede coincidir con el de otro capítulo ni con el de una película",
                         "example": "bb-s01e01"
@@ -1712,7 +1712,7 @@
                 "type": "object",
                 "required": [
                     "titulo",
-                    "identificador",
+                    "id_contenido",
                     "anio",
                     "genero",
                     "temporadas"
@@ -1722,7 +1722,7 @@
                         "type": "string",
                         "example": "Breaking Bad"
                     },
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "description": "Identificador único de la serie",
                         "example": "bb"
@@ -1746,11 +1746,7 @@
             "Serie": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer",
-                        "example": 1
-                    },
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "example": "bb"
                     },
@@ -1771,7 +1767,7 @@
             "Capitulo": {
                 "type": "object",
                 "properties": {
-                    "identificador": {
+                    "id_visualizable": {
                         "type": "string",
                         "example": "bb-s01e01"
                     },

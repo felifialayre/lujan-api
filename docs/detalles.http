@@ -119,21 +119,21 @@ Content-Type: application/json
 
 {
   "titulo": "Dark",
-  "identificador": "dark",
+  "id_contenido": "dark",
   "anio": 2017,
   "genero": "Misterio",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-s01e01", "titulo": "Secretos" },
-        { "identificador": "dark-s01e02", "titulo": "Mentiras" }
+        { "id_visualizable": "dark-s01e01", "titulo": "Secretos" },
+        { "id_visualizable": "dark-s01e02", "titulo": "Mentiras" }
       ]
     },
     {
       "numero": 2,
       "capitulos": [
-        { "identificador": "dark-s02e01", "titulo": "Principio y final" }
+        { "id_visualizable": "dark-s02e01", "titulo": "Principio y final" }
       ]
     }
   ]

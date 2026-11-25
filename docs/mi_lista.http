@@ -85,13 +85,13 @@ POST {{urlBase}}/series
 Content-Type: application/json
 
 {
-  "identificador": "dark",
+  "id_contenido": "dark",
   "titulo": "Dark",
   "anio": "2017",
   "genero": "Misterio",
   "temporadas": [
-    { "numero": 1, "capitulos": [{ "identificador": "dark-t1-c1", "titulo": "Secretos" }] },
-    { "numero": 2, "capitulos": [{ "identificador": "dark-t2-c1", "titulo": "Principios y finales" }] }
+    { "numero": 1, "capitulos": [{ "id_visualizable": "dark-t1-c1", "titulo": "Secretos" }] },
+    { "numero": 2, "capitulos": [{ "id_visualizable": "dark-t2-c1", "titulo": "Principios y finales" }] }
   ]
 }
 
@@ -101,7 +101,7 @@ POST {{urlBase}}/series
 Content-Type: application/json
 
 {
-  "identificador": "gambito",
+  "id_contenido": "gambito",
   "titulo": "Gambito de dama",
   "anio": "2020",
   "genero": "Drama",
@@ -109,8 +109,8 @@ Content-Type: application/json
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "gambito-c1", "titulo": "Aperturas" },
-        { "identificador": "gambito-c2", "titulo": "Intercambios" }
+        { "id_visualizable": "gambito-c1", "titulo": "Aperturas" },
+        { "id_visualizable": "gambito-c2", "titulo": "Intercambios" }
       ]
     }
   ]

@@ -74,14 +74,14 @@ Content-Type: application/json
   "anio": 2019,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "chernobyl-c1-{{sufijo}}", "titulo": "1:23:45" },
-    { "identificador": "chernobyl-c2-{{sufijo}}", "titulo": "Please Remain Calm" },
-    { "identificador": "chernobyl-c3-{{sufijo}}", "titulo": "Open Wide, O Earth" },
-    { "identificador": "chernobyl-c4-{{sufijo}}", "titulo": "The Happiness of All Mankind" },
-    { "identificador": "chernobyl-c5-{{sufijo}}", "titulo": "Vichnaya Pamyat" },
-    { "identificador": "chernobyl-c6-{{sufijo}}", "titulo": "Capitulo 6" },
-    { "identificador": "chernobyl-c7-{{sufijo}}", "titulo": "Capitulo 7" },
-    { "identificador": "chernobyl-c8-{{sufijo}}", "titulo": "Capitulo 8" }
+    { "id_visualizable": "chernobyl-c1-{{sufijo}}", "titulo": "1:23:45" },
+    { "id_visualizable": "chernobyl-c2-{{sufijo}}", "titulo": "Please Remain Calm" },
+    { "id_visualizable": "chernobyl-c3-{{sufijo}}", "titulo": "Open Wide, O Earth" },
+    { "id_visualizable": "chernobyl-c4-{{sufijo}}", "titulo": "The Happiness of All Mankind" },
+    { "id_visualizable": "chernobyl-c5-{{sufijo}}", "titulo": "Vichnaya Pamyat" },
+    { "id_visualizable": "chernobyl-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "id_visualizable": "chernobyl-c7-{{sufijo}}", "titulo": "Capitulo 7" },
+    { "id_visualizable": "chernobyl-c8-{{sufijo}}", "titulo": "Capitulo 8" }
   ]
 }
 
@@ -96,15 +96,15 @@ Content-Type: application/json
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "nueve-c1-{{sufijo}}", "titulo": "Capitulo 1" },
-    { "identificador": "nueve-c2-{{sufijo}}", "titulo": "Capitulo 2" },
-    { "identificador": "nueve-c3-{{sufijo}}", "titulo": "Capitulo 3" },
-    { "identificador": "nueve-c4-{{sufijo}}", "titulo": "Capitulo 4" },
-    { "identificador": "nueve-c5-{{sufijo}}", "titulo": "Capitulo 5" },
-    { "identificador": "nueve-c6-{{sufijo}}", "titulo": "Capitulo 6" },
-    { "identificador": "nueve-c7-{{sufijo}}", "titulo": "Capitulo 7" },
-    { "identificador": "nueve-c8-{{sufijo}}", "titulo": "Capitulo 8" },
-    { "identificador": "nueve-c9-{{sufijo}}", "titulo": "Capitulo 9" }
+    { "id_visualizable": "nueve-c1-{{sufijo}}", "titulo": "Capitulo 1" },
+    { "id_visualizable": "nueve-c2-{{sufijo}}", "titulo": "Capitulo 2" },
+    { "id_visualizable": "nueve-c3-{{sufijo}}", "titulo": "Capitulo 3" },
+    { "id_visualizable": "nueve-c4-{{sufijo}}", "titulo": "Capitulo 4" },
+    { "id_visualizable": "nueve-c5-{{sufijo}}", "titulo": "Capitulo 5" },
+    { "id_visualizable": "nueve-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "id_visualizable": "nueve-c7-{{sufijo}}", "titulo": "Capitulo 7" },
+    { "id_visualizable": "nueve-c8-{{sufijo}}", "titulo": "Capitulo 8" },
+    { "id_visualizable": "nueve-c9-{{sufijo}}", "titulo": "Capitulo 9" }
   ]
 }
 
@@ -118,7 +118,7 @@ Content-Type: application/json
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "sin-titulo-c1-{{sufijo}}", "titulo": "Capitulo 1" }
+    { "id_visualizable": "sin-titulo-c1-{{sufijo}}", "titulo": "Capitulo 1" }
   ]
 }
 
@@ -133,7 +133,7 @@ Content-Type: application/json
   "anio": 2019,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "chernobyl-otra-c1-{{sufijo}}", "titulo": "Capitulo 1" }
+    { "id_visualizable": "chernobyl-otra-c1-{{sufijo}}", "titulo": "Capitulo 1" }
   ]
 }
 
@@ -148,8 +148,8 @@ Content-Type: application/json
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "gambito-c1-{{sufijo}}", "titulo": "Aperturas" },
-    { "identificador": "gambito-c1-{{sufijo}}", "titulo": "Intercambios" }
+    { "id_visualizable": "gambito-c1-{{sufijo}}", "titulo": "Aperturas" },
+    { "id_visualizable": "gambito-c1-{{sufijo}}", "titulo": "Intercambios" }
   ]
 }
 
@@ -164,7 +164,7 @@ Content-Type: application/json
   "anio": 2001,
   "genero": "Drama",
   "capitulos": [
-    { "identificador": "matrix-{{sufijo}}", "titulo": "Currahee" }
+    { "id_visualizable": "matrix-{{sufijo}}", "titulo": "Currahee" }
   ]
 }
 
@@ -179,13 +179,13 @@ Content-Type: application/json
   "anio": 2016,
   "genero": "Policial",
   "capitulos": [
-    { "identificador": "night-c1-{{sufijo}}", "titulo": "The Beach" },
-    { "identificador": "night-c2-{{sufijo}}", "titulo": "Subtle Beast" },
-    { "identificador": "night-c3-{{sufijo}}", "titulo": "A Dark Crate" },
-    { "identificador": "night-c4-{{sufijo}}", "titulo": "Capitulo 4" },
-    { "identificador": "night-c5-{{sufijo}}", "titulo": "Capitulo 5" },
-    { "identificador": "night-c6-{{sufijo}}", "titulo": "Capitulo 6" },
-    { "identificador": "night-c7-{{sufijo}}", "titulo": "Capitulo 7" }
+    { "id_visualizable": "night-c1-{{sufijo}}", "titulo": "The Beach" },
+    { "id_visualizable": "night-c2-{{sufijo}}", "titulo": "Subtle Beast" },
+    { "id_visualizable": "night-c3-{{sufijo}}", "titulo": "A Dark Crate" },
+    { "id_visualizable": "night-c4-{{sufijo}}", "titulo": "Capitulo 4" },
+    { "id_visualizable": "night-c5-{{sufijo}}", "titulo": "Capitulo 5" },
+    { "id_visualizable": "night-c6-{{sufijo}}", "titulo": "Capitulo 6" },
+    { "id_visualizable": "night-c7-{{sufijo}}", "titulo": "Capitulo 7" }
   ]
 }
 
@@ -195,7 +195,7 @@ POST {{urlBase}}/miniseries/night-{{sufijo}}/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "night-c8-{{sufijo}}",
+  "id_visualizable": "night-c8-{{sufijo}}",
   "titulo": "Capitulo 8"
 }
 
@@ -205,7 +205,7 @@ POST {{urlBase}}/miniseries/night-{{sufijo}}/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "night-c9-{{sufijo}}",
+  "id_visualizable": "night-c9-{{sufijo}}",
   "titulo": "Capitulo 9"
 }
 
@@ -215,7 +215,7 @@ POST {{urlBase}}/miniseries/chernobyl-{{sufijo}}/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "chernobyl-c1-{{sufijo}}",
+  "id_visualizable": "chernobyl-c1-{{sufijo}}",
   "titulo": "1:23:45"
 }
 
@@ -225,7 +225,7 @@ POST {{urlBase}}/miniseries/inexistente-{{sufijo}}/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "inexistente-c1-{{sufijo}}",
+  "id_visualizable": "inexistente-c1-{{sufijo}}",
   "titulo": "Capitulo 1"
 }
 
@@ -236,14 +236,14 @@ Content-Type: application/json
 
 {
   "titulo": "Dark",
-  "identificador": "dark-{{sufijo}}",
+  "id_contenido": "dark-{{sufijo}}",
   "anio": 2017,
   "genero": "Misterio",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-s01e01-{{sufijo}}", "titulo": "Secretos" }
+        { "id_visualizable": "dark-s01e01-{{sufijo}}", "titulo": "Secretos" }
       ]
     }
   ]
@@ -255,7 +255,7 @@ POST {{urlBase}}/miniseries/dark-{{sufijo}}/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "dark-colado-{{sufijo}}",
+  "id_visualizable": "dark-colado-{{sufijo}}",
   "titulo": "Capitulo colado"
 }
 
@@ -265,7 +265,7 @@ POST {{urlBase}}/series/night-{{sufijo}}/temporadas/2/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "night-t2-c1-{{sufijo}}",
+  "id_visualizable": "night-t2-c1-{{sufijo}}",
   "titulo": "Capitulo de la temporada 2"
 }
 

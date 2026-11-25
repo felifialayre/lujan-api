@@ -147,15 +147,15 @@ Content-Type: application/json
 
 {
   "titulo": "Succession",
-  "identificador": "succession",
+  "id_contenido": "succession",
   "anio": 2018,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "succession-c1", "titulo": "Celebration" },
-        { "identificador": "succession-c2", "titulo": "Shit Show at the Fuck Factory" }
+        { "id_visualizable": "succession-c1", "titulo": "Celebration" },
+        { "id_visualizable": "succession-c2", "titulo": "Shit Show at the Fuck Factory" }
       ]
     }
   ]
@@ -207,21 +207,21 @@ Content-Type: application/json
 
 {
   "titulo": "Dark",
-  "identificador": "dark",
+  "id_contenido": "dark",
   "anio": 2017,
   "genero": "Misterio",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-s01e01", "titulo": "Secretos" },
-        { "identificador": "dark-s01e02", "titulo": "Mentiras" }
+        { "id_visualizable": "dark-s01e01", "titulo": "Secretos" },
+        { "id_visualizable": "dark-s01e02", "titulo": "Mentiras" }
       ]
     },
     {
       "numero": 2,
       "capitulos": [
-        { "identificador": "dark-s02e01", "titulo": "Principio y final" }
+        { "id_visualizable": "dark-s02e01", "titulo": "Principio y final" }
       ]
     }
   ]
@@ -252,7 +252,7 @@ POST {{urlBase}}/series/succession/temporadas/1/capitulos
 Content-Type: application/json
 
 {
-  "identificador": "succession-c3",
+  "id_visualizable": "succession-c3",
   "titulo": "Lifeboats"
 }
 

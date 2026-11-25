@@ -57,14 +57,14 @@ Content-Type: application/json
 
 {
   "titulo": "Breaking Bad",
-  "identificador": "bb-{{sufijo}}",
+  "id_contenido": "bb-{{sufijo}}",
   "anio": 2008,
   "genero": "Drama",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" }
+        { "id_visualizable": "bb-s01e01-{{sufijo}}", "titulo": "Pilot" }
       ]
     }
   ]

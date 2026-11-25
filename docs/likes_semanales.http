@@ -94,23 +94,23 @@ Content-Type: application/json
 
 {
   "titulo": "Dark",
-  "identificador": "dark",
+  "id_contenido": "dark",
   "anio": 2017,
   "genero": "Misterio",
   "temporadas": [
     {
       "numero": 1,
       "capitulos": [
-        { "identificador": "dark-c1", "titulo": "Secretos" },
-        { "identificador": "dark-c2", "titulo": "Mentiras" },
-        { "identificador": "dark-c3", "titulo": "Pasado y presente" },
-        { "identificador": "dark-c4", "titulo": "Vidas dobles" },
-        { "identificador": "dark-c5", "titulo": "Verdades" },
-        { "identificador": "dark-c6", "titulo": "Sic mundus creatus est" },
-        { "identificador": "dark-c7", "titulo": "Encrucijadas" },
-        { "identificador": "dark-c8", "titulo": "Lo que se siembra" },
-        { "identificador": "dark-c9", "titulo": "Todo es ahora" },
-        { "identificador": "dark-c10", "titulo": "Alfa y omega" }
+        { "id_visualizable": "dark-c1", "titulo": "Secretos" },
+        { "id_visualizable": "dark-c2", "titulo": "Mentiras" },
+        { "id_visualizable": "dark-c3", "titulo": "Pasado y presente" },
+        { "id_visualizable": "dark-c4", "titulo": "Vidas dobles" },
+        { "id_visualizable": "dark-c5", "titulo": "Verdades" },
+        { "id_visualizable": "dark-c6", "titulo": "Sic mundus creatus est" },
+        { "id_visualizable": "dark-c7", "titulo": "Encrucijadas" },
+        { "id_visualizable": "dark-c8", "titulo": "Lo que se siembra" },
+        { "id_visualizable": "dark-c9", "titulo": "Todo es ahora" },
+        { "id_visualizable": "dark-c10", "titulo": "Alfa y omega" }
       ]
     }
   ]
