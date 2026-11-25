@@ -33,4 +33,12 @@ describe Busqueda do
     expect(described_class.new('Mátrix').encuentra?(matrix)).to be true
     expect(described_class.new('Amelie').encuentra?(amelie)).to be true
   end
+
+  it 'deberia encontrar el contenido con una parte de su titulo' do
+    matrix = Pelicula.new('Matrix Reloaded', 'matrix-reloaded', 2003, 'Ciencia ficción')
+
+    busqueda = described_class.new('matr')
+
+    expect(busqueda.encuentra?(matrix)).to be true
+  end
 end

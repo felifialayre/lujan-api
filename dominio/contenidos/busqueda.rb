@@ -6,7 +6,7 @@ class Busqueda
   end
 
   def encuentra?(contenido)
-    normalizar(contenido.titulo) == @titulo
+    normalizar(contenido.titulo).include?(@titulo)
   end
 
   private
