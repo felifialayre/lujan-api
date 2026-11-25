@@ -108,7 +108,9 @@ Cuando('agrego a la temporada {int} de la serie con id_contenido {string} el cap
 end
 
 Entonces('la respuesta informa el capítulo con id_visualizable {string}') do |id_visualizable|
-  expect(JSON.parse(@response.body)).to include('id_visualizable' => id_visualizable)
+  cuerpo = JSON.parse(@response.body)
+  capitulos = cuerpo.fetch('capitulos', [cuerpo])
+  expect(capitulos).to include(a_hash_including('id_visualizable' => id_visualizable))
 end
 
 def miniserie_con_un_capitulo(titulo, id_contenido, id_visualizable)
@@ -125,4 +127,14 @@ end
 
 Entonces('la respuesta informa la miniserie con id_contenido {string}') do |id_contenido|
   expect(JSON.parse(@response.body)).to include('id_contenido' => id_contenido)
+end
+
+Dado('que existe la miniserie con id_contenido {string} con el capítulo con id_visualizable {string}') do
+|id_contenido, id_visualizable|
+  miniserie = miniserie_con_un_capitulo('Chernobyl', id_contenido, id_visualizable)
+  expect(enviar('/miniseries', miniserie).status).to eq 201
+end
+
+Cuando('consulto la miniserie con id_contenido {string}') do |id_contenido|
+  @response = Faraday.get("/miniseries/#{id_contenido}")
 end
