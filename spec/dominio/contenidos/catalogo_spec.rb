@@ -3,6 +3,7 @@ require_relative '../../../dominio/contenidos/catalogo'
 require_relative '../../../dominio/contenidos/peliculas/pelicula'
 require_relative '../../../dominio/contenidos/series/capitulo'
 require_relative '../../../dominio/contenidos/series/serie'
+require_relative '../../../dominio/contenidos/series/temporada'
 require_relative '../../../dominio/contenidos/series/miniserie'
 require_relative '../../../dominio/errores'
 require_relative '../../../persistencia/repositorio_peliculas'
@@ -259,5 +260,14 @@ describe Catalogo do
     allow(repositorio_series).to receive(:all).and_return([dark])
 
     expect(catalogo.contenidos_con_titulo('matrix')).to contain_exactly(matrix)
+  end
+
+  it 'no deberia buscar en los titulos de los capitulos' do
+    secretos = Capitulo.new('cap-001', 'Secretos')
+    dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [Temporada.new(1, [secretos])])
+    allow(repositorio_peliculas).to receive(:all).and_return([])
+    allow(repositorio_series).to receive(:all).and_return([dark])
+
+    expect(catalogo.contenidos_con_titulo('secretos')).to be_empty
   end
 end
