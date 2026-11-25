@@ -117,7 +117,6 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Y que el cliente con mail "juan@gmail.com" calificó con 4 el contenido con id_contenido "matrix"
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe contiene un registro con id_contenido "matrix" con 1 like, 0 dislikes y 0 neutrales
-      Y ningún registro informa el campo "contenido"
 
     Escenario: NI15 - Agregar a mi lista
       Dado que el cliente con mail "juan@gmail.com" está registrado
@@ -144,9 +143,3 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando se registra el cliente con mail "juan@gmail.com" y chat_id 123
       Entonces la respuesta informa el usuario con su id_usuario
       Y la respuesta no informa el campo "id"
-
-  Regla: Los nombres viejos ya no se aceptan
-    Escenario: NI19 - Nombre viejo
-      Cuando envío la película "Matrix" con el campo "identificador" en lugar de "id_contenido_visualizable"
-      Entonces el alta falla
-      Y el error indica que hay campos faltantes

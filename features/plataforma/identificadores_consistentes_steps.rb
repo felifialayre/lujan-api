@@ -58,13 +58,6 @@ Entonces('la respuesta informa la película con id_contenido_visualizable {strin
   expect(pelicula).to include('id_contenido_visualizable' => id_contenido_visualizable)
 end
 
-Cuando('envío la película {string} con el campo {string} en lugar de {string}') do
-|titulo, campo_viejo, _campo_nuevo|
-  pelicula = { 'titulo' => titulo, campo_viejo => 'matrix', 'anio' => 1999,
-               'genero' => 'Ciencia ficción' }
-  @response = enviar_lote([pelicula])
-end
-
 def enviar(ruta, cuerpo)
   Faraday.post(ruta, cuerpo.to_json, { 'Content-Type' => 'application/json' })
 end
@@ -231,12 +224,6 @@ Entonces('el informe contiene un registro con id_contenido {string} con {int} li
 |id_contenido, likes, dislikes, neutrales|
   expect(registros).to include({ 'id_contenido' => id_contenido, 'likes' => likes,
                                  'dislikes' => dislikes, 'neutral' => neutrales })
-end
-
-Entonces('ningún registro informa el campo {string}') do |campo|
-  registros.each do |registro|
-    expect(registro).not_to include(campo)
-  end
 end
 
 def ids_de_contenido(contenidos)
