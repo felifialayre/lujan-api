@@ -77,11 +77,11 @@ class Catalogo
   end
 
   def todas_las_series
-    @series.todas
+    @series.solo_series
   end
 
   def todos_los_contenidos
-    todas_las_peliculas + todas_las_series
+    todas_las_peliculas + @series.todas
   end
 
   def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)

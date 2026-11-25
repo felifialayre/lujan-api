@@ -18,4 +18,8 @@ class Series
   def todas
     @repositorio_series.all
   end
+
+  def solo_series
+    todas.reject(&:miniserie?)
+  end
 end
