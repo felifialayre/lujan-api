@@ -45,7 +45,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix", "identificador": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix-{{sufijo}}", "anio": 1999, "genero": "Ciencia ficción" }
   ]
 }
 
@@ -56,8 +56,8 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Inception", "identificador": "inception-{{sufijo}}", "anio": 2010, "genero": "Acción" },
-    { "titulo": "Interstellar", "identificador": "interstellar-{{sufijo}}", "anio": 2014, "genero": "Ciencia ficción" }
+    { "titulo": "Inception", "id_contenido_visualizable": "inception-{{sufijo}}", "anio": 2010, "genero": "Acción" },
+    { "titulo": "Interstellar", "id_contenido_visualizable": "interstellar-{{sufijo}}", "anio": 2014, "genero": "Ciencia ficción" }
   ]
 }
 
@@ -80,7 +80,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix Resurrections", "identificador": "matrix-{{sufijo}}", "anio": 2021, "genero": "Ciencia ficción" }
+    { "titulo": "Matrix Resurrections", "id_contenido_visualizable": "matrix-{{sufijo}}", "anio": 2021, "genero": "Ciencia ficción" }
   ]
 }
 
@@ -91,8 +91,8 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Avatar", "identificador": "avatar-{{sufijo}}", "anio": 2009, "genero": "Ciencia ficción" },
-    { "identificador": "sin-titulo-{{sufijo}}", "anio": 2020, "genero": "Drama" }
+    { "titulo": "Avatar", "id_contenido_visualizable": "avatar-{{sufijo}}", "anio": 2009, "genero": "Ciencia ficción" },
+    { "id_contenido_visualizable": "sin-titulo-{{sufijo}}", "anio": 2020, "genero": "Drama" }
   ]
 }
 
@@ -103,7 +103,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Pelicula Futurista", "identificador": "anio-invalido-{{sufijo}}", "anio": 99, "genero": "Acción" }
+    { "titulo": "Pelicula Futurista", "id_contenido_visualizable": "anio-invalido-{{sufijo}}", "anio": 99, "genero": "Acción" }
   ]
 }
 
@@ -114,8 +114,8 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Alien", "identificador": "repetido-{{sufijo}}", "anio": 1979, "genero": "Terror" },
-    { "titulo": "Aliens", "identificador": "repetido-{{sufijo}}", "anio": 1986, "genero": "Terror" }
+    { "titulo": "Alien", "id_contenido_visualizable": "repetido-{{sufijo}}", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Aliens", "id_contenido_visualizable": "repetido-{{sufijo}}", "anio": 1986, "genero": "Terror" }
   ]
 }
 

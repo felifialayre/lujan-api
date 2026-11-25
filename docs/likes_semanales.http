@@ -83,7 +83,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
   ]
 }
 

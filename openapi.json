@@ -1489,7 +1489,7 @@
                 "type": "object",
                 "required": [
                     "titulo",
-                    "identificador",
+                    "id_contenido_visualizable",
                     "anio",
                     "genero"
                 ],
@@ -1498,7 +1498,7 @@
                         "type": "string",
                         "example": "Matrix"
                     },
-                    "identificador": {
+                    "id_contenido_visualizable": {
                         "type": "string",
                         "description": "Identificador único de la película (por ejemplo el ID de OMDB o un UUID)",
                         "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"

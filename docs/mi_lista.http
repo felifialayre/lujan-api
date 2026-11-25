@@ -73,9 +73,9 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
-    { "titulo": "Alien", "identificador": "alien", "anio": 1979, "genero": "Terror" },
-    { "titulo": "Up", "identificador": "up", "anio": 2009, "genero": "Animación" }
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Alien", "id_contenido_visualizable": "alien", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Up", "id_contenido_visualizable": "up", "anio": 2009, "genero": "Animación" }
   ]
 }
 

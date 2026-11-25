@@ -118,9 +118,9 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
-    { "titulo": "Alien", "identificador": "alien", "anio": 1979, "genero": "Terror" },
-    { "titulo": "Dark", "identificador": "dark", "anio": 2017, "genero": "Misterio" }
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Alien", "id_contenido_visualizable": "alien", "anio": 1979, "genero": "Terror" },
+    { "titulo": "Dark", "id_contenido_visualizable": "dark", "anio": 2017, "genero": "Misterio" }
   ]
 }
 
@@ -236,7 +236,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Stranger", "identificador": "stranger", "anio": 2016, "genero": "Ciencia ficción" }
+    { "titulo": "Stranger", "id_contenido_visualizable": "stranger", "anio": 2016, "genero": "Ciencia ficción" }
   ]
 }
 

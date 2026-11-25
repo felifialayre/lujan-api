@@ -93,7 +93,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "The Matrix", "identificador": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
+    { "titulo": "The Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" }
   ]
 }
 
@@ -160,7 +160,7 @@ Content-Type: application/json
 
 {
   "peliculas": [
-    { "titulo": "Gambito de dama", "identificador": "gambito", "anio": 2020, "genero": "Drama" }
+    { "titulo": "Gambito de dama", "id_contenido_visualizable": "gambito", "anio": 2020, "genero": "Drama" }
   ]
 }
 
