@@ -144,3 +144,23 @@ Cuando('agrego a la miniserie con id_contenido {string} el capítulo con id_visu
   capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => 'Please Remain Calm' }
   @response = enviar("/miniseries/#{id_contenido}/capitulos", capitulo)
 end
+
+Dado('que existe el capítulo de una serie con id_visualizable {string}') do |id_visualizable|
+  serie = serie_con_un_capitulo('Dark', 'dark', 1, id_visualizable)
+  expect(enviar('/series', serie).status).to eq 201
+end
+
+Dado('que existe el capítulo de una miniserie con id_visualizable {string}') do |id_visualizable|
+  miniserie = miniserie_con_un_capitulo('Chernobyl', 'chernobyl', id_visualizable)
+  expect(enviar('/miniseries', miniserie).status).to eq 201
+end
+
+Cuando('la plataforma informa que el cliente con mail {string} visualizó el id_visualizable {string}') do
+|email, id_visualizable|
+  post_json '/visualizaciones', { email: email, id_visualizable: id_visualizable }
+end
+
+Entonces('la respuesta informa el visualizable con id_visualizable {string}') do |id_visualizable|
+  visualizable = JSON.parse(last_response.body)['visualizable']
+  expect(visualizable).to include('id_visualizable' => id_visualizable)
+end
