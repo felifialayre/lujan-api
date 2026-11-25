@@ -158,9 +158,15 @@ end
 Cuando('la plataforma informa que el cliente con mail {string} visualizó el id_visualizable {string}') do
 |email, id_visualizable|
   post_json '/visualizaciones', { email: email, id_visualizable: id_visualizable }
+  @response = last_response
 end
 
 Entonces('la respuesta informa el visualizable con id_visualizable {string}') do |id_visualizable|
   visualizable = JSON.parse(last_response.body)['visualizable']
   expect(visualizable).to include('id_visualizable' => id_visualizable)
+end
+
+Entonces('la respuesta informa la visualización con su id_visualizacion') do
+  expect(@response.status).to eq 201
+  expect(JSON.parse(@response.body)['id_visualizacion']).to be_a(Integer)
 end
