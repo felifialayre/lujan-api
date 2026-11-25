@@ -1,0 +1,18 @@
+require 'spec_helper'
+require 'logger'
+require 'stringio'
+require_relative '../../config/middleware'
+
+describe LogMiddleware do
+  let(:log) { StringIO.new }
+  let(:logger) { Logger.new(log) }
+  let(:respuesta) { [200, { 'Content-Type' => 'application/json' }, ['{"version":"1.1.0"}']] }
+  let(:app) { ->(_env) { respuesta } }
+  let(:middleware) { described_class.new(app, logger) }
+
+  it 'deberia registrar el status y el body de la respuesta' do
+    middleware.call(Rack::MockRequest.env_for('/version'))
+
+    expect(log.string).to include('response: 200 {"version":"1.1.0"}')
+  end
+end
