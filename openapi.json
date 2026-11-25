@@ -100,6 +100,16 @@
                                 }
                             }
                         }
+                    },
+                    "409": {
+                        "description": "Ya hay un usuario registrado con ese chat_id (motivo: chat_id_ya_registrado)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response409ChatIdYaRegistrado"
+                                }
+                            }
+                        }
                     }
                 },
                 "tags": [
@@ -1513,6 +1523,22 @@
                     "error": {
                         "type": "string",
                         "example": "El chat_id es obligatorio"
+                    }
+                }
+            },
+            "Response409ChatIdYaRegistrado": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "El chat_id ya está registrado"
+                    },
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "chat_id_ya_registrado"
+                        ],
+                        "example": "chat_id_ya_registrado"
                     }
                 }
             },
