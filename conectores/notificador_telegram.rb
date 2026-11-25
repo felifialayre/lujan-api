@@ -1,5 +1,6 @@
 require 'faraday'
 require 'json'
+require 'semantic_logger'
 require_relative '../dominio/errores'
 require_relative '../dominio/calificaciones/notificador'
 require_relative '../dominio/calificaciones/pedido_de_calificacion'
@@ -9,10 +10,13 @@ class NotificadorTelegram < Notificador
   PREFIJO_CALIFICACION = 'cal'.freeze
   MENSAJE_PEDIDO_CALIFICACION = '¿Qué te pareció lo que viste?'.freeze
 
-  def initialize(token, url_base = URL_BASE)
+  def initialize(token, url_base = URL_BASE, logger: SemanticLogger['NotificadorTelegram'])
     super()
     @token = token
     @url_base = url_base
+    @conexion = Faraday.new do |faraday|
+      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info
+    end
   end
 
   def pedir_calificacion(pedido)
@@ -23,7 +27,7 @@ class NotificadorTelegram < Notificador
   private
 
   def enviar_mensaje(pedido)
-    Faraday.post("#{@url_base}/bot#{@token}/sendMessage") do |request|
+    @conexion.post("#{@url_base}/bot#{@token}/sendMessage") do |request|
       request.headers['Content-Type'] = 'application/json'
       request.body = cuerpo(pedido).to_json
     end

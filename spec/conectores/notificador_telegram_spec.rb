@@ -1,5 +1,7 @@
 require 'spec_helper'
 require 'webmock/rspec'
+require 'logger'
+require 'stringio'
 require_relative '../../conectores/notificador_telegram'
 require_relative '../../dominio/calificaciones/pedido_de_calificacion'
 require_relative '../../dominio/visualizaciones/visualizacion'
@@ -68,5 +70,14 @@ describe NotificadorTelegram do
     stub_request(:post, url_send_message).to_return(status: 400, body: { ok: false }.to_json)
 
     expect { notificador.pedir_calificacion(pedido) }.to raise_error(ErrorAlNotificar)
+  end
+
+  it 'deberia registrar la respuesta de Telegram' do
+    log = StringIO.new
+    stub_request(:post, url_send_message).to_return(status: 200, body: { ok: true }.to_json)
+
+    described_class.new(token, logger: Logger.new(log)).pedir_calificacion(pedido)
+
+    expect(log.string).to include('response: {"ok":true}')
   end
 end
