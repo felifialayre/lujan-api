@@ -12,6 +12,7 @@ class LogMiddleware
     correlation_id = Rack::Request.new(env).env['HTTP_CID'] || "cid:#{UUID.new.generate}"
     Thread.current[:cid] = correlation_id
     SemanticLogger.tagged(correlation_id) do
+      registrar_request(Rack::Request.new(env))
       status, headers, body = @app.call(env)
       contenido = contenido_de(body)
       @logger.info("response: #{status} #{contenido}")
@@ -20,6 +21,10 @@ class LogMiddleware
   end
 
   private
+
+  def registrar_request(request)
+    @logger.info("request: #{request.request_method} #{request.fullpath}")
+  end
 
   def contenido_de(body)
     partes = []
