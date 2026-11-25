@@ -66,7 +66,6 @@ Característica: US09 - Buscar por título
 
   Regla: Si la plataforma no tiene el contenido, responde que no lo tiene
 
-    @wip
     Escenario: BT7 - Busco un título que no está y la plataforma me responde que no lo tiene
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
