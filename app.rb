@@ -113,8 +113,8 @@ def pelicula_a_json(pelicula)
 end
 
 def serie_a_json(serie)
-  { id: serie.id, identificador: serie.identificador, titulo: serie.titulo,
-    anio: serie.anio, genero: serie.genero }
+  { id_contenido: serie.identificador, titulo: serie.titulo, anio: serie.anio,
+    genero: serie.genero }
 end
 
 def serie_con_tipo_a_json(serie)
@@ -122,7 +122,7 @@ def serie_con_tipo_a_json(serie)
 end
 
 def capitulo_a_json(capitulo)
-  { identificador: capitulo.identificador, titulo: capitulo.titulo }
+  { id_visualizable: capitulo.identificador, titulo: capitulo.titulo }
 end
 
 def temporada_a_json(temporada)
