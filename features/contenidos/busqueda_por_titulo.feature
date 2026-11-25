@@ -74,7 +74,6 @@ Característica: US09 - Buscar por título
 
   Regla: Solo pueden buscar los clientes registrados
 
-    @wip
     Escenario: BT8 - Un cliente no registrado busca un título y se le pide que se registre
       Dado que el usuario no está registrado en el sistema
       Y que existe la película "Matrix" de género "Ciencia ficción"
