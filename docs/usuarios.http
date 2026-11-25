@@ -22,6 +22,8 @@
 #    5. 200 con el usuario del paso 1.
 #    6. 404 con "Usuario no encontrado".
 #    7. 200 con la lista de usuarios, incluidos los de los pasos 1 y 4.
+#    8. 409 con "El chat_id ya está registrado" y motivo
+#       "chat_id_ya_registrado", porque el chat_id es el del paso 1.
 #
 # A tener en cuenta
 #    - El chat_id no se puede repetir. Para correr el archivo de nuevo, cambia
@@ -83,3 +85,13 @@ GET {{urlBase}}/usuarios?chat_id={{chatIdInexistente}}
 ###
 # 7. Listar usuarios
 GET {{urlBase}}/usuarios
+
+###
+# 8. Crear usuario con un chat_id ya registrado
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "otro.mail@mail.com",
+  "chat_id": {{chatId}}
+}

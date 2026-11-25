@@ -285,6 +285,9 @@ post '/usuarios' do
   rescue ArgumentError, EmailInvalido => e
     status 400
     json({ error: e.message })
+  rescue ChatIdYaRegistrado => e
+    status 409
+    json(error_con_motivo(e))
   end
 end
 
