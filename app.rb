@@ -89,7 +89,8 @@ def error_con_motivo(error)
 end
 
 def rechazo_a_json(rechazo)
-  { posicion: rechazo.posicion, identificador: rechazo.identificador, motivo: rechazo.motivo }
+  { posicion: rechazo.posicion, id_contenido_visualizable: rechazo.identificador,
+    motivo: rechazo.motivo }
 end
 
 def pelicula_registrada_a_json(pelicula)

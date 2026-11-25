@@ -100,7 +100,7 @@ Entonces('la respuesta indica que no se procesó la película {string} por ident
 |identificador|
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response['rechazadas'])
-    .to include(a_hash_including('identificador' => identificador,
+    .to include(a_hash_including('id_contenido_visualizable' => identificador,
                                  'motivo' => 'identificador_repetido'))
 end
 
@@ -108,6 +108,6 @@ Entonces('la respuesta indica que no se procesó la película {string} por campo
 |identificador|
   parsed_response = JSON.parse(@response.body)
   expect(parsed_response['rechazadas'])
-    .to include(a_hash_including('identificador' => identificador,
+    .to include(a_hash_including('id_contenido_visualizable' => identificador,
                                  'motivo' => 'campos_faltantes'))
 end
