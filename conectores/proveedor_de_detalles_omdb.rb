@@ -1,5 +1,6 @@
 require 'faraday'
 require 'json'
+require 'semantic_logger'
 require_relative '../dominio/contenidos/proveedor_de_detalles'
 require_relative '../dominio/contenidos/informacion_de_omdb'
 
@@ -7,10 +8,13 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
   URL_BASE = 'https://www.omdbapi.com'.freeze
   RESPUESTA_EXITOSA = 'True'.freeze
 
-  def initialize(api_key, url_base = URL_BASE)
+  def initialize(api_key, url_base = URL_BASE, logger: SemanticLogger['ProveedorDeDetallesOMDB'])
     super()
     @api_key = api_key
     @url_base = url_base
+    @conexion = Faraday.new do |faraday|
+      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info
+    end
   end
 
   def informacion_de(titulo)
@@ -27,7 +31,7 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
   private
 
   def consultar(titulo)
-    Faraday.get(@url_base, { apikey: @api_key, t: titulo })
+    @conexion.get(@url_base, { apikey: @api_key, t: titulo })
   end
 
   # OMDB manda "N/A" cuando no tiene el dato y "N/A".to_i daria 0

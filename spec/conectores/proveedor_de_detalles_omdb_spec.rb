@@ -1,5 +1,7 @@
 require 'spec_helper'
 require 'webmock/rspec'
+require 'logger'
+require 'stringio'
 require_relative '../../conectores/proveedor_de_detalles_omdb'
 
 describe ProveedorDeDetallesOMDB do
@@ -56,5 +58,14 @@ describe ProveedorDeDetallesOMDB do
 
     expect(informacion.director).to be_nil
     expect(informacion.duracion).to be_nil
+  end
+
+  it 'deberia registrar la respuesta de OMDB' do
+    log = StringIO.new
+    stub_omdb('Matrix', { 'Response' => 'True', 'Director' => 'Lana Wachowski' })
+
+    described_class.new(api_key, logger: Logger.new(log)).informacion_de('Matrix')
+
+    expect(log.string).to include('"Director":"Lana Wachowski"')
   end
 end
