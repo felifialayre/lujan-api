@@ -83,7 +83,6 @@ Característica: US09 - Buscar por título
 
   Regla: Una búsqueda sin título se rechaza
 
-    @wip
     Escenario: BT9 - Busco sin indicar un título y la plataforma rechaza la búsqueda
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
