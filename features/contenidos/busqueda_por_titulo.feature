@@ -6,7 +6,6 @@ Característica: US09 - Buscar por título
 
   Regla: Si la plataforma tiene el contenido, se le muestra con su título, tipo y género
 
-    @wip
     Escenario: BT1 - Busco una película por su título y la plataforma me responde que la tiene
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
