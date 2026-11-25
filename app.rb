@@ -504,7 +504,7 @@ post '/visualizaciones/:id/calificacion' do
   begin
     visualizacion = sistema.registrar_calificacion(params[:id].to_i, @params[:calificacion])
     status 200
-    json({ id: visualizacion.id, calificacion: visualizacion.calificacion })
+    json({ id_visualizacion: visualizacion.id, calificacion: visualizacion.calificacion })
   rescue ObjectNotFound => e
     status 404
     json({ error: e.message })
