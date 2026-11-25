@@ -170,3 +170,22 @@ Entonces('la respuesta informa la visualización con su id_visualizacion') do
   expect(@response.status).to eq 201
   expect(JSON.parse(@response.body)['id_visualizacion']).to be_a(Integer)
 end
+
+Dado('que la plataforma informó que el cliente con mail {string} visualizó el id_visualizable {string}') do
+|email, id_visualizable|
+  post_json '/visualizaciones', { email: email, id_visualizable: id_visualizable }
+  expect(last_response.status).to eq 201
+  @visualizacion = JSON.parse(last_response.body)
+end
+
+Cuando('el cliente califica con {int} esa visualización') do |nota|
+  post_json "/visualizaciones/#{@visualizacion['id_visualizacion']}/calificacion",
+            { calificacion: nota }
+  @response = last_response
+end
+
+Entonces('la respuesta informa la calificación con el id_visualizacion de esa visualización') do
+  expect(@response.status).to eq 200
+  calificacion = JSON.parse(@response.body)
+  expect(calificacion).to include('id_visualizacion' => @visualizacion['id_visualizacion'])
+end
