@@ -45,7 +45,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Y la respuesta informa el capítulo con id_visualizable "dark-1x02"
 
   Regla: El identificador de una miniserie se llama id_contenido y el de sus capítulos id_visualizable
-    @wip
+
     Escenario: NI7 - Alta de miniserie
       Cuando envío la miniserie "Chernobyl" con id_contenido "chernobyl" y el capítulo con id_visualizable "chernobyl-01"
       Entonces el alta se da exitosamente
