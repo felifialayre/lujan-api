@@ -427,4 +427,14 @@ describe Sistema do
     expect(informe.hasta).to eq Date.new(2026, 11, 15)
     expect(informe.registros.map(&:likes)).to eq [1]
   end
+
+  it 'deberia buscar contenidos por titulo para un cliente registrado' do
+    matrix = Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción')
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id)
+      .with(123).and_return(Usuario.new('juan@test.com', 123))
+    allow(repositorio_peliculas).to receive(:all).and_return([matrix])
+    allow(repositorio_series).to receive(:all).and_return([])
+
+    expect(sistema.buscar_contenidos(123, 'matrix')).to eq [matrix]
+  end
 end

@@ -37,6 +37,11 @@ class Sistema
     @sugerencias.para(@clientes.registrado_con_chat_id(chat_id))
   end
 
+  def buscar_contenidos(chat_id, titulo)
+    @clientes.registrado_con_chat_id(chat_id)
+    @catalogo.contenidos_con_titulo(titulo)
+  end
+
   def agregar_a_lista_de_cliente(chat_id, identificador)
     @listas.agregar_a_lista_de_cliente(chat_id, identificador)
   end
