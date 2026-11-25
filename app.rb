@@ -167,7 +167,7 @@ def informe_de_likes_a_json(informe)
 end
 
 def visualizacion_a_json(visualizacion)
-  { id: visualizacion.id,
+  { id_visualizacion: visualizacion.id,
     usuario: usuario_a_json(visualizacion.usuario),
     visualizable: visualizable_a_json(visualizacion.visualizable) }
 end

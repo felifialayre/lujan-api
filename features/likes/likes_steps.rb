@@ -3,7 +3,7 @@ require 'json'
 def calificar_contenido(email, identificador, nota)
   post_json '/visualizaciones', { email: email, id_visualizable: identificador }
   expect(last_response.status).to eq 201
-  visualizacion_id = JSON.parse(last_response.body)['id']
+  visualizacion_id = JSON.parse(last_response.body)['id_visualizacion']
   post_json "/visualizaciones/#{visualizacion_id}/calificacion", { calificacion: nota }
   expect(last_response.status).to eq 200
 end

@@ -1,6 +1,6 @@
 require 'json'
 
-def buscar_visualizacion(id = @visualizacion['id'])
+def buscar_visualizacion(id = @visualizacion['id_visualizacion'])
   RepositorioVisualizaciones.new.find(id)
 end
 
@@ -11,12 +11,13 @@ def finalizar_visualizacion(identificador)
 end
 
 def responder_calificacion(valor)
-  post_json "/visualizaciones/#{@visualizacion['id']}/calificacion", { calificacion: valor }
+  post_json "/visualizaciones/#{@visualizacion['id_visualizacion']}/calificacion",
+            { calificacion: valor }
 end
 
 def expect_pedido_de_la_visualizacion(pedido)
   expect(pedido.chat_id).to eq CHAT_ID_DE_PRUEBA
-  expect(pedido.visualizacion.id).to eq @visualizacion['id']
+  expect(pedido.visualizacion.id).to eq @visualizacion['id_visualizacion']
 end
 
 # chat_id es único: el primer cliente usa CHAT_ID_DE_PRUEBA y los siguientes, otros
