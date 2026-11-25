@@ -33,7 +33,7 @@
 #      El paso 1 BORRA los usuarios; el paso 3 vuelve a crear el tuyo con ese
 #      chat_id, asi el bot te sigue reconociendo sin registrarte de nuevo.
 #    - email: tu mail, el mismo que le diste al bot.
-#    - visualizacion...: el "id" que devuelve el paso indicado, para poder
+#    - visualizacion...: el "id_visualizacion" que devuelve el paso indicado, para poder
 #      calificar esa visualizacion. Los ids no se reinician con /reset.
 #
 # Lo que se arma
@@ -62,7 +62,7 @@
 @chatId = 44444444
 @email = felipe@gmail.com
 
-# Completar con el "id" que devuelve el paso indicado
+# Completar con el "id_visualizacion" que devuelve el paso indicado
 @visualizacionMatrixJuan = 1
 @visualizacionMatrixAna = 2
 @visualizacionAlienAna = 3
@@ -146,7 +146,7 @@ Content-Type: application/json
 }
 
 ###
-# 9. Juan la califica con 5 (like) (usa visualizacionMatrixJuan, el id del paso 8)
+# 9. Juan la califica con 5 (like) (usa visualizacionMatrixJuan, el id_visualizacion del paso 8)
 POST {{urlBase}}/visualizaciones/{{visualizacionMatrixJuan}}/calificacion
 Content-Type: application/json
 
@@ -165,7 +165,7 @@ Content-Type: application/json
 }
 
 ###
-# 11. Ana la califica con 5 (like) (usa visualizacionMatrixAna, el id del paso 10)
+# 11. Ana la califica con 5 (like) (usa visualizacionMatrixAna, el id_visualizacion del paso 10)
 POST {{urlBase}}/visualizaciones/{{visualizacionMatrixAna}}/calificacion
 Content-Type: application/json
 
@@ -184,7 +184,7 @@ Content-Type: application/json
 }
 
 ###
-# 13. Ana la califica con 1 (dislike) (usa visualizacionAlienAna, el id del paso 12)
+# 13. Ana la califica con 1 (dislike) (usa visualizacionAlienAna, el id_visualizacion del paso 12)
 POST {{urlBase}}/visualizaciones/{{visualizacionAlienAna}}/calificacion
 Content-Type: application/json
 
@@ -212,7 +212,7 @@ Content-Type: application/json
 }
 
 ###
-# 16. Juan la califica con 4 (like) (usa visualizacionDarkJuan, el id del paso 15)
+# 16. Juan la califica con 4 (like) (usa visualizacionDarkJuan, el id_visualizacion del paso 15)
 POST {{urlBase}}/visualizaciones/{{visualizacionDarkJuan}}/calificacion
 Content-Type: application/json
 

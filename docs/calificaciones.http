@@ -42,7 +42,7 @@
 #    6. Calificar con 6. Esperado: 400, y la visualizacion sigue pendiente de
 #       calificacion.
 #    7. Calificar una visualizacion inexistente. Esperado: 404.
-#    ! Para los pasos 5 y 6, completa visualizacionId (el valor default se dejo en 1) con el id que devuelve el
+#    ! Para los pasos 5 y 6, completa visualizacionId (el valor default se dejo en 1) con el id_visualizacion que devuelve el
 #    paso 2 (o el paso 4, para calificar el capitulo).
 #    Despues de cada paso podes correr el 9 o el 10 para ver como quedo.
 #

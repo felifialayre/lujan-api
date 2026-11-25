@@ -1627,7 +1627,7 @@
             "Response201CrearVisualizacion": {
                 "type": "object",
                 "properties": {
-                    "id": {
+                    "id_visualizacion": {
                         "type": "integer",
                         "example": 1
                     },

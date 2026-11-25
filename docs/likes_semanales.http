@@ -10,8 +10,8 @@
 #
 # Para calificar en fechas distintas se usa POST /fecha (solo en el ambiente
 # de test, ver test.http). Calificar son dos pasos: registrar la visualizacion
-# y responder la calificacion con el id que devuelve. Antes de cada paso que
-# califica, completar la variable de esa visualizacion (abajo) con el "id" que
+# y responder la calificacion con el id_visualizacion que devuelve. Antes de cada paso que
+# califica, completar la variable de esa visualizacion (abajo) con el "id_visualizacion" que
 # devolvio el paso anterior. Los ids no se reinician con /reset.
 #
 # Correr los pasos de a uno, en orden. El paso 1 vacia la base, asi que el
@@ -36,7 +36,7 @@
 # @urlBase = https://api.9521.com.ar/lujan-test
 @urlBase = http://localhost:3000
 
-# Completar con el "id" que devuelve el paso indicado
+# Completar con el "id_visualizacion" que devuelve el paso indicado
 @visualizacionDarkC1 = 1
 @visualizacionMatrixJuan = 2
 @visualizacionMatrixAna = 3
@@ -127,7 +127,7 @@ Content-Type: application/json
 }
 
 ###
-# 8. Juan lo califica con 1 (usa visualizacionDarkC1, el id del paso 7)
+# 8. Juan lo califica con 1 (usa visualizacionDarkC1, el id_visualizacion del paso 7)
 POST {{urlBase}}/visualizaciones/{{visualizacionDarkC1}}/calificacion
 Content-Type: application/json
 
@@ -155,7 +155,7 @@ Content-Type: application/json
 }
 
 ###
-# 11. Juan la califica con 4 (like) (usa visualizacionMatrixJuan, el id del paso 10)
+# 11. Juan la califica con 4 (like) (usa visualizacionMatrixJuan, el id_visualizacion del paso 10)
 POST {{urlBase}}/visualizaciones/{{visualizacionMatrixJuan}}/calificacion
 Content-Type: application/json
 
@@ -174,7 +174,7 @@ Content-Type: application/json
 }
 
 ###
-# 13. Ana la califica con 2 (dislike) (usa visualizacionMatrixAna, el id del paso 12)
+# 13. Ana la califica con 2 (dislike) (usa visualizacionMatrixAna, el id_visualizacion del paso 12)
 POST {{urlBase}}/visualizaciones/{{visualizacionMatrixAna}}/calificacion
 Content-Type: application/json
 
@@ -193,7 +193,7 @@ Content-Type: application/json
 }
 
 ###
-# 15. Juan lo califica con 4 (usa visualizacionDarkC2, el id del paso 14)
+# 15. Juan lo califica con 4 (usa visualizacionDarkC2, el id_visualizacion del paso 14)
 POST {{urlBase}}/visualizaciones/{{visualizacionDarkC2}}/calificacion
 Content-Type: application/json
 
@@ -212,7 +212,7 @@ Content-Type: application/json
 }
 
 ###
-# 17. Juan lo califica con 4 (usa visualizacionDarkC3, el id del paso 16)
+# 17. Juan lo califica con 4 (usa visualizacionDarkC3, el id_visualizacion del paso 16)
 POST {{urlBase}}/visualizaciones/{{visualizacionDarkC3}}/calificacion
 Content-Type: application/json
 
