@@ -157,7 +157,7 @@ def detalle_a_json(detalle)
 end
 
 def registro_de_likes_a_json(registro)
-  { contenido: registro.identificador_de_contenido, likes: registro.likes,
+  { id_contenido: registro.identificador_de_contenido, likes: registro.likes,
     dislikes: registro.dislikes, neutral: registro.neutrales }
 end
 

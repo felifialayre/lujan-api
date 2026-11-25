@@ -52,8 +52,8 @@ Entonces('el informe tiene exactamente {int} registro/registros') do |cantidad|
 end
 
 Entonces('el informe contiene un registro para el contenido {string} con {int} like(s), {int} dislike(s) y {int} neutral(es)') do |contenido, likes, dislikes, neutrales|
-  registro = registros.find { |uno| uno['contenido'] == contenido }
-  expect(registro).to eq({ 'contenido' => contenido, 'likes' => likes,
+  registro = registros.find { |uno| uno['id_contenido'] == contenido }
+  expect(registro).to eq({ 'id_contenido' => contenido, 'likes' => likes,
                            'dislikes' => dislikes, 'neutral' => neutrales })
 end
 
