@@ -454,6 +454,9 @@ get '/contenidos' do
   contenidos = sistema.buscar_contenidos(entero(params, :chat_id), params[:titulo])
   status 200
   json({ contenidos: contenidos.map { |contenido| contenido_a_json(contenido) } })
+rescue UsuarioNoRegistrado => e
+  status 404
+  json(error_con_motivo(e))
 end
 
 get '/contenidos/:id_contenido' do
