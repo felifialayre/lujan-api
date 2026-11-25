@@ -419,7 +419,7 @@
             },
             "get": {
                 "summary": "Listar series",
-                "description": "Devuelve todas las series y miniseries dadas de alta, con sus datos básicos y su tipo. Para ver las temporadas y capítulos de una serie se la consulta por su identificador.",
+                "description": "Devuelve todas las series dadas de alta, con sus datos básicos y su tipo. Las miniseries no se listan acá: tienen su propio recurso. Para ver las temporadas y capítulos de una serie se la consulta por su identificador.",
                 "operationId": "Listar series",
                 "tags": [
                     "series"
@@ -711,6 +711,26 @@
             }
         },
         "/miniseries": {
+            "get": {
+                "summary": "Listar miniseries",
+                "description": "Devuelve todas las miniseries dadas de alta, con sus datos básicos y su tipo. Para ver los capítulos de una miniserie se la consulta por su identificador.",
+                "operationId": "Listar miniseries",
+                "tags": [
+                    "miniseries"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de miniseries",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200TodasMiniseries"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "post": {
                 "summary": "Alta de una miniserie",
                 "description": "Registra una miniserie con sus capítulos. No lleva temporadas: tiene una sola y la arma el sistema. Acepta hasta 8 capítulos; si el alta trae más se rechaza y no se guarda nada. Los identificadores de los capítulos no se pueden repetir ni coincidir con el de otro capítulo o película ya registrados.",
@@ -1991,6 +2011,12 @@
                         }
                     }
                 ]
+            },
+            "Response200TodasMiniseries": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/SerieConTipo"
+                }
             },
             "Contenido": {
                 "type": "object",
