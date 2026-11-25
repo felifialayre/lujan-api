@@ -1950,7 +1950,7 @@
                 "type": "object",
                 "required": [
                     "titulo",
-                    "identificador",
+                    "id_contenido",
                     "anio",
                     "genero"
                 ],
@@ -1959,7 +1959,7 @@
                         "type": "string",
                         "example": "Chernobyl"
                     },
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "description": "Identificador único de la miniserie",
                         "example": "chernobyl"

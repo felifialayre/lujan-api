@@ -70,7 +70,7 @@ Content-Type: application/json
 
 {
   "titulo": "Chernobyl",
-  "identificador": "chernobyl-{{sufijo}}",
+  "id_contenido": "chernobyl-{{sufijo}}",
   "anio": 2019,
   "genero": "Drama",
   "capitulos": [
@@ -92,7 +92,7 @@ Content-Type: application/json
 
 {
   "titulo": "Nueve capitulos",
-  "identificador": "nueve-{{sufijo}}",
+  "id_contenido": "nueve-{{sufijo}}",
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
@@ -114,7 +114,7 @@ POST {{urlBase}}/miniseries
 Content-Type: application/json
 
 {
-  "identificador": "sin-titulo-{{sufijo}}",
+  "id_contenido": "sin-titulo-{{sufijo}}",
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
@@ -129,7 +129,7 @@ Content-Type: application/json
 
 {
   "titulo": "Chernobyl (otra)",
-  "identificador": "chernobyl-{{sufijo}}",
+  "id_contenido": "chernobyl-{{sufijo}}",
   "anio": 2019,
   "genero": "Drama",
   "capitulos": [
@@ -144,7 +144,7 @@ Content-Type: application/json
 
 {
   "titulo": "Gambito de dama",
-  "identificador": "gambito-{{sufijo}}",
+  "id_contenido": "gambito-{{sufijo}}",
   "anio": 2020,
   "genero": "Drama",
   "capitulos": [
@@ -160,7 +160,7 @@ Content-Type: application/json
 
 {
   "titulo": "Band of Brothers",
-  "identificador": "bob-{{sufijo}}",
+  "id_contenido": "bob-{{sufijo}}",
   "anio": 2001,
   "genero": "Drama",
   "capitulos": [
@@ -175,7 +175,7 @@ Content-Type: application/json
 
 {
   "titulo": "The Night Of",
-  "identificador": "night-{{sufijo}}",
+  "id_contenido": "night-{{sufijo}}",
   "anio": 2016,
   "genero": "Policial",
   "capitulos": [
