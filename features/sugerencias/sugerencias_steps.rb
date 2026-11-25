@@ -23,7 +23,7 @@ def cargar_novedades(titulos)
 end
 
 def ver(titulo)
-  post_json '/visualizaciones', { email: 'yo@test.com', identificador: identificador_de(titulo) }
+  post_json '/visualizaciones', { email: 'yo@test.com', id_visualizable: identificador_de(titulo) }
   expect(last_response.status).to eq 201
 end
 

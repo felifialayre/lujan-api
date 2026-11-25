@@ -5,7 +5,7 @@ def buscar_visualizacion(id = @visualizacion['id'])
 end
 
 def finalizar_visualizacion(identificador)
-  post_json '/visualizaciones', { email: @email, identificador: identificador }
+  post_json '/visualizaciones', { email: @email, id_visualizable: identificador }
   expect(last_response.status).to eq 201
   JSON.parse(last_response.body)
 end

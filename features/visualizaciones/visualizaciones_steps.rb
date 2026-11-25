@@ -17,7 +17,7 @@ Y('no existe un visualizable con identificador {string}') do |identificador|
 end
 
 Cuando('la plataforma informa que el usuario con mail {string} visualizó el contenido {string}') do |email, identificador|
-  post_json '/visualizaciones', { email: email, identificador: identificador }
+  post_json '/visualizaciones', { email: email, id_visualizable: identificador }
 end
 
 Entonces('la operación es exitosa') do
@@ -27,7 +27,7 @@ Entonces('la operación es exitosa') do
   expect(visualizacion['id']).not_to be_nil
   expect(visualizacion.keys).to contain_exactly('id', 'usuario', 'visualizable')
   expect(visualizacion['usuario']).to include('id', 'email', 'chat_id')
-  expect(visualizacion['visualizable'].keys).to contain_exactly('identificador', 'titulo')
+  expect(visualizacion['visualizable'].keys).to contain_exactly('id_visualizable', 'titulo')
 end
 
 Entonces('la operación falla por visualizable inexistente') do

@@ -142,7 +142,7 @@ def serie_con_temporadas_a_json(serie)
 end
 
 def visualizable_a_json(visualizable)
-  { identificador: visualizable.identificador, titulo: visualizable.titulo }
+  { id_visualizable: visualizable.identificador, titulo: visualizable.titulo }
 end
 
 def contenido_a_json(contenido)
@@ -490,7 +490,7 @@ end
 post '/visualizaciones' do
   logger.debug("POST /visualizaciones: #{@params}")
   begin
-    visualizacion = sistema.registrar_visualizacion(@params[:email], @params[:identificador])
+    visualizacion = sistema.registrar_visualizacion(@params[:email], @params[:id_visualizable])
     status 201
     json(visualizacion_a_json(visualizacion))
   rescue UsuarioNoRegistrado, VisualizableInexistente => e
