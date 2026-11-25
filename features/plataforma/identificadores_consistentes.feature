@@ -131,7 +131,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando el cliente con mail "juan@gmail.com" pide sugerencias
       Entonces cada sugerencia se informa con su id_contenido
       Y las sugerencias incluyen el id_contenido "matrix"
-    @wip
+
     Escenario: NI17 - Detalle de contenido
       Dado que existe la película con id_contenido_visualizable "matrix"
       Cuando consulto el detalle del contenido con id_contenido "matrix"
