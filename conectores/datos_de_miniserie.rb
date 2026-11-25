@@ -7,7 +7,7 @@ class DatosDeMiniserie
     datos_de_capitulos = (datos[:capitulos] || []).map do |datos_capitulo|
       DatosDeCapitulo.desde_hash(datos_capitulo)
     end
-    new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero], datos_de_capitulos)
+    new(datos[:titulo], datos[:id_contenido], datos[:anio], datos[:genero], datos_de_capitulos)
   end
 
   def initialize(titulo, identificador, anio, genero, datos_de_capitulos)

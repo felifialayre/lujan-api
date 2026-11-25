@@ -46,7 +46,7 @@ end
 def alta_de_miniserie(titulo, genero, fecha, cantidad_de_capitulos)
   identificador = identificador_de(titulo)
   cargado_el(fecha) do
-    post_json '/miniseries', { identificador: identificador, titulo: titulo, anio: '2020',
+    post_json '/miniseries', { id_contenido: identificador, titulo: titulo, anio: '2020',
                                genero: genero,
                                capitulos: capitulos_de(identificador, 1, cantidad_de_capitulos) }
     expect(last_response.status).to eq 201
