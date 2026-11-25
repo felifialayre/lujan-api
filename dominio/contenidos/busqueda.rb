@@ -1,9 +1,15 @@
 class Busqueda
   def initialize(titulo)
-    @titulo = titulo
+    @titulo = normalizar(titulo)
   end
 
   def encuentra?(contenido)
-    contenido.titulo == @titulo
+    normalizar(contenido.titulo) == @titulo
+  end
+
+  private
+
+  def normalizar(titulo)
+    titulo.downcase
   end
 end

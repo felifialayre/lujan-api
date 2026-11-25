@@ -18,4 +18,11 @@ describe Busqueda do
 
     expect(busqueda.encuentra?(matrix)).to be false
   end
+
+  it 'deberia encontrar el contenido sin distinguir mayusculas' do
+    matrix = Pelicula.new('Matrix', 'matrix', 1999, 'Ciencia ficción')
+
+    expect(described_class.new('matrix').encuentra?(matrix)).to be true
+    expect(described_class.new('MATRIX').encuentra?(matrix)).to be true
+  end
 end
