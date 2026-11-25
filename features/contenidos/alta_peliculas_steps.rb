@@ -64,7 +64,7 @@ Entonces('el alta es parcial') do
 end
 
 Entonces('la película con identificador {string} está dada de alta') do |identificador|
-  response = Faraday.get("/peliculas?identificador=#{identificador}")
+  response = Faraday.get("/peliculas?id_contenido_visualizable=#{identificador}")
   expect(response.status).to eq 200
 
   parsed_response = JSON.parse(response.body)

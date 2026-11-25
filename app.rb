@@ -338,8 +338,8 @@ end
 get '/peliculas' do
   logger.debug("GET /peliculas: #{params}")
 
-  if params[:identificador]
-    pelicula = sistema.buscar_pelicula_por_identificador(params[:identificador])
+  if params[:id_contenido_visualizable]
+    pelicula = sistema.buscar_pelicula_por_identificador(params[:id_contenido_visualizable])
     halt 404, json({ error: 'Pelicula no encontrada' }) if pelicula.nil?
 
     status 200
