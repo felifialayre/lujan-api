@@ -139,7 +139,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Entonces el detalle informa el contenido con id_contenido "matrix"
 
   Regla: El identificador de un usuario se llama id_usuario
-    @wip
+
     Escenario: NI18 - Alta de usuario
       Cuando se registra el cliente con mail "juan@gmail.com" y chat_id 123
       Entonces la respuesta informa el usuario con su id_usuario
