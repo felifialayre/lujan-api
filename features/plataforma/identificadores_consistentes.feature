@@ -57,7 +57,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando consulto la miniserie con id_contenido "chernobyl"
       Entonces la respuesta informa la miniserie con id_contenido "chernobyl"
       Y la respuesta informa el capítulo con id_visualizable "chernobyl-01"
-    @wip
+
     Escenario: NI9 - Agregar capítulo a una miniserie
       Dado que existe la miniserie con id_contenido "chernobyl" con el capítulo con id_visualizable "chernobyl-01"
       Cuando agrego a la miniserie con id_contenido "chernobyl" el capítulo con id_visualizable "chernobyl-02"
