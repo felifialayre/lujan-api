@@ -100,3 +100,13 @@ Entonces('la temporada {int} informa el capítulo con id_visualizable {string}')
   temporada = JSON.parse(@response.body)['temporadas'].find { |una| una['numero'] == numero }
   expect(temporada['capitulos']).to include(a_hash_including('id_visualizable' => id_visualizable))
 end
+
+Cuando('agrego a la temporada {int} de la serie con id_contenido {string} el capítulo con id_visualizable {string}') do
+|numero, id_contenido, id_visualizable|
+  capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => 'Mentiras' }
+  @response = enviar("/series/#{id_contenido}/temporadas/#{numero}/capitulos", capitulo)
+end
+
+Entonces('la respuesta informa el capítulo con id_visualizable {string}') do |id_visualizable|
+  expect(JSON.parse(@response.body)).to include('id_visualizable' => id_visualizable)
+end
