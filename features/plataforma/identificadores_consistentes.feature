@@ -37,7 +37,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando consulto la serie con id_contenido "dark"
       Entonces la respuesta informa la serie con id_contenido "dark"
       Y la temporada 1 informa el capítulo con id_visualizable "dark-1x01"
-    @wip
+
     Escenario: NI6 - Agregar capítulo a una serie
       Dado que existe la serie con id_contenido "dark" con el capítulo con id_visualizable "dark-1x01" en la temporada 1
       Cuando agrego a la temporada 1 de la serie con id_contenido "dark" el capítulo con id_visualizable "dark-1x02"
