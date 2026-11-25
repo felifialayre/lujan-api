@@ -10,7 +10,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Entonces el alta se da exitosamente
       Y la respuesta informa la película registrada con id_contenido_visualizable "matrix"
       Y la respuesta no informa el campo "id"
-    @wip
+
     Escenario: NI2 - Rechazo en el lote de películas
       Dado un lote con la película válida con id_contenido_visualizable "matrix" y la película con id_contenido_visualizable "alien" sin el campo "titulo"
       Cuando envío el lote
