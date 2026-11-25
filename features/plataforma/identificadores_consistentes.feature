@@ -108,7 +108,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando el cliente con mail "juan@gmail.com" consulta las novedades
       Entonces cada novedad se informa con su id_contenido
       Y las novedades incluyen los id_contenido "matrix", "dark" y "chernobyl"
-    @wip
+
     Escenario: NI14 - Likes semanales
       Dado que hoy es "2026-11-17"
       Y que el cliente con mail "juan@gmail.com" está registrado
