@@ -10,4 +10,12 @@ describe Busqueda do
 
     expect(busqueda.encuentra?(matrix)).to be true
   end
+
+  it 'deberia no encontrar un contenido con otro titulo' do
+    matrix = Pelicula.new('Matrix', 'matrix', 1999, 'Ciencia ficción')
+
+    busqueda = described_class.new('Alien')
+
+    expect(busqueda.encuentra?(matrix)).to be false
+  end
 end
