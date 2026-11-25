@@ -17,7 +17,7 @@ end
 
 Dado('que otro cliente agregó {string} a su lista') do |identificador|
   registrar_usuario('otro@test.com', CHAT_ID_DE_OTRO_CLIENTE)
-  post_json "/usuarios/#{CHAT_ID_DE_OTRO_CLIENTE}/lista", { identificador: identificador }
+  post_json "/usuarios/#{CHAT_ID_DE_OTRO_CLIENTE}/lista", { id_contenido: identificador }
   expect(last_response.status).to eq 201
 end
 

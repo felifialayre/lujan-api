@@ -1,7 +1,7 @@
 require 'json'
 
 def agregar_a_mi_lista(identificador)
-  post_json "/usuarios/#{CHAT_ID_DE_PRUEBA}/lista", { identificador: identificador }
+  post_json "/usuarios/#{CHAT_ID_DE_PRUEBA}/lista", { id_contenido: identificador }
 end
 
 def contenidos_de_mi_lista
