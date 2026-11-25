@@ -1552,7 +1552,7 @@
                         "description": "Posición de la película dentro del lote (base 0)",
                         "example": 1
                     },
-                    "identificador": {
+                    "id_contenido_visualizable": {
                         "type": "string",
                         "example": "nf-0099",
                         "description": "Identificador de la película rechazada, o 'sin_identificador' si el request no lo trajo"
