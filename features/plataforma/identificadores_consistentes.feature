@@ -51,7 +51,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Entonces el alta se da exitosamente
       Y la respuesta informa la miniserie con id_contenido "chernobyl"
       Y la respuesta no informa el campo "id"
-    @wip
+
     Escenario: NI8 - Consulta de miniserie
       Dado que existe la miniserie con id_contenido "chernobyl" con el capítulo con id_visualizable "chernobyl-01"
       Cuando consulto la miniserie con id_contenido "chernobyl"
