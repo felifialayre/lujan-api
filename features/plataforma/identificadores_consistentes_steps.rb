@@ -42,3 +42,18 @@ end
 Entonces('el motivo del rechazo es campos faltantes') do
   expect(@rechazo['motivo']).to eq 'campos_faltantes'
 end
+
+Dado('que existe la película con id_contenido_visualizable {string}') do |id_contenido_visualizable|
+  registrar_pelicula(id_contenido_visualizable)
+end
+
+Cuando('consulto la película con id_contenido_visualizable {string}') do |id_contenido_visualizable|
+  @response = Faraday.get("/peliculas?id_contenido_visualizable=#{id_contenido_visualizable}")
+end
+
+Entonces('la respuesta informa la película con id_contenido_visualizable {string}') do
+|id_contenido_visualizable|
+  expect(@response.status).to eq 200
+  pelicula = JSON.parse(@response.body)
+  expect(pelicula).to include('id_contenido_visualizable' => id_contenido_visualizable)
+end
