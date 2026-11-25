@@ -29,7 +29,6 @@ Característica: US09 - Buscar por título
 
   Regla: La búsqueda no distingue mayúsculas ni tildes
 
-    @wip
     Esquema del escenario: BT4 - Busco un título sin respetar mayúsculas ni tildes y la plataforma lo encuentra
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la película "Matrix" de género "Ciencia ficción"
