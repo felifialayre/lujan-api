@@ -80,6 +80,10 @@ class Catalogo
     @series.solo_series
   end
 
+  def todas_las_miniseries
+    @series.solo_miniseries
+  end
+
   def todos_los_contenidos
     todas_las_peliculas + @series.todas
   end

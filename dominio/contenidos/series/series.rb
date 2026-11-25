@@ -22,4 +22,8 @@ class Series
   def solo_series
     todas.reject(&:miniserie?)
   end
+
+  def solo_miniseries
+    todas.select(&:miniserie?)
+  end
 end
