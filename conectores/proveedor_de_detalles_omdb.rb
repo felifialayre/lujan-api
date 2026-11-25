@@ -13,7 +13,9 @@ class ProveedorDeDetallesOMDB < ProveedorDeDetalles
     @api_key = api_key
     @url_base = url_base
     @conexion = Faraday.new do |faraday|
-      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info
+      faraday.response :logger, logger, headers: false, bodies: true, log_level: :info do |log|
+        log.filter(/(apikey=)[^&\s]+/, '\1[FILTRADO]')
+      end
     end
   end
 

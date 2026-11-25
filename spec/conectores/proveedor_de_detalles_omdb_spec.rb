@@ -68,4 +68,14 @@ describe ProveedorDeDetallesOMDB do
 
     expect(log.string).to include('"Director":"Lana Wachowski"')
   end
+
+  it 'deberia registrar el pedido a OMDB sin mostrar la api key' do
+    log = StringIO.new
+    stub_omdb('Matrix', { 'Response' => 'True' })
+
+    described_class.new(api_key, logger: Logger.new(log)).informacion_de('Matrix')
+
+    expect(log.string).to include('apikey=[FILTRADO]')
+    expect(log.string).not_to include(api_key)
+  end
 end
