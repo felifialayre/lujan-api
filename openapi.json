@@ -2017,7 +2017,7 @@
                 "type": "object",
                 "description": "Película, serie o miniserie del catálogo",
                 "properties": {
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "description": "Identificador del contenido, para pedir sus detalles",
                         "example": "nf-0001"
@@ -2076,13 +2076,13 @@
                 "type": "object",
                 "description": "Detalles de un contenido: los datos propios, que siempre están, más los que aporta OMDB. Los campos de OMDB se omiten cuando no están disponibles.",
                 "required": [
-                    "identificador",
+                    "id_contenido",
                     "titulo",
                     "tipo",
                     "genero"
                 ],
                 "properties": {
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "description": "Identificador del contenido",
                         "example": "nf-0001"
@@ -2210,7 +2210,7 @@
             "Response201AgregarAMiLista": {
                 "type": "object",
                 "properties": {
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "example": "pel-001"
                     },

@@ -61,7 +61,7 @@
 #
 #    Caso 3: OMDB no conoce el titulo
 #    6. 201: se carga "Gambito de dama" (en castellano).
-#    7. 200 con SOLO los datos propios: identificador, titulo, tipo y genero.
+#    7. 200 con SOLO los datos propios: id_contenido, titulo, tipo y genero.
 #       Ningun campo de OMDB. Es el mismo resultado que si OMDB estuviera
 #       caido: desde afuera no se distingue, y el bot muestra
 #       "No hay mas informacion disponible".
