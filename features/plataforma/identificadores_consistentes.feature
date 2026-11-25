@@ -91,7 +91,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando la plataforma informa que el cliente con mail "juan@gmail.com" visualizó el id_visualizable "matrix"
       Entonces la respuesta informa la visualización con su id_visualizacion
       Y la respuesta no informa el campo "id"
-    @wip
+
     Escenario: NI12 - Calificar una visualización
       Dado que la plataforma informó que el cliente con mail "juan@gmail.com" visualizó el id_visualizable "matrix"
       Cuando el cliente califica con 4 esa visualización
