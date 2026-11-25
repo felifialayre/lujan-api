@@ -19,3 +19,26 @@ Entonces('la respuesta no informa el campo {string}') do |campo|
   campos = informados.flat_map(&:keys)
   expect(campos).not_to include(campo)
 end
+
+Dado('un lote con la película válida con id_contenido_visualizable {string} y la película con id_contenido_visualizable {string} sin el campo {string}') do
+|id_valida, id_incompleta, campo|
+  valida = { 'titulo' => 'Matrix', 'id_contenido_visualizable' => id_valida,
+             'anio' => 1999, 'genero' => 'Ciencia ficción' }
+  incompleta = { 'titulo' => 'Alien', 'id_contenido_visualizable' => id_incompleta,
+                 'anio' => 1979, 'genero' => 'Terror' }
+  incompleta.delete(campo)
+  @lote = [valida, incompleta]
+end
+
+Entonces('la respuesta informa como rechazada la película con id_contenido_visualizable {string}') do
+|id_contenido_visualizable|
+  rechazadas = JSON.parse(@response.body)['rechazadas']
+  @rechazo = rechazadas.find do |rechazo|
+    rechazo['id_contenido_visualizable'] == id_contenido_visualizable
+  end
+  expect(@rechazo).not_to be_nil
+end
+
+Entonces('el motivo del rechazo es campos faltantes') do
+  expect(@rechazo['motivo']).to eq 'campos_faltantes'
+end
