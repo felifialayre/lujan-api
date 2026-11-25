@@ -449,6 +449,13 @@ post '/series/:id_contenido/temporadas/:numero/capitulos' do
   end
 end
 
+get '/contenidos' do
+  logger.debug("GET /contenidos: #{params}")
+  contenidos = sistema.buscar_contenidos(entero(params, :chat_id), params[:titulo])
+  status 200
+  json({ contenidos: contenidos.map { |contenido| contenido_a_json(contenido) } })
+end
+
 get '/contenidos/:id_contenido' do
   logger.debug("GET #{request.path_info}")
   begin
