@@ -5,7 +5,6 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
   Para integrarme sin tener que adivinar qué representa cada campo
 
   Regla: El identificador de una película se llama id_contenido_visualizable, porque es un contenido y un visualizable
-    @wip
     Escenario: NI1 - Alta de película
       Cuando envío la película "Matrix" con id_contenido_visualizable "matrix", año "1999" y género "Ciencia ficción"
       Entonces el alta se da exitosamente
