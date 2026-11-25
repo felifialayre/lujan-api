@@ -21,6 +21,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Dado que existe la película con id_contenido_visualizable "matrix"
       Cuando consulto la película con id_contenido_visualizable "matrix"
       Entonces la respuesta informa la película con id_contenido_visualizable "matrix"
+      Y la respuesta no informa el campo "id"
 
   Regla: El identificador de una serie se llama id_contenido y el de sus capítulos id_visualizable
     @wip
