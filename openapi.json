@@ -1524,13 +1524,16 @@
                     },
                     "registradas": {
                         "type": "array",
-                        "description": "Identificadores de las películas dadas de alta",
+                        "description": "Películas dadas de alta",
                         "items": {
-                            "type": "string"
-                        },
-                        "example": [
-                            "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
-                        ]
+                            "type": "object",
+                            "properties": {
+                                "id_contenido_visualizable": {
+                                    "type": "string",
+                                    "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
+                                }
+                            }
+                        }
                     },
                     "rechazadas": {
                         "type": "array",
