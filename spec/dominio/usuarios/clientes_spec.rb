@@ -8,6 +8,7 @@ describe Clientes do
   let(:clientes) { described_class.new(repositorio) }
 
   it 'deberia registrar un cliente con su email y su chat_id' do
+    allow(repositorio).to receive(:buscar_con_chat_id).with(123).and_return(nil)
     allow(repositorio).to receive(:save) { |usuario| usuario }
 
     usuario = clientes.registrar('juan@test.com', 123)
@@ -15,6 +16,18 @@ describe Clientes do
     expect(usuario.email).to eq 'juan@test.com'
     expect(usuario.chat_id).to eq 123
     expect(repositorio).to have_received(:save).with(usuario)
+  end
+
+  it 'deberia rechazar el registro con un chat_id ya registrado' do
+    registrado = Usuario.new('juan@test.com', 123, 1)
+    allow(repositorio).to receive(:buscar_con_chat_id).with(123).and_return(registrado)
+    allow(repositorio).to receive(:save)
+
+    expect { clientes.registrar('otro@test.com', 123) }
+      .to raise_error(ChatIdYaRegistrado) do |error|
+        expect(error.motivo).to eq 'chat_id_ya_registrado'
+      end
+    expect(repositorio).not_to have_received(:save)
   end
 
   it 'deberia rechazar el registro sin chat_id' do

@@ -1,6 +1,16 @@
 # ------ Errores de usuario ------
 class EmailInvalido < StandardError; end
 
+class ChatIdYaRegistrado < StandardError
+  def initialize(mensaje = 'El chat_id ya está registrado')
+    super
+  end
+
+  def motivo
+    'chat_id_ya_registrado'
+  end
+end
+
 # ------  Errores de lote ------
 
 class LoteDemasiadoGrande < StandardError; end

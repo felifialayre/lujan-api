@@ -8,6 +8,8 @@ class Clientes
 
   def registrar(email, chat_id)
     usuario = Usuario.new(email, chat_id)
+    raise ChatIdYaRegistrado if cliente_con_chat_id(chat_id)
+
     @repositorio_usuarios.save(usuario)
     usuario
   end

@@ -149,6 +149,7 @@ describe Sistema do
   end
 
   it 'deberia crear un usuario con email y chat_id' do
+    allow(repositorio_usuarios).to receive(:buscar_con_chat_id).with(123).and_return(nil)
     allow(repositorio_usuarios).to receive(:save) { |usuario| usuario }
 
     usuario = sistema.crear_usuario('juan@test.com', 123)
