@@ -98,7 +98,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Entonces la respuesta informa la calificación con el id_visualizacion de esa visualización
 
   Regla: Cuando puede ser una película, una serie o una miniserie, el identificador se llama id_contenido
-    @wip
+
     Escenario: NI13 - Novedades
       Dado que hoy es "2026-11-15"
       Y que el cliente con mail "juan@gmail.com" está registrado
