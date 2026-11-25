@@ -187,7 +187,7 @@ POST {{urlBase}}/usuarios/{{chatId}}/lista
 Content-Type: application/json
 
 {
-  "identificador": "dark-t1-c1"
+  "id_contenido": "dark-t1-c1"
 }
 
 ###
@@ -197,7 +197,7 @@ POST {{urlBase}}/usuarios/{{chatId}}/lista
 Content-Type: application/json
 
 {
-  "identificador": "no-existe"
+  "id_contenido": "no-existe"
 }
 
 ###
@@ -207,7 +207,7 @@ POST {{urlBase}}/usuarios/999999999/lista
 Content-Type: application/json
 
 {
-  "identificador": "matrix"
+  "id_contenido": "matrix"
 }
 
 ###

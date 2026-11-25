@@ -438,7 +438,7 @@
                 }
             }
         },
-        "/series/{identificador_serie}/temporadas/{numero}/capitulos": {
+        "/series/{id_contenido}/temporadas/{numero}/capitulos": {
             "post": {
                 "summary": "Agregar un capítulo a una temporada de una serie",
                 "description": "Agrega un capítulo a la temporada indicada. Si la temporada no existe en la serie, se crea.",
@@ -448,7 +448,7 @@
                 ],
                 "parameters": [
                     {
-                        "name": "identificador_serie",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador de la serie",
@@ -512,7 +512,7 @@
                 }
             }
         },
-        "/visualizaciones/{id}/calificacion": {
+        "/visualizaciones/{id_visualizacion}/calificacion": {
             "post": {
                 "summary": "Calificar una visualización",
                 "description": "Registra la calificación del usuario: un puntaje del 1 al 5. Se puede volver a calificar la misma visualización y queda la última. Si el puntaje es inválido, se rechaza y la visualización sigue pendiente de calificación.",
@@ -522,7 +522,7 @@
                 ],
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "id_visualizacion",
                         "in": "path",
                         "required": true,
                         "description": "Id de la visualización",
@@ -622,7 +622,7 @@
                 }
             }
         },
-        "/visualizaciones/{id}": {
+        "/visualizaciones/{id_visualizacion}": {
             "get": {
                 "summary": "Obtener una visualización",
                 "description": "Devuelve la visualización con ese id, con su calificación y su estado.",
@@ -632,7 +632,7 @@
                 ],
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "id_visualizacion",
                         "in": "path",
                         "required": true,
                         "description": "Id de la visualización",
@@ -666,17 +666,17 @@
                 }
             }
         },
-        "/series/{identificador}": {
+        "/series/{id_contenido}": {
             "get": {
                 "summary": "Obtener una serie",
-                "description": "Devuelve la serie con ese identificador, con sus temporadas y los capítulos de cada una. Si el identificador es de una miniserie devuelve 404: las miniseries se consultan por /miniseries/{identificador}.",
+                "description": "Devuelve la serie con ese identificador, con sus temporadas y los capítulos de cada una. Si el identificador es de una miniserie devuelve 404: las miniseries se consultan por /miniseries/{id_contenido}.",
                 "operationId": "Obtener serie",
                 "tags": [
                     "series"
                 ],
                 "parameters": [
                     {
-                        "name": "identificador",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador de la serie",
@@ -782,17 +782,17 @@
                 }
             }
         },
-        "/miniseries/{identificador}": {
+        "/miniseries/{id_contenido}": {
             "get": {
                 "summary": "Obtener una miniserie",
-                "description": "Devuelve la miniserie con ese identificador y sus capítulos. Si el identificador es de una serie, devuelve 404: las series se consultan por /series/{identificador}.",
+                "description": "Devuelve la miniserie con ese identificador y sus capítulos. Si el identificador es de una serie, devuelve 404: las series se consultan por /series/{id_contenido}.",
                 "operationId": "Obtener miniserie",
                 "tags": [
                     "miniseries"
                 ],
                 "parameters": [
                     {
-                        "name": "identificador",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador de la miniserie",
@@ -826,7 +826,7 @@
                 }
             }
         },
-        "/miniseries/{identificador_miniserie}/capitulos": {
+        "/miniseries/{id_contenido}/capitulos": {
             "post": {
                 "summary": "Agregar un capítulo a una miniserie",
                 "description": "Agrega un capítulo a la única temporada de la miniserie, de a uno. Si el capítulo la haría superar los 8, se rechaza y no se guarda nada. No se elige temporada: a una miniserie no se le puede agregar una segunda.",
@@ -836,7 +836,7 @@
                 ],
                 "parameters": [
                     {
-                        "name": "identificador_miniserie",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador de la miniserie",
@@ -890,7 +890,7 @@
                 }
             }
         },
-        "/contenidos/{identificador}": {
+        "/contenidos/{id_contenido}": {
             "get": {
                 "summary": "Obtener los detalles de un contenido",
                 "description": "Devuelve los datos que ya tenemos del contenido (título, tipo y género) junto con los que aporta OMDB, que se consultan por título: director, idioma original y, según el tipo, la duración (películas) o la cantidad de temporadas (series y miniseries). Si OMDB no está disponible o no conoce el título, se devuelven sólo los datos propios. Los campos que OMDB no tiene se omiten de la respuesta. La cantidad de episodios no se devuelve: OMDB no la expone en una sola consulta.",
@@ -900,7 +900,7 @@
                 ],
                 "parameters": [
                     {
-                        "name": "identificador",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador de la película, serie o miniserie",
@@ -1320,7 +1320,7 @@
                 }
             }
         },
-        "/usuarios/{chat_id}/lista/{identificador}": {
+        "/usuarios/{chat_id}/lista/{id_contenido}": {
             "delete": {
                 "summary": "Sacar un contenido de mi lista",
                 "description": "Saca una película, una serie o una miniserie de la lista del cliente. La operación es idempotente: si el contenido no estaba en la lista, o no existe, también responde 204 y la lista queda igual. Un contenido que se sacó se puede volver a agregar. El chat_id debe ser un número entero, si no, se devuelve 400. El cliente debe estar registrado, si no, se devuelve 404.",
@@ -1341,7 +1341,7 @@
                         }
                     },
                     {
-                        "name": "identificador",
+                        "name": "id_contenido",
                         "in": "path",
                         "required": true,
                         "description": "Identificador del contenido a sacar",
@@ -1403,7 +1403,7 @@
             "Response201CrearUsuario": {
                 "type": "object",
                 "properties": {
-                    "id": {
+                    "id_usuario": {
                         "type": "integer",
                         "example": 1
                     },
@@ -1421,7 +1421,7 @@
             "Usuario": {
                 "type": "object",
                 "properties": {
-                    "id": {
+                    "id_usuario": {
                         "type": "integer",
                         "example": 1
                     },
@@ -2155,9 +2155,9 @@
             "RegistroDeLikes": {
                 "type": "object",
                 "properties": {
-                    "contenido": {
+                    "id_contenido": {
                         "type": "string",
-                        "description": "Identificador de la película o de la serie",
+                        "description": "Identificador de la película, la serie o la miniserie",
                         "example": "pel-001"
                     },
                     "likes": {
@@ -2198,10 +2198,10 @@
             "RequestAgregarAMiLista": {
                 "type": "object",
                 "required": [
-                    "identificador"
+                    "id_contenido"
                 ],
                 "properties": {
-                    "identificador": {
+                    "id_contenido": {
                         "type": "string",
                         "example": "pel-001"
                     }
