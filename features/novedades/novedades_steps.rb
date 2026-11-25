@@ -17,7 +17,7 @@ def identificador_de(titulo)
 end
 
 def alta_de_pelicula(titulo, genero, fecha)
-  pelicula = { titulo: titulo, identificador: identificador_de(titulo),
+  pelicula = { titulo: titulo, id_contenido_visualizable: identificador_de(titulo),
                anio: 1999, genero: genero }
   cargado_el(fecha) do
     post_json '/peliculas', { peliculas: [pelicula] }

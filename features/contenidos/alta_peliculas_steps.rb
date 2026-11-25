@@ -4,7 +4,7 @@ def enviar_lote(peliculas)
 end
 
 def pelicula_valida(numero)
-  { titulo: "Pelicula #{numero}", identificador: format('nf-%04d', numero),
+  { titulo: "Pelicula #{numero}", id_contenido_visualizable: format('nf-%04d', numero),
     anio: 1999, genero: 'Ciencia ficción' }
 end
 
@@ -13,13 +13,14 @@ Dado('un lote de {int} películas válidas') do |cantidad|
 end
 
 Dado('el lote incluye la película {string} sin el campo {string}') do |identificador, campo|
-  pelicula = pelicula_valida(@lote.size + 1).merge(identificador: identificador)
+  pelicula = pelicula_valida(@lote.size + 1).merge(id_contenido_visualizable: identificador)
   pelicula.delete(campo.to_sym)
   @lote << pelicula
 end
 
 Dado('que existe la película {string} con identificador {string}') do |titulo, identificador|
-  pelicula = { titulo: titulo, identificador: identificador, anio: 1999, genero: 'Ciencia ficción' }
+  pelicula = { titulo: titulo, id_contenido_visualizable: identificador, anio: 1999,
+               genero: 'Ciencia ficción' }
   response = enviar_lote([pelicula])
   expect(response.status).to eq 201
 end
@@ -27,7 +28,8 @@ end
 Cuando('envío la película {string} con identificador {string}, año {string} y género {string}') do
 |titulo, identificador, anio, genero|
 
-  pelicula = { titulo: titulo, identificador: identificador, anio: anio, genero: genero }
+  pelicula = { titulo: titulo, id_contenido_visualizable: identificador, anio: anio,
+               genero: genero }
   @response = enviar_lote([pelicula])
 end
 
@@ -36,7 +38,7 @@ Dado('un lote vacío') do
 end
 
 Dado('un lote con una película {string} sin el campo {string}') do |identificador, campo|
-  pelicula = pelicula_valida(1).merge(identificador: identificador)
+  pelicula = pelicula_valida(1).merge(id_contenido_visualizable: identificador)
   pelicula.delete(campo.to_sym)
   @lote = [pelicula]
 end
@@ -45,7 +47,7 @@ Dado('un lote con películas válidas de identificadores {string}, {string} y {s
 |identificador1, identificador2, identificador3|
   identificadores = [identificador1, identificador2, identificador3]
   @lote = identificadores.each_with_index.map do |identificador, indice|
-    pelicula_valida(indice + 1).merge(identificador: identificador)
+    pelicula_valida(indice + 1).merge(id_contenido_visualizable: identificador)
   end
 end
 

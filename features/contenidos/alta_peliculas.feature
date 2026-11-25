@@ -41,11 +41,11 @@ Característica: Alta de películas
     Y la cantidad de películas dadas de alta es 0
 
     Ejemplos:
-      | campo         |
-      | titulo        |
-      | identificador |
-      | anio          |
-      | genero        |
+      | campo                     |
+      | titulo                    |
+      | id_contenido_visualizable |
+      | anio                      |
+      | genero                    |
 
   Escenario: AP7 - Una película con un identificador que ya existe se rechaza
     Dado que existe la película "Matrix" con identificador "nf-0001"

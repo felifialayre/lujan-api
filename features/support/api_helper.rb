@@ -11,7 +11,7 @@ def registrar_usuario(email, chat_id = CHAT_ID_DE_PRUEBA)
 end
 
 def registrar_pelicula(identificador)
-  pelicula = { titulo: "Pelicula #{identificador}", identificador: identificador,
+  pelicula = { titulo: "Pelicula #{identificador}", id_contenido_visualizable: identificador,
                anio: 1999, genero: 'Ciencia ficción' }
   post_json '/peliculas', { peliculas: [pelicula] }
   expect(last_response.status).to eq 201

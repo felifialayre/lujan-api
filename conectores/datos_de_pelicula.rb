@@ -13,7 +13,7 @@ class DatosDePelicula
   end
 
   def self.desde_hash(datos)
-    new(datos[:titulo], datos[:identificador], datos[:anio], datos[:genero])
+    new(datos[:titulo], datos[:id_contenido_visualizable], datos[:anio], datos[:genero])
   end
 
   def initialize(titulo, identificador, anio, genero)

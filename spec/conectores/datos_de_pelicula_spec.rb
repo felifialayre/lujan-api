@@ -3,7 +3,7 @@ require_relative '../../conectores/datos_de_pelicula'
 
 describe DatosDePelicula do
   it 'deberia construirse desde un hash' do
-    datos = described_class.desde_hash({ titulo: 'Matrix', identificador: 'nf-0001',
+    datos = described_class.desde_hash({ titulo: 'Matrix', id_contenido_visualizable: 'nf-0001',
                                          anio: 1999, genero: 'Ciencia ficción' })
 
     expect(datos.titulo).to eq 'Matrix'
@@ -13,7 +13,7 @@ describe DatosDePelicula do
   end
 
   it 'deberia dejar en nil el campo que el hash no trae' do
-    datos = described_class.desde_hash({ identificador: 'nf-0001', anio: 1999,
+    datos = described_class.desde_hash({ id_contenido_visualizable: 'nf-0001', anio: 1999,
                                          genero: 'Ciencia ficción' })
 
     expect(datos.titulo).to be_nil
@@ -26,9 +26,9 @@ describe DatosDePelicula do
   end
 
   it 'deberia construir un lote con un dato por cada hash' do
-    lote = described_class.desde_lote([{ titulo: 'Matrix', identificador: 'nf-0001',
+    lote = described_class.desde_lote([{ titulo: 'Matrix', id_contenido_visualizable: 'nf-0001',
                                          anio: 1999, genero: 'Ciencia ficción' },
-                                       { titulo: 'Inception', identificador: 'nf-0002',
+                                       { titulo: 'Inception', id_contenido_visualizable: 'nf-0002',
                                          anio: 2010, genero: 'Acción' }])
 
     expect(lote.size).to eq 2
