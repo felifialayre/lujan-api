@@ -117,7 +117,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Cuando Netflix pide los likes y dislikes de la semana
       Entonces el informe contiene un registro con id_contenido "matrix" con 1 like, 0 dislikes y 0 neutrales
       Y ningún registro informa el campo "contenido"
-    @wip
+
     Escenario: NI15 - Agregar a mi lista
       Dado que el cliente con mail "juan@gmail.com" está registrado
       Y que existe la película con id_contenido_visualizable "matrix"
