@@ -68,7 +68,7 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
 
     Antecedentes:
       Dado que el cliente con mail "juan@gmail.com" está registrado
-    @wip
+
     Esquema del escenario: NI10 - Registrar visualización
       Dado que existe <visualizable> con <campo> "<identificador>"
       Cuando la plataforma informa que el cliente con mail "juan@gmail.com" visualizó el id_visualizable "<identificador>"
