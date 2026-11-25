@@ -80,3 +80,13 @@ Característica: US09 - Buscar por título
       Cuando el cliente busca el título "Matrix"
       Entonces se le pide que se registre
       Y no se le muestran resultados
+
+  Regla: Una búsqueda sin título se rechaza
+
+    @wip
+    Escenario: BT9 - Busco sin indicar un título y la plataforma rechaza la búsqueda
+      Dado que el cliente con mail "juan@..." está registrado
+      Y que existe la película "Matrix" de género "Ciencia ficción"
+      Cuando el cliente busca sin indicar un título
+      Entonces se rechaza la búsqueda
+      Y no se le muestran resultados
