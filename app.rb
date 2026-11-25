@@ -391,6 +391,12 @@ post '/miniseries/:identificador_miniserie/capitulos' do
   end
 end
 
+get '/miniseries' do
+  logger.debug('GET /miniseries')
+  status 200
+  json(sistema.miniseries.map { |miniserie| serie_con_tipo_a_json(miniserie) })
+end
+
 get '/miniseries/:identificador' do
   logger.debug("GET #{request.path_info}")
   begin
