@@ -146,7 +146,7 @@ def visualizable_a_json(visualizable)
 end
 
 def contenido_a_json(contenido)
-  { identificador: contenido.identificador, titulo: contenido.titulo,
+  { id_contenido: contenido.identificador, titulo: contenido.titulo,
     tipo: NOMBRES_DE_TIPO.fetch(contenido.tipo), genero: contenido.genero }
 end
 

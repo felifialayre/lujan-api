@@ -25,8 +25,8 @@ end
 Entonces('{string} se agrega a mi lista') do |identificador|
   expect(last_response.status).to eq 201
   contenido = JSON.parse(last_response.body)
-  expect(contenido['identificador']).to eq identificador
-  expect(contenido.keys).to contain_exactly('identificador', 'titulo', 'tipo', 'genero')
+  expect(contenido['id_contenido']).to eq identificador
+  expect(contenido.keys).to contain_exactly('id_contenido', 'titulo', 'tipo', 'genero')
   expect(veces_en_mi_lista(identificador)).to eq 1
 end
 

@@ -3,7 +3,7 @@ require 'json'
 CHAT_ID_DE_OTRO_CLIENTE = CHAT_ID_DE_PRUEBA + 1
 
 def identificadores_en_mi_lista
-  JSON.parse(last_response.body)['contenidos'].map { |contenido| contenido['identificador'] }
+  JSON.parse(last_response.body)['contenidos'].map { |contenido| contenido['id_contenido'] }
 end
 
 def expect_mi_lista_con(*identificadores)

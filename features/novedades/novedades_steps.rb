@@ -109,7 +109,7 @@ end
 
 Entonces('no se le muestra la novedad {string}') do |titulo_o_identificador|
   expect(novedades.map { |una| una['titulo'] }).not_to include titulo_o_identificador
-  expect(novedades.map { |una| una['identificador'] }).not_to include titulo_o_identificador
+  expect(novedades.map { |una| una['id_contenido'] }).not_to include titulo_o_identificador
 end
 
 Entonces('se le muestra/muestran {int} novedad/novedades') do |cantidad|
@@ -133,5 +133,5 @@ end
 Entonces('puede elegir la novedad {string} para ver sus detalles') do |titulo|
   novedad_mostrada = novedad(titulo)
   expect(novedad_mostrada).not_to be_nil
-  expect(novedad_mostrada['identificador']).not_to be_empty
+  expect(novedad_mostrada['id_contenido']).not_to be_empty
 end
