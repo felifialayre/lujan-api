@@ -57,3 +57,10 @@ Entonces('la respuesta informa la película con id_contenido_visualizable {strin
   pelicula = JSON.parse(@response.body)
   expect(pelicula).to include('id_contenido_visualizable' => id_contenido_visualizable)
 end
+
+Cuando('envío la película {string} con el campo {string} en lugar de {string}') do
+|titulo, campo_viejo, _campo_nuevo|
+  pelicula = { 'titulo' => titulo, campo_viejo => 'matrix', 'anio' => 1999,
+               'genero' => 'Ciencia ficción' }
+  @response = enviar_lote([pelicula])
+end

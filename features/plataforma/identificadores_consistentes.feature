@@ -145,7 +145,6 @@ Característica: TS26 - Nombres de identificadores consistentes en la API
       Y la respuesta no informa el campo "id"
 
   Regla: Los nombres viejos ya no se aceptan
-    @wip
     Escenario: NI19 - Nombre viejo
       Cuando envío la película "Matrix" con el campo "identificador" en lugar de "id_contenido_visualizable"
       Entonces el alta falla
