@@ -64,3 +64,20 @@ Cuando('envío la película {string} con el campo {string} en lugar de {string}'
                'genero' => 'Ciencia ficción' }
   @response = enviar_lote([pelicula])
 end
+
+def enviar(ruta, cuerpo)
+  Faraday.post(ruta, cuerpo.to_json, { 'Content-Type' => 'application/json' })
+end
+
+Cuando('envío la serie {string} con id_contenido {string} y una temporada {int} con el capítulo con id_visualizable {string}') do
+|titulo, id_contenido, numero, id_visualizable|
+  capitulo = { 'id_visualizable' => id_visualizable, 'titulo' => 'Secretos' }
+  temporada = { 'numero' => numero, 'capitulos' => [capitulo] }
+  serie = { 'titulo' => titulo, 'id_contenido' => id_contenido, 'anio' => 2017,
+            'genero' => 'Misterio', 'temporadas' => [temporada] }
+  @response = enviar('/series', serie)
+end
+
+Entonces('la respuesta informa la serie con id_contenido {string}') do |id_contenido|
+  expect(JSON.parse(@response.body)).to include('id_contenido' => id_contenido)
+end
