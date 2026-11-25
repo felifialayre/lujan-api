@@ -2,7 +2,7 @@ require 'cgi'
 require 'json'
 
 def resultados
-  JSON.parse(last_response.body)['contenidos']
+  JSON.parse(last_response.body)['contenidos'].to_a
 end
 
 def resultado(titulo)
@@ -32,5 +32,9 @@ end
 
 Entonces('se le informa que la plataforma no tiene ese título') do
   expect(last_response.status).to eq 200
+  expect(resultados).to be_empty
+end
+
+Entonces('no se le muestran resultados') do
   expect(resultados).to be_empty
 end
