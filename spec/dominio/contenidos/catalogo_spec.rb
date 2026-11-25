@@ -251,4 +251,13 @@ describe Catalogo do
         .to raise_error(ContenidoInexistente, 'El contenido no existe')
     end
   end
+
+  it 'deberia devolver los contenidos cuyo titulo coincide con la busqueda' do
+    matrix = Pelicula.new('Matrix', 'pel-001', 1999, 'Ciencia ficción')
+    dark = Serie.new('Dark', 'ser-001', '2017', 'Misterio', [])
+    allow(repositorio_peliculas).to receive(:all).and_return([matrix])
+    allow(repositorio_series).to receive(:all).and_return([dark])
+
+    expect(catalogo.contenidos_con_titulo('matrix')).to contain_exactly(matrix)
+  end
 end

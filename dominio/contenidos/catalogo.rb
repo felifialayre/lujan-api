@@ -1,4 +1,5 @@
 require_relative '../errores'
+require_relative 'busqueda'
 require_relative 'peliculas/peliculas'
 require_relative 'peliculas/resultado_lote'
 require_relative 'series/series'
@@ -86,6 +87,11 @@ class Catalogo
 
   def todos_los_contenidos
     todas_las_peliculas + @series.todas
+  end
+
+  def contenidos_con_titulo(titulo)
+    busqueda = Busqueda.new(titulo)
+    todos_los_contenidos.select { |contenido| busqueda.encuentra?(contenido) }
   end
 
   def agregar_capitulo_a_serie(identificador_serie, numero_temporada, datos_de_capitulo)
