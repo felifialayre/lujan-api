@@ -1,0 +1,27 @@
+require 'cgi'
+require 'json'
+
+def resultados
+  JSON.parse(last_response.body)['contenidos']
+end
+
+def resultado(titulo)
+  resultados.find { |contenido| contenido['titulo'] == titulo }
+end
+
+Cuando('el cliente busca el título {string}') do |titulo|
+  # CGI.escape para que la request se pueda formar con tildes
+  get "/contenidos?titulo=#{CGI.escape(titulo)}&chat_id=#{CHAT_ID_DE_PRUEBA}"
+end
+
+Entonces('se le muestra {int} resultado') do |cantidad|
+  expect(last_response.status).to eq 200
+  expect(resultados.size).to eq cantidad
+end
+
+Entonces('se le muestra el resultado {string} de tipo {string} y género {string}') do |titulo, tipo, genero|
+  resultado_mostrado = resultado(titulo)
+  expect(resultado_mostrado).not_to be_nil
+  expect(resultado_mostrado['tipo']).to eq tipo
+  expect(resultado_mostrado['genero']).to eq genero
+end
