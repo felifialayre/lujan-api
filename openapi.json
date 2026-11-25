@@ -890,6 +890,71 @@
                 }
             }
         },
+        "/contenidos": {
+            "get": {
+                "summary": "Buscar contenidos por titulo",
+                "description": "Devuelve las peliculas, series y miniseries cuyo titulo contiene el texto buscado. La busqueda no distingue mayusculas ni tildes, y alcanza con una parte del titulo: \"matr\", \"MATRIX\" y \"Matrix\" encuentran \"Matrix\". Si el texto coincide con varios contenidos se devuelven todos. No busca en los titulos de los capitulos ni en el genero. Si no encuentra nada devuelve 200 con una lista vacia: la busqueda salio bien y no hubo resultados. El titulo es obligatorio y no puede venir vacio, si no se devuelve 400. El chat_id es obligatorio y debe ser un numero entero, si no se devuelve 400. El usuario debe estar registrado, si no se devuelve 404. El orden de los contenidos no esta garantizado.",
+                "operationId": "Buscar contenidos por titulo",
+                "tags": [
+                    "contenidos"
+                ],
+                "parameters": [
+                    {
+                        "name": "titulo",
+                        "in": "query",
+                        "required": true,
+                        "description": "Texto a buscar en los titulos. Puede ser una parte del titulo",
+                        "schema": {
+                            "type": "string",
+                            "example": "matrix"
+                        }
+                    },
+                    {
+                        "name": "chat_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "Chat ID del cliente que busca",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "example": 123
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Los contenidos que coinciden con el titulo buscado (puede ser una lista vacia)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response200Busqueda"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Falta el titulo o viene vacio (motivo: titulo_faltante), o el chat_id no es un numero entero",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response400Busqueda"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "El cliente no esta registrado (motivo: usuario_no_registrado)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Response404ClienteNoRegistrado"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/contenidos/{id_contenido}": {
             "get": {
                 "summary": "Obtener los detalles de un contenido",
@@ -2069,6 +2134,50 @@
                         "items": {
                             "$ref": "#/components/schemas/Contenido"
                         }
+                    }
+                }
+            },
+            "Response200Busqueda": {
+                "type": "object",
+                "properties": {
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Contenido"
+                        }
+                    }
+                }
+            },
+            "Response400Busqueda": {
+                "type": "object",
+                "description": "El 400 por titulo faltante trae motivo; el del chat_id invalido trae error",
+                "properties": {
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "titulo_faltante"
+                        ],
+                        "example": "titulo_faltante"
+                    },
+                    "error": {
+                        "type": "string",
+                        "example": "El chat_id debe ser un número entero"
+                    }
+                }
+            },
+            "Response404ClienteNoRegistrado": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "El usuario no está registrado"
+                    },
+                    "motivo": {
+                        "type": "string",
+                        "enum": [
+                            "usuario_no_registrado"
+                        ],
+                        "example": "usuario_no_registrado"
                     }
                 }
             },
