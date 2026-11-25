@@ -82,7 +82,7 @@ Content-Type: application/json
 
 {
   "email": "{{emailRegistrado}}",
-  "identificador": "matrix-{{sufijo}}"
+  "id_visualizable": "matrix-{{sufijo}}"
 }
 
 ###
@@ -112,7 +112,7 @@ Content-Type: application/json
 
 {
   "email": "{{emailRegistrado}}",
-  "identificador": "bb-s01e01-{{sufijo}}"
+  "id_visualizable": "bb-s01e01-{{sufijo}}"
 }
 
 ###

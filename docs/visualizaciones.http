@@ -87,7 +87,7 @@ Content-Type: application/json
 
 {
   "email": "visualizacion-{{sufijo}}@test.com",
-  "identificador": "matrix-{{sufijo}}"
+  "id_visualizable": "matrix-{{sufijo}}"
 }
 
 ###
@@ -97,7 +97,7 @@ Content-Type: application/json
 
 {
   "email": "visualizacion-{{sufijo}}@test.com",
-  "identificador": "bb-s01e01-{{sufijo}}"
+  "id_visualizable": "bb-s01e01-{{sufijo}}"
 }
 
 ###
@@ -107,7 +107,7 @@ Content-Type: application/json
 
 {
   "email": "VISUALIZACION-{{sufijo}}@Test.com",
-  "identificador": "matrix-{{sufijo}}"
+  "id_visualizable": "matrix-{{sufijo}}"
 }
 
 ###
@@ -117,7 +117,7 @@ Content-Type: application/json
 
 {
   "email": "  visualizacion-{{sufijo}}@test.com  ",
-  "identificador": "matrix-{{sufijo}}"
+  "id_visualizable": "matrix-{{sufijo}}"
 }
 
 ###
@@ -127,7 +127,7 @@ Content-Type: application/json
 
 {
   "email": "visualizacion-{{sufijo}}@test.com",
-  "identificador": "inexistente-{{sufijo}}"
+  "id_visualizable": "inexistente-{{sufijo}}"
 }
 
 ###
@@ -137,7 +137,7 @@ Content-Type: application/json
 
 {
   "email": "no-registrado-{{sufijo}}@test.com",
-  "identificador": "matrix-{{sufijo}}"
+  "id_visualizable": "matrix-{{sufijo}}"
 }
 
 ###
@@ -147,5 +147,5 @@ Content-Type: application/json
 
 {
   "email": "no-registrado-{{sufijo}}@test.com",
-  "identificador": "inexistente-{{sufijo}}"
+  "id_visualizable": "inexistente-{{sufijo}}"
 }

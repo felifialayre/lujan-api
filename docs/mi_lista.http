@@ -148,7 +148,7 @@ Content-Type: application/json
 
 {
   "email": "{{email}}",
-  "identificador": "up"
+  "id_visualizable": "up"
 }
 
 ###

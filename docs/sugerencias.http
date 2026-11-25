@@ -142,7 +142,7 @@ Content-Type: application/json
 
 {
   "email": "juan@gmail.com",
-  "identificador": "matrix"
+  "id_visualizable": "matrix"
 }
 
 ###
@@ -161,7 +161,7 @@ Content-Type: application/json
 
 {
   "email": "ana@gmail.com",
-  "identificador": "matrix"
+  "id_visualizable": "matrix"
 }
 
 ###
@@ -180,7 +180,7 @@ Content-Type: application/json
 
 {
   "email": "ana@gmail.com",
-  "identificador": "alien"
+  "id_visualizable": "alien"
 }
 
 ###
@@ -208,7 +208,7 @@ Content-Type: application/json
 
 {
   "email": "juan@gmail.com",
-  "identificador": "dark"
+  "id_visualizable": "dark"
 }
 
 ###
@@ -260,7 +260,7 @@ Content-Type: application/json
 
 {
   "email": "{{email}}",
-  "identificador": "dark"
+  "id_visualizable": "dark"
 }
 
 ###
@@ -279,7 +279,7 @@ Content-Type: application/json
 
 {
   "email": "{{email}}",
-  "identificador": "matrix"
+  "id_visualizable": "matrix"
 }
 
 ###
@@ -297,7 +297,7 @@ Content-Type: application/json
 
 {
   "email": "{{email}}",
-  "identificador": "stranger"
+  "id_visualizable": "stranger"
 }
 
 ###
