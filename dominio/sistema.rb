@@ -116,4 +116,8 @@ class Sistema
   def series
     @catalogo.todas_las_series
   end
+
+  def miniseries
+    @catalogo.todas_las_miniseries
+  end
 end

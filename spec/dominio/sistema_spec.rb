@@ -238,6 +238,14 @@ describe Sistema do
     expect(sistema.series).to eq(series)
   end
 
+  it 'deberia devolver todas las miniseries' do
+    gambito = Miniserie.new('Gambito de dama', 'min-001', 2020, 'Drama', [])
+    allow(repositorio_series).to receive(:all)
+      .and_return([Serie.new('Dark', 'ser-001', 2017, 'Misterio', []), gambito])
+
+    expect(sistema.miniseries).to contain_exactly(gambito)
+  end
+
   it 'deberia devolver todas las peliculas' do
     peliculas = [Pelicula.new('Matrix', 'nf-0001', 1999, 'Ciencia ficción'),
                  Pelicula.new('Inception', 'nf-0002', 2010, 'Acción')]
