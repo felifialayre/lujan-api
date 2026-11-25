@@ -20,7 +20,6 @@ Característica: US09 - Buscar por título
       Entonces se le muestra 1 resultado
       Y se le muestra el resultado "Dark" de tipo "Serie" y género "Misterio"
 
-    @wip
     Escenario: BT3 - Busco una miniserie por su título y la plataforma me responde que la tiene
       Dado que el cliente con mail "juan@..." está registrado
       Y que existe la miniserie "Gambito de dama" de género "Drama"
