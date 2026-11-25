@@ -67,11 +67,11 @@ GET {{urlBase}}/peliculas
 
 ###
 # 4. Buscar pelicula por identificador
-GET {{urlBase}}/peliculas?identificador=matrix-{{sufijo}}
+GET {{urlBase}}/peliculas?id_contenido_visualizable=matrix-{{sufijo}}
 
 ###
 # 5. Buscar pelicula inexistente
-GET {{urlBase}}/peliculas?identificador=inexistente-{{sufijo}}
+GET {{urlBase}}/peliculas?id_contenido_visualizable=inexistente-{{sufijo}}
 
 ###
 # 6. Alta con un identificador ya existente

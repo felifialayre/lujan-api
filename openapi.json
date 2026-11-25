@@ -230,7 +230,7 @@
                 "description": "Si se envía identificador, devuelve esa película; si no, devuelve todas.",
                 "parameters": [
                     {
-                        "name": "identificador",
+                        "name": "id_contenido_visualizable",
                         "in": "query",
                         "required": false,
                         "description": "Identificador de la película",
@@ -1572,11 +1572,7 @@
             "Pelicula": {
                 "type": "object",
                 "properties": {
-                    "id": {
-                        "type": "integer",
-                        "example": 1
-                    },
-                    "identificador": {
+                    "id_contenido_visualizable": {
                         "type": "string",
                         "example": "e8d97071-ccec-40dc-bfa4-480f1ff751a5"
                     },
