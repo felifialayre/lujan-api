@@ -1,0 +1,188 @@
+# Como probar US25 - Sacar de mi lista
+#
+# Cuando le pedis al bot tu lista, cada contenido trae un boton ❌ para
+# sacarlo. Sacar es idempotente: sacar algo que ya no esta en tu lista (o que
+# nunca estuvo) tambien sale bien y la lista queda igual. Lo que sacaste se
+# puede volver a agregar.
+# ------------------------------------------------------------------
+# COMO SE USA ESTE ARCHIVO
+#
+# La prueba se hace desde TELEGRAM. Los requests de este archivo solo preparan
+# lo que no es parte de esta US: vacian la base y cargan tu usuario, los
+# contenidos y tu lista. Los ultimos pasos son requests a la API para los
+# casos que no se pueden dar desde el bot.
+#
+# Los pasos marcados [TELEGRAM] no tienen request: dicen que tocar en el bot y
+# que te tiene que responder. Estan escritos como comentario al principio del
+# bloque que sigue.
+#
+# Correr de a un paso, en orden. El paso 1 vacia la base, asi que el archivo
+# se puede correr tantas veces como quieras.
+# ------------------------------------------------------------------
+#
+# Antes de empezar, completar las variables de abajo
+#    - chatId: tu chat_id de Telegram. Para saber cual es:
+#        1. Mandale cualquier mensaje al bot. Te va a pedir tu mail.
+#        2. Dale tu mail. El bot crea el usuario con tu chat_id.
+#        3. Corre el ultimo paso de este archivo (listar los usuarios) y copia
+#           tu chat_id.
+#      El paso 1 BORRA los usuarios; el paso 3 vuelve a crear el tuyo con ese
+#      chat_id, asi el bot te sigue reconociendo sin registrarte de nuevo.
+#    - email: tu mail, el mismo que le diste al bot.
+#
+# Lo que se arma
+#    Hoy se cargan las peliculas "Matrix" y "Alien" y la serie "Dark"
+#    (2 temporadas), y se agregan las tres a tu lista.
+
+# Para probar contra el ambiente local, comentar la de abajo y descomentar esta:
+# @urlBase = http://localhost:3000
+@urlBase = https://api.9521.com.ar/lujan-test
+@chatId = 123456789
+@email = tu_mail@test.com
+
+###
+# 1. Vaciar la base
+POST {{urlBase}}/reset
+
+###
+# 2. Volver al reloj real, por si otra prueba dejo la fecha fijada
+#    (en el paso 10 se vuelve a agregar desde las novedades, que son lo
+#    cargado en los ultimos 7 dias)
+DELETE {{urlBase}}/fecha
+
+###
+# 3. Registrar tu usuario
+POST {{urlBase}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "chat_id": {{chatId}}
+}
+
+###
+# 4. Cargar las peliculas "Matrix" y "Alien"
+POST {{urlBase}}/peliculas
+Content-Type: application/json
+
+{
+  "peliculas": [
+    { "titulo": "Matrix", "id_contenido_visualizable": "matrix", "anio": 1999, "genero": "Ciencia ficción" },
+    { "titulo": "Alien", "id_contenido_visualizable": "alien", "anio": 1979, "genero": "Terror" }
+  ]
+}
+
+###
+# 5. Cargar la serie "Dark" (2 temporadas)
+POST {{urlBase}}/series
+Content-Type: application/json
+
+{
+  "id_contenido": "dark",
+  "titulo": "Dark",
+  "anio": "2017",
+  "genero": "Misterio",
+  "temporadas": [
+    { "numero": 1, "capitulos": [{ "id_visualizable": "dark-t1-c1", "titulo": "Secretos" }] },
+    { "numero": 2, "capitulos": [{ "id_visualizable": "dark-t2-c1", "titulo": "Principios y finales" }] }
+  ]
+}
+
+###
+# 6. Agregar "Matrix" a tu lista
+POST {{urlBase}}/usuarios/{{chatId}}/lista
+Content-Type: application/json
+
+{
+  "id_contenido": "matrix"
+}
+
+###
+# 7. Agregar "Alien" a tu lista
+POST {{urlBase}}/usuarios/{{chatId}}/lista
+Content-Type: application/json
+
+{
+  "id_contenido": "alien"
+}
+
+###
+# 8. Agregar "Dark" a tu lista
+POST {{urlBase}}/usuarios/{{chatId}}/lista
+Content-Type: application/json
+
+{
+  "id_contenido": "dark"
+}
+
+###
+# 9. [TELEGRAM] Saco un contenido y el resto de mi lista queda igual (SL1)
+#    Escribile al bot "mostrame mi lista". Te tiene que responder:
+#        Esto es lo que tenés guardado 🍿
+#        🎬 Matrix
+#        Película - Ciencia ficción                 [ℹ️] [❌]
+#        🎬 Alien
+#        Película - Terror                          [ℹ️] [❌]
+#        📺 Dark
+#        Serie - Misterio                           [ℹ️] [❌]
+#    Toca el ❌ de "Matrix". Te tiene que responder:
+#        Se eliminó de tu lista ❌
+#    Pedile la lista de nuevo: tienen que estar solo "Alien" y "Dark".
+#
+#    Saco algo que ya no estaba en mi lista (SL3)
+#    Toca otra vez el ❌ de "Matrix" (en el primer mensaje de la lista). Te
+#    tiene que responder lo mismo:
+#        Se eliminó de tu lista ❌
+#    Pedile la lista de nuevo: siguen "Alien" y "Dark".
+#
+#    Saco el unico que queda y mi lista queda vacia (SL2)
+#    Toca el ❌ de "Alien" y el de "Dark". A cada uno te tiene que responder:
+#        Se eliminó de tu lista ❌
+#    Pedile la lista de nuevo. Te tiene que responder:
+#        No hay nada en tu lista aún 😬
+#
+# 10. [TELEGRAM] Vuelvo a agregar un contenido que saque (SL5)
+#    Escribile al bot "¿qué hay de nuevo?" y toca el ➕ de "Matrix". Te tiene
+#    que responder:
+#        ¡Agregado a tu lista! ✅
+#    Pedile la lista de nuevo: tiene que estar solo "Matrix".
+#
+# ------------------------------------------------------------------
+# Casos que solo se ven por la API
+#
+# Desde el bot no se puede llegar a estos casos (solo hay botones ❌ de
+# contenidos que estan en tu lista, y el bot solo te muestra la lista si
+# estas registrado), pero el endpoint es publico.
+# ------------------------------------------------------------------
+#
+# 11. Un contenido que no existe. Tiene que responder 204 sin body: no esta
+#     en tu lista, asi que sacarlo no cambia nada.
+DELETE {{urlBase}}/usuarios/{{chatId}}/lista/no-existe
+
+###
+# 12. Un capitulo. Tiene que responder 204 sin body: los capitulos nunca
+#     estan en la lista, asi que "Matrix" sigue ahi (lo ves en el paso 15).
+DELETE {{urlBase}}/usuarios/{{chatId}}/lista/dark-t1-c1
+
+###
+# 13. Un cliente no registrado (SL4). Tiene que responder 404 con:
+#        { "error": "El usuario no está registrado" }
+#     (Si te llegara al bot, te pediria que te registres.)
+DELETE {{urlBase}}/usuarios/999999999/lista/matrix
+
+###
+# 14. Un chat_id que no es un numero. Tiene que responder 400 con:
+#        { "error": "El chat_id debe ser un número entero" }
+DELETE {{urlBase}}/usuarios/abc/lista/matrix
+
+###
+# 15. Ver mi lista (US16). Tiene que responder 200 solo con "Matrix", que
+#     volviste a agregar en el paso 10:
+#        { "contenidos": [
+#            { "id_contenido": "matrix", "titulo": "Matrix", "tipo": "Película", "genero": "Ciencia ficción" }
+#        ] }
+GET {{urlBase}}/usuarios/{{chatId}}/lista
+
+###
+# 16. Listar los usuarios (para copiar tu chat_id)
+GET {{urlBase}}/usuarios
