@@ -25,4 +25,12 @@ describe Busqueda do
     expect(described_class.new('matrix').encuentra?(matrix)).to be true
     expect(described_class.new('MATRIX').encuentra?(matrix)).to be true
   end
+
+  it 'deberia encontrar el contenido sin distinguir tildes' do
+    matrix = Pelicula.new('Matrix', 'matrix', 1999, 'Ciencia ficción')
+    amelie = Pelicula.new('Amélie', 'amelie', 2001, 'Comedia')
+
+    expect(described_class.new('Mátrix').encuentra?(matrix)).to be true
+    expect(described_class.new('Amelie').encuentra?(amelie)).to be true
+  end
 end

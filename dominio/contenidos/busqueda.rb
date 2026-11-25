@@ -1,4 +1,6 @@
 class Busqueda
+  MARCAS_DIACRITICAS = /\p{Mn}/
+
   def initialize(titulo)
     @titulo = normalizar(titulo)
   end
@@ -10,6 +12,6 @@ class Busqueda
   private
 
   def normalizar(titulo)
-    titulo.downcase
+    titulo.unicode_normalize(:nfd).gsub(MARCAS_DIACRITICAS, '').downcase
   end
 end
